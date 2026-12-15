@@ -1,0 +1,402 @@
+/* Portal trực tiếp vào body + z-index cao hơn hoàn toàn Header */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(10, 8, 6, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 56px 0 0;
+  animation: iosBackdropIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes iosBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile: iOS Bottom Sheet bo tròn đỉnh 28px */
+.sheetCard {
+  position: relative;
+  width: 100%;
+  max-height: calc(100dvh - 56px);
+  background: rgba(252, 248, 240, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(223, 184, 99, 0.55);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: iosSheetRise 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes iosSheetRise {
+  from {
+    opacity: 0.4;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Thanh Grabber đặc trưng của iOS */
+.grabberBar {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.grabberPill {
+  width: 38px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Nút đóng kính mờ góc trên phải */
+.closeBtn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 15, 11, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fffcf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.closeBtn:active {
+  transform: scale(0.92);
+}
+
+.closeBtn:hover {
+  background: rgba(20, 15, 11, 0.82);
+}
+
+.scrollBody {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ảnh Hero */
+.heroBanner {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  background: #1a130e;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 6, 0.22) 0%,
+    rgba(10, 8, 6, 0.38) 48%,
+    rgba(10, 8, 6, 0.9) 100%
+  );
+}
+
+.heroOverlayText {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  z-index: 2;
+  color: #fffcf6;
+}
+
+.modalBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d19e3f, #edd082);
+  color: #19120b;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: "Noto Serif JP", "Playfair Display", Georgia, serif;
+  font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.modalSubName {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: rgba(246, 234, 209, 0.84);
+}
+
+/* Vùng nội dung Bento kiểu iOS */
+.contentSection {
+  padding: 16px 16px 22px;
+  color: #1f1711;
+}
+
+.bentoGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bentoSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bentoCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(196, 152, 74, 0.24);
+  box-shadow: 0 2px 10px rgba(34, 21, 10, 0.04);
+}
+
+.bentoIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f7ebd1 0%, #edd9ae 100%);
+  color: #9f6f1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bentoBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.bentoLabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #a67622;
+  margin-bottom: 2px;
+}
+
+.bentoValue {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #2b2118;
+  word-break: break-word;
+}
+
+.bentoValueStrong {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1c1510;
+}
+
+.quickCallPill {
+  align-self: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f5e6c4;
+  border: 1px solid rgba(186, 140, 56, 0.45);
+  color: #7d5410;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.quickCallPill:active {
+  transform: scale(0.95);
+}
+
+/* Google Maps iframe */
+.mapSection {
+  margin-top: 16px;
+}
+
+.mapHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.mapHeading {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9e6f1e;
+}
+
+.externalMapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #8b5e14;
+  text-decoration: none;
+}
+
+.iframeFrame {
+  width: 100%;
+  height: 190px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(186, 144, 68, 0.35);
+  background: #efe6d5;
+  box-shadow: 0 4px 14px rgba(34, 21, 10, 0.06);
+}
+
+/* Thanh Dock Action cố định dưới cùng kiểu iOS */
+.stickyDock {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(252, 248, 240, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(196, 152, 74, 0.28);
+}
+
+.dockSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(186, 144, 68, 0.48);
+  background: #fffdf8;
+  color: #4a3723;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.dockSecondaryBtn:active {
+  transform: scale(0.97);
+}
+
+.dockPrimaryBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid #d4a446;
+  background: linear-gradient(135deg, #241911 0%, #120c08 100%);
+  color: #fff6e3;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(24, 15, 8, 0.22);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.dockPrimaryBtn:active {
+  transform: scale(0.98);
+}
+
+/* ================= DESKTOP (>= 768px) ================= */
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+    padding: 84px 24px 24px;
+  }
+
+  .sheetCard {
+    max-width: 720px;
+    max-height: calc(100dvh - 108px);
+    border-radius: 26px;
+    border: 1px solid rgba(201, 154, 72, 0.5);
+    animation: desktopModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes desktopModalIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .grabberBar {
+    display: none;
+  }
+
+  .heroBanner {
+    height: 250px;
+  }
+
+  .contentSection {
+    padding: 22px 26px 24px;
+  }
+
+  .iframeFrame {
+    height: 230px;
+  }
+
+  .stickyDock {
+    padding: 14px 26px;
+  }
+}

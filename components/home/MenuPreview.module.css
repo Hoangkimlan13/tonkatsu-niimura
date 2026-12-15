@@ -1,312 +1,783 @@
-.splitSection {
-  display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  padding: 40px 0;
-  background-color: var(--rice, #fffdf7);
+
+.menuSection {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-top: 1px solid var(--line);
+  padding: clamp(58px, 7vw, 104px) 0 clamp(62px, 8vw, 110px);
+  color: #241b15;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(224, 174, 143, 0.16), transparent 24%),
+    radial-gradient(ellipse at 92% 78%, rgba(210, 174, 116, 0.14), transparent 28%),
+    linear-gradient(180deg, #fbf5e9 0%, #f8f0e2 48%, #f5ead8 100%);
 }
 
-.sectionMeta {
-  max-width: 1200px;
-  width: 100%;
+.menuSection::before,
+.menuSection::after {
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(174, 132, 72, 0.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.menuSection::before {
+  top: 20%;
+  left: -290px;
+  box-shadow:
+    0 0 0 18px rgba(174, 132, 72, 0.025),
+    0 0 0 38px rgba(174, 132, 72, 0.025);
+}
+
+.menuSection::after {
+  right: -300px;
+  bottom: 8%;
+  box-shadow:
+    0 0 0 18px rgba(174, 132, 72, 0.025),
+    0 0 0 38px rgba(174, 132, 72, 0.025);
+}
+
+.menuInner {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 0 40px;
-  box-sizing: border-box;
-  text-align: center;
+}
+
+.decorTop,
+.decorBottom {
+  position: absolute;
+  z-index: -1;
+  color: rgba(197, 126, 130, 0.28);
+  pointer-events: none;
+}
+
+.decorTop {
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+}
+
+.decorFlower {
+  position: absolute;
+  top: 0;
+  left: 2%;
+  font-size: 76px;
+  transform: rotate(-18deg);
+}
+
+.decorPetal {
+  position: absolute;
+  top: 30px;
+  right: 7%;
+  font-size: 35px;
+  transform: rotate(22deg);
+}
+
+.sectionHeader {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  text-align: center;
 }
 
 .eyebrow {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.4em;
-  color: var(--gold, #b88a44);
-  margin: 0 0 16px 0;
-  font-weight: 600;
-  text-indent: 0.4em;
-}
-
-.mainTitle {
-  font-family: "Noto Serif JP", serif;
-  font-size: 2.6rem;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--foreground, #17130f);
-  margin: 0;
-}
-
-/* ----------------------------------------- */
-/* Slider Container (Đã bỏ toàn bộ nút mũi tên) */
-/* ----------------------------------------- */
-.menuSliderOuter {
-  width: 100%;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 15px;
+  margin-bottom: 13px;
+  color: #9a7139;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
 }
 
-.menuPreviewSlider {
-  display: flex;
-  gap: 48px;
-  overflow-x: auto;
-  padding: 60px calc(50vw - 195px); /* Tính toán để card giữa nằm chính giữa */
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  background-color: var(--rice, #fffdf7); /* Giữ màu nền cũ */
+.eyebrowLine {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b58b4d);
 }
 
-.menuPreviewSlider::-webkit-scrollbar {
-  display: none; 
+.eyebrowLine:last-child {
+  transform: rotate(180deg);
 }
 
-.previewCard {
-  flex: 0 0 360px;
-  scroll-snap-align: center;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  background-color: #fff; /* Nền trắng sạch */
-  padding: 16px;          /* Thêm khoảng thở bên trong card */
-  border-radius: 12px;    /* Bo góc vừa phải (không quá lớn) */
-  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  opacity: 0.6;           /* Mờ nhẹ các card xung quanh */
-  transform: scale(0.95);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Shadow cực kỳ nhẹ */
-  cursor: pointer;
+.sectionTitle {
+  margin: 0;
+  color: #251b15;
+  font-family: "Times New Roman", "Noto Serif JP", serif;
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.045em;
 }
 
-
-.activeCard {
-  opacity: 1;
-  transform: scale(1);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.12); /* Shadow "nổi" khi active */
+.sectionSubtitle {
+  max-width: 560px;
+  margin: 14px 0 0;
+  color: #786b5d;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(12px, 1.1vw, 14px);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
 }
 
+.headerOrnament {
+  margin-top: 13px;
+  color: #c29a5a;
+  font-size: 20px;
+}
 
-.imageWrapper {
+/* CAROUSEL */
+
+.carousel {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+}
+
+.carouselStage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 47vw, 610px);
   overflow: hidden;
-  border-radius: 8px; /* Bo góc ảnh đồng bộ */
-  margin-bottom: 20px;
+  perspective: 1200px;
 }
 
-.menuImage {
+.menuCard {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + var(--offset) * min(66vw, 600px));
+  display: block;
+  width: min(66vw, 560px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(143, 108, 61, 0.2);
+  border-radius: 24px;
+  background: #fffaf0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(0.78);
+  opacity: 0.5;
+  filter: saturate(0.82);
+  box-shadow: 0 12px 30px rgba(65, 43, 24, 0.12);
+  transition:
+    left 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 500ms ease,
+    filter 500ms ease,
+    box-shadow 500ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menuCardActive {
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 28px 65px rgba(64, 43, 24, 0.2),
+    0 5px 14px rgba(64, 43, 24, 0.08);
+}
+
+.menuCardSide {
+  z-index: 1;
+}
+
+.menuCard:focus-visible {
+  outline: 3px solid #b88a43;
+  outline-offset: 5px;
+}
+
+.cardImage {
+  position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1.48 / 1;
+  overflow: hidden;
+  background: #d8c6a9;
+}
+
+.dishImage {
   object-fit: cover;
-  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.previewCard:hover {
-  transform: translateY(-8px) scale(1.02); /* Nhấc card lên nhẹ */
-  box-shadow: 0 25px 50px rgba(184, 138, 68, 0.15); /* Shadow màu vàng đồng nhẹ */
+.menuCardActive:hover .dishImage {
+  transform: scale(1.045);
 }
 
-.previewCard:hover .menuImage {
-  transform: scale(1.08); /* Zoom nhẹ ảnh */
+.imageOverlay {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(180deg, transparent 15%, rgba(20, 13, 8, 0.28) 100%);
+  pointer-events: none;
+}
+
+.rankBadge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  width: 82px;
+  height: 82px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 246, 218, 0.8);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, #fff2bf 0%, #e9c77d 45%, #c99b4c 100%);
+  color: #4a3217;
+  box-shadow:
+    0 5px 18px rgba(29, 18, 8, 0.2),
+    inset 0 0 0 4px rgba(255, 249, 224, 0.28);
+}
+
+.rankCrown {
+  margin-bottom: 1px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rankSmall {
+  max-width: 68px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.rankBadge strong {
+  margin-top: 1px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.imageCounter {
+  position: absolute;
+  right: 18px;
+  bottom: 15px;
+  color: #fff8e9;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.imageCounter span {
+  opacity: 0.65;
+  font-size: 11px;
 }
 
 .cardInfo {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 0 4px;
-}
-
-.title {
-  font-family: "Noto Serif JP", serif;
-  font-size: 1.35rem; /* Tăng size chút xíu */
-  font-weight: 600;
-  color: var(--foreground, #17130f);
-  letter-spacing: 0.05em;
-}
-
-.pricesBlock {
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-top: 1px dashed #e4dcd0;
-  padding-top: 14px;
-}
-
-.priceLine {
-  display: flex;
-  justify-content: space-between;
+  min-height: 112px;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 19px 22px 20px 25px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(250, 240, 220, 0.98));
 }
 
-.priceLabel {
-  font-family: "Noto Serif JP", serif;
-  font-size: 0.75rem;
-  color: var(--foreground, #17130f);
-  background-color: #f2ebd9;
-  padding: 2px 8px;
-  font-weight: 500;
+.cardText {
+  min-width: 0;
 }
 
-.priceValue {
-  font-family: system-ui, sans-serif;
-  font-size: 1.25rem;
-  color: var(--gold, #b88a44);
+.cardEyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #a17a42;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #2a1d14;
+  font-family: "Noto Serif JP", "Times New Roman", serif;
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  margin-top: 7px;
+}
+
+.priceRow span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #817365;
+  font-size: 10px;
+}
+
+.priceRow strong {
+  color: #a87932;
+  font-family: Georgia, serif;
+  font-size: 16px;
   font-weight: 700;
 }
 
-.priceLabelSecondary {
-  font-family: "Noto Serif JP", serif;
-  font-size: 0.75rem;
-  color: #8a8175;
-  padding-left: 8px;
+.cardArrow,
+.viewAllArrow {
+  display: grid;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(167, 124, 58, 0.3);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff5d9, #e8c47e);
+  color: #553a1b;
+  box-shadow: 0 4px 12px rgba(104, 72, 29, 0.12);
 }
 
-.priceValueSecondary {
-  font-family: system-ui, sans-serif;
-  font-size: 1.05rem;
-  color: #8a8175;
-  font-weight: 500;
+.cardArrow svg,
+.viewAllArrow svg,
+.carouselArrow svg {
+  width: 21px;
+  height: 21px;
 }
 
-/* ----------------------------------------- */
-/* Hệ thống Dấu chấm điều hướng (Dots) */
-/* ----------------------------------------- */
-.paginationDots {
+.arrowLeft {
+  transform: rotate(180deg);
+}
+
+/* ARROWS + DOTS */
+
+.carouselArrow {
+  position: absolute;
+  z-index: 5;
+  top: 42%;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(158, 119, 62, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 250, 239, 0.94);
+  color: #6f4d25;
+  box-shadow: 0 6px 20px rgba(50, 34, 19, 0.12);
+  cursor: pointer;
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.carouselArrow:hover {
+  transform: scale(1.08);
+  background: #f1d79e;
+  box-shadow: 0 8px 24px rgba(50, 34, 19, 0.18);
+}
+
+.carouselArrowPrev {
+  left: max(4px, calc(50% - 390px));
+}
+
+.carouselArrowNext {
+  right: max(4px, calc(50% - 390px));
+}
+
+.carouselControls {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin: 20px 0;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
 }
 
 .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #d1c7bd;
-  border: none;
+  width: 10px;
+  height: 10px;
   padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d7cbbb;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  transition:
+    width 250ms ease,
+    background 250ms ease,
+    border-radius 250ms ease;
 }
 
-.activeDot {
-  background-color: var(--gold, #b88a44);
-  width: 28px;
-  border-radius: 3px;
+.dotActive {
+  width: 27px;
+  border-radius: 20px;
+  background: #c39343;
 }
 
-/* ----------------------------------------- */
-/* THIẾT KẾ NÚT BẤM TOÀN BỘ THỰC ĐƠN HIGH-END */
-/* ----------------------------------------- */
-.linkWrapper {
-  align-self: center;
-  margin-top: 10px;
+.slideCount {
+  color: #9a8b78;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
 }
 
-.luxuryButton {
-  position: relative;
-  display: inline-block;
-  min-width: 260px;
-  height: 64px;
-  text-decoration: none;
-  box-sizing: border-box;
+.slideCount strong {
+  color: #9c6f2d;
+  font-size: 16px;
 }
 
-/* Khung viền ngoài màu Ink */
-.buttonBorder {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--ink, #12110f);
-  z-index: 1;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease;
-}
+/* BOTTOM CTA */
 
-/* Lớp nền trượt từ dưới lên */
-.buttonBg {
-  position: absolute;
-  inset: 0;
-  background-color: var(--ink, #12110f);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  z-index: 2;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Khung nội dung chứa text và icon */
-.buttonContent {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.bottomArea {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 0 40px;
-  box-sizing: border-box;
-  z-index: 3;
-  color: var(--ink, #12110f);
-  transition: color 0.4s ease;
+  gap: 15px;
+  margin-top: clamp(34px, 5vw, 58px);
 }
 
-.buttonText {
-  font-family: "Noto Serif JP", serif;
-  font-size: 0.9rem;
+.bottomCaption {
+  color: #a18a6b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.viewAllButton {
+  display: inline-flex;
+  min-width: 280px;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 7px 8px 7px 25px;
+  border: 1px solid #b88d4d;
+  border-radius: 999px;
+  background: rgba(255, 250, 239, 0.55);
+  color: #4d3822;
+  font-family: "Noto Serif JP", Georgia, serif;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    color 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
 }
 
-.arrowIcon {
-  display: flex;
-  align-items: center;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+.viewAllButton:hover {
+  transform: translateY(-2px);
+  background: #2a1d15;
+  color: #fff4dc;
+  box-shadow: 0 10px 25px rgba(48, 31, 15, 0.15);
 }
 
-/* --- HIỆU ỨNG HOVER SANG TRỌNG --- */
-.luxuryButton:hover .buttonBg {
-  transform: scaleY(1);
-  transform-origin: top;
+.viewAllArrow {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(145deg, #f6e4b9, #d9b16b);
 }
 
-.luxuryButton:hover .buttonContent {
-  color: var(--rice, #fffdf7); /* Đổi màu chữ sang trắng kem khi nền đen bao phủ */
+.viewAllButton:hover .viewAllArrow {
+  background: #fff4dc;
+  color: #4d3822;
 }
 
-.luxuryButton:hover .buttonBorder {
-  border-color: var(--gold, #b88a44);
-  transform: scale(1.05, 1.12); /* Phóng nhẹ viền ngoài tạo hiệu ứng viền kép lệch pha */
+.decorBottom {
+  right: 3%;
+  bottom: 8px;
+  font-size: 65px;
+  transform: rotate(20deg);
 }
 
-.luxuryButton:hover .arrowIcon {
-  transform: translateX(6px);
-}
+/* TABLET */
 
-/* ----------------------------------------- */
-/* RESPONSIVE */
-/* ----------------------------------------- */
-@media (max-width: 768px) {
-  .mainTitle { font-size: 2rem; }
-  .menuPreviewSlider {
-    padding: 20px calc(50vw - 140px);
-    gap: 24px;
+@media (max-width: 900px) {
+  .menuInner {
+    width: min(100% - 36px, 760px);
   }
-  .previewCard { flex: 0 0 280px; }
-  
-  .luxuryButton {
-    min-width: 100%;
+
+  .carouselStage {
+    height: clamp(370px, 55vw, 500px);
+  }
+
+  .menuCard {
+    width: min(72vw, 500px);
+    left: calc(50% + var(--offset) * min(72vw, 520px));
+  }
+
+  .carouselArrowPrev {
+    left: 4px;
+  }
+
+  .carouselArrowNext {
+    right: 4px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .menuSection {
+    padding: 46px 0 58px;
+  }
+
+  .menuInner {
     width: 100%;
   }
-  .buttonContent {
-    justify-content: space-between;
-    padding: 0 24px;
+
+  .sectionHeader {
+    padding: 0 18px;
+    margin-bottom: 22px;
   }
-  .luxuryButton:hover .buttonBorder {
-    transform: none; /* Mobile không cần scale viền để tránh vỡ layout block */
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrowLine {
+    width: 25px;
+  }
+
+  .sectionTitle {
+    font-size: clamp(29px, 8vw, 39px);
+    letter-spacing: 0.015em;
+  }
+
+  .sectionSubtitle {
+    max-width: 330px;
+    margin-top: 9px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .headerOrnament {
+    margin-top: 7px;
+    font-size: 16px;
+  }
+
+  .decorFlower {
+    top: 0;
+    left: -8px;
+    font-size: 54px;
+  }
+
+  .decorPetal {
+    top: 35px;
+    right: 10px;
+    font-size: 27px;
+  }
+
+  .carouselStage {
+    height: 390px;
+  }
+
+  .menuCard {
+    width: 70vw;
+    max-width: 390px;
+    border-radius: 19px;
+    left: calc(50% + var(--offset) * 70vw);
+  }
+
+  .menuCardActive {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .menuCardSide {
+    transform: translate(-50%, -50%) scale(0.82);
+    opacity: 0.55;
+  }
+
+  .cardImage {
+    aspect-ratio: 1.28 / 1;
+  }
+
+  .rankBadge {
+    top: 12px;
+    left: 12px;
+    width: 67px;
+    height: 67px;
+  }
+
+  .rankCrown {
+    font-size: 15px;
+  }
+
+  .rankSmall {
+    font-size: 6px;
+  }
+
+  .rankBadge strong {
+    font-size: 16px;
+  }
+
+  .imageCounter {
+    right: 12px;
+    bottom: 10px;
+    font-size: 13px;
+  }
+
+  .cardInfo {
+    min-height: 98px;
+    gap: 8px;
+    padding: 14px 12px 15px 16px;
+  }
+
+  .cardEyebrow {
+    margin-bottom: 4px;
+    font-size: 7px;
+  }
+
+  .cardTitle {
+    font-size: clamp(16px, 4.6vw, 21px);
+  }
+
+  .priceRow {
+    gap: 5px 10px;
+    margin-top: 5px;
+  }
+
+  .priceRow span {
+    gap: 4px;
+    font-size: 8px;
+  }
+
+  .priceRow strong {
+    font-size: 13px;
+  }
+
+  .cardArrow {
+    width: 37px;
+    height: 37px;
+  }
+
+  .cardArrow svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .carouselArrow {
+    top: 39%;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 250, 239, 0.9);
+  }
+
+  .carouselArrow svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .carouselArrowPrev {
+    left: 9px;
+  }
+
+  .carouselArrowNext {
+    right: 9px;
+  }
+
+  .carouselControls {
+    gap: 13px;
+    margin-top: 12px;
+  }
+
+  .dots {
+    gap: 9px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dotActive {
+    width: 21px;
+  }
+
+  .slideCount {
+    font-size: 10px;
+  }
+
+  .slideCount strong {
+    font-size: 13px;
+  }
+
+  .bottomArea {
+    gap: 12px;
+    margin-top: 27px;
+    padding: 0 18px;
+  }
+
+  .bottomCaption {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+  }
+
+  .viewAllButton {
+    width: min(100%, 330px);
+    min-width: 0;
+    min-height: 52px;
+    padding-left: 20px;
+    font-size: 12px;
+  }
+
+  .viewAllArrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 360px) {
+  .carouselStage {
+    height: 350px;
+  }
+
+  .menuCard {
+    width: 74vw;
+    left: calc(50% + var(--offset) * 74vw);
+  }
+
+  .cardInfo {
+    padding-left: 12px;
+  }
+
+  .cardTitle {
+    font-size: 16px;
+  }
+
+  .priceRow {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuCard,
+  .dishImage,
+  .carouselArrow,
+  .dot,
+  .viewAllButton {
+    transition: none;
   }
 }

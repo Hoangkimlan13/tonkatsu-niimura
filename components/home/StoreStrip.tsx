@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef, UIEvent } from "react";
-import Link from "next/link";
+import { useState } from "react";
+import Image from "next/image";
 import ScrollAnimate from "@/components/common/ScrollAnimate";
+import StoreDetailModal from "./StoreDetailModal";
 import type { Locale } from "@/app/i18n";
 import type { Store } from "@/app/data/stores";
 import styles from "./StoreStrip.module.css";
@@ -15,8 +16,9 @@ const storeUiDictionary = {
     hours: "営業時間",
     lunch: "ランチ",
     access: "アクセス",
-    googleMaps: "Google Maps で見る",
-    viewDetail: "店舗詳細を見る",
+    googleMaps: "Google Maps",
+    viewDetail: "店舗詳細",
+    badge: "新宿エリア",
   },
   en: {
     eyebrow: "STORES",
@@ -25,8 +27,9 @@ const storeUiDictionary = {
     hours: "Hours",
     lunch: "Lunch Time",
     access: "Access",
-    googleMaps: "View on Google Maps",
-    viewDetail: "View Store Details",
+    googleMaps: "Google Maps",
+    viewDetail: "Details",
+    badge: "Shinjuku",
   },
   vi: {
     eyebrow: "HỆ THỐNG",
@@ -34,9 +37,10 @@ const storeUiDictionary = {
     subTitle: "Ba điểm đến tinh hoa lưu giữ hương vị truyền thống tại Shinjuku",
     hours: "Giờ mở cửa",
     lunch: "Giờ ăn trưa",
-    access: "Chỉ dẫn đường đi",
-    googleMaps: "Xem bản đồ Google Maps",
-    viewDetail: "Xem chi tiết cửa hàng",
+    access: "Chỉ dẫn",
+    googleMaps: "Google Maps",
+    viewDetail: "Chi tiết",
+    badge: "Shinjuku",
   },
   zh: {
     eyebrow: "STORES",
@@ -45,8 +49,9 @@ const storeUiDictionary = {
     hours: "营业时间",
     lunch: "午餐时间",
     access: "交通方式",
-    googleMaps: "在 Google Maps 上查看",
-    viewDetail: "查看店铺详情",
+    googleMaps: "Google Maps",
+    viewDetail: "详情",
+    badge: "新宿",
   },
   ko: {
     eyebrow: "STORES",
@@ -55,10 +60,48 @@ const storeUiDictionary = {
     hours: "영업시간",
     lunch: "런치타임",
     access: "오시는 길",
-    googleMaps: "Google 지도에서 보기",
-    viewDetail: "매장 상세 보기",
+    googleMaps: "Google 지도",
+    viewDetail: "상세 보기",
+    badge: "신주쿠",
   },
 };
+
+function StoreThumb({
+  imageName,
+  alt,
+  sizes,
+}: {
+  imageName: string;
+  alt: string;
+  sizes: string;
+}) {
+  const normalizedName = imageName.replace(/^\/?images\/stores\//, "").replace(/^store\//, "");
+  const baseNoExt = normalizedName.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+
+  const candidates = [
+    `/images/stores/${normalizedName}`,
+    `/images/stores/${baseNoExt}.webp`,
+    `/images/stores/${baseNoExt}.jpg`,
+    `/images/stores/${baseNoExt}.png`,
+    `/images/hero/hero1-desktop.jpg`,
+  ];
+
+  const [srcIndex, setSrcIndex] = useState(0);
+  const currentSrc = candidates[srcIndex] || candidates[candidates.length - 1];
+
+  return (
+    <Image
+      src={currentSrc}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={styles.storeImage}
+      onError={() => {
+        setSrcIndex((prev) => (prev + 1 < candidates.length ? prev + 1 : prev));
+      }}
+    />
+  );
+}
 
 interface StoreStripProps {
   data: Store[];
@@ -67,185 +110,128 @@ interface StoreStripProps {
 
 export default function StoreStrip({ data, locale }: StoreStripProps) {
   const currentLocale = locale || "ja";
-  const ui = storeUiDictionary[currentLocale];
-  const [activeIndex, setActiveIndex] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const getCleanEmbedUrl = (storeNameJa: string, address: string) => {
-    const searchQuery = `${storeNameJa} ${address}`;
-    return `https://maps.google.com/maps?q=${encodeURIComponent(
-      searchQuery
-    )}&t=&z=16&ie=UTF8&iwloc=A&output=embed`;
-  };
-
-  // Tính toán chính xác dấu chấm active bằng cách tìm card nằm gần tâm container nhất
-  const handleScroll = (e: UIEvent<HTMLDivElement>) => {
-    const container = e.currentTarget;
-    if (!container) return;
-
-    const children = container.querySelectorAll(`.${styles.scrollItem}`);
-    if (!children.length) return;
-
-    const containerCenter = container.getBoundingClientRect().left + container.clientWidth / 2;
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    children.forEach((child, index) => {
-      const rect = child.getBoundingClientRect();
-      const childCenter = rect.left + rect.width / 2;
-      const distance = Math.abs(childCenter - containerCenter);
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    if (closestIndex !== activeIndex) {
-      setActiveIndex(closestIndex);
-    }
-  };
-
-  // Click vào chấm tròn tự động cuộn card tương ứng vào chính giữa màn hình
-  const handleDotClick = (index: number) => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const children = container.querySelectorAll(`.${styles.scrollItem}`);
-    const targetChild = children[index] as HTMLElement;
-
-    if (targetChild) {
-      const containerWidth = container.clientWidth;
-      const childWidth = targetChild.clientWidth;
-      // Công thức cuộn căn giữa hoàn hảo: Lề trái của phần tử - (Nửa chiều rộng container - Nửa chiều rộng phần tử con)
-      const targetScrollLeft = targetChild.offsetLeft - (containerWidth / 2 - childWidth / 2);
-
-      container.scrollTo({
-        left: targetScrollLeft,
-        behavior: "smooth"
-      });
-      setActiveIndex(index);
-    }
-  };
+  const ui = storeUiDictionary[currentLocale] || storeUiDictionary.ja;
+  const [selectedStore, setSelectedStore] = useState<Store | null>(null);
 
   return (
-    <section className={styles.storeStripSection} id="stores">
-      <div className={styles.container}>
-        
-        {/* Tiêu đề khối */}
-        <ScrollAnimate>
-          <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}>{ui.eyebrow}</p>
-            <h2 className={styles.mainTitle}>{ui.title}</h2>
-            <p className={styles.subTitle}>{ui.subTitle}</p>
-          </div>
-        </ScrollAnimate>
+    <>
+      <section className={styles.storeStripSection} id="stores">
+        <div className={styles.container}>
+          <ScrollAnimate>
+            <div className={styles.sectionHeading}>
+              <div className={styles.eyebrowRow}>
+                <span className={styles.ruleLine} aria-hidden="true" />
+                <p className={styles.eyebrow}>{ui.eyebrow}</p>
+                <span className={styles.ruleLine} aria-hidden="true" />
+              </div>
+              <h2 className={styles.mainTitle}>{ui.title}</h2>
+              <p className={styles.subTitle}>{ui.subTitle}</p>
+            </div>
+          </ScrollAnimate>
 
-        {/* Container danh sách cửa hàng */}
-        <div 
-          className={styles.storeListOuter} 
-          ref={scrollContainerRef}
-          onScroll={handleScroll}
-        >
           <div className={styles.storeList}>
-            {data.map((store) => {
+            {data.slice(0, 3).map((store, idx) => {
               const currentName = store.name[currentLocale] || store.name["ja"];
               const currentHours = store.hours[currentLocale] || store.hours["ja"];
-              const currentAccess = store.access[currentLocale] || store.access["ja"];
               const currentLunch = store.lunch[currentLocale] || store.lunch["ja"];
-
-              const nameJaForMap = store.name["ja"] || currentName;
-              const mapEmbedUrl = getCleanEmbedUrl(nameJaForMap, store.address);
+              const currentAccess = store.access[currentLocale] || store.access["ja"];
+              const cleanTel = store.tel.replace(/[^0-9+]/g, "");
 
               return (
-                <div key={store.id} className={styles.scrollItem}>
-                  <article className={styles.storeRow}>
-                    
-                    {/* Bản đồ */}
-                    <div className={styles.mapBlock}>
-                      <iframe
-                        src={mapEmbedUrl}
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0 }}
-                        allowFullScreen={false}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title={`${currentName} Map`}
-                        className={styles.googleMapIframe}
-                      ></iframe>
+                <ScrollAnimate key={store.id}>
+                  <article className={styles.storeCard}>
+                    <div
+                      className={styles.imageBox}
+                      onClick={() => setSelectedStore(store)}
+                      style={{ cursor: "pointer" }}
+                    >
+                      <span className={styles.storeBadge}>
+                        0{idx + 1} · {ui.badge}
+                      </span>
+                      <StoreThumb
+                        imageName={store.image}
+                        alt={currentName}
+                        sizes="(max-width: 768px) 100vw, 240px"
+                      />
                     </div>
 
-                    {/* Nội dung thông tin */}
-                    <div className={styles.infoBlock}>
-                      <h3 className={styles.storeName}>{currentName}</h3>
-                      <p className={styles.storeAddress}>{store.address}</p>
-                      <a href={`tel:${store.tel.replace(/[^0-0a-zA-Z+]/g, "")}`} className={styles.storeTel}>
-                        TEL : {store.tel}
-                      </a>
-
-                      <div className={styles.metaDivider} />
-
-                      <div className={styles.detailsGrid}>
-                        <div className={styles.detailItem}>
-                          <span className={styles.label}>{ui.hours}</span>
-                          <p className={styles.value}>{currentHours}</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                          <span className={styles.label}>{ui.lunch}</span>
-                          <p className={styles.value}>{currentLunch}</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                          <span className={styles.label}>{ui.access}</span>
-                          <p className={styles.value}>{currentAccess}</p>
-                        </div>
-                      </div>
-
-                      <div className={styles.actionButtonGroup}>
-                        <Link 
-                          href={`/${currentLocale}/stores/${store.id}`}
-                          className={styles.primaryButton}
-                        >
-                          <span>{ui.viewDetail}</span>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
-                        </Link>
-
-                        <a 
-                          href={store.mapsLink} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className={styles.mapButton}
-                        >
-                          <span>{ui.googleMaps}</span>
-                          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 13L13 1M13 1H4M13 1V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
+                    <div className={styles.infoBox}>
+                      <div className={styles.topRow}>
+                        <h3 className={styles.storeName}>{currentName}</h3>
+                        <a href={`tel:${cleanTel}`} className={styles.storeTel}>
+                          TEL: {store.tel}
                         </a>
                       </div>
+
+                      <p className={styles.storeAddress}>
+                        <span className={styles.pinIcon} aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                          </svg>
+                        </span>
+                        <span>{store.address}</span>
+                      </p>
+
+                      <div className={styles.metaGrid}>
+                        <div className={styles.metaItem}>
+                          <span className={styles.metaLabel}>{ui.hours}</span>
+                          <span className={styles.metaValue}>{currentHours}</span>
+                        </div>
+                        <div className={styles.metaItem}>
+                          <span className={styles.metaLabel}>{ui.lunch}</span>
+                          <span className={styles.metaValue}>{currentLunch}</span>
+                        </div>
+                        <div className={styles.metaItem}>
+                          <span className={styles.metaLabel}>{ui.access}</span>
+                          <span className={styles.metaValue}>{currentAccess}</span>
+                        </div>
+                      </div>
                     </div>
 
+                    <div className={styles.actionBox}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedStore(store)}
+                        className={styles.detailButton}
+                        style={{ cursor: "pointer" }}
+                      >
+                        <span>{ui.viewDetail}</span>
+                        <span className={styles.chev} aria-hidden="true">
+                          &gt;
+                        </span>
+                      </button>
+
+                      <a
+                        href={store.mapsLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.mapLink}
+                      >
+                        <span>{ui.googleMaps}</span>
+                        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <path
+                            d="M1 13L13 1M13 1H4M13 1V10"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    </div>
                   </article>
-                </div>
+                </ScrollAnimate>
               );
             })}
           </div>
         </div>
+      </section>
 
-        {/* Hệ thống Dấu chấm chỉ mục dưới Mobile */}
-        <div className={styles.paginationDots}>
-          {data.map((_, dotIndex) => (
-            <button
-              key={dotIndex}
-              className={`${styles.dot} ${activeIndex === dotIndex ? styles.activeDot : ""}`}
-              onClick={() => handleDotClick(dotIndex)}
-              aria-label={`Go to store ${dotIndex + 1}`}
-            />
-          ))}
-        </div>
-
-      </div>
-    </section>
+      <StoreDetailModal
+        store={selectedStore}
+        locale={currentLocale}
+        onClose={() => setSelectedStore(null)}
+      />
+    </>
   );
 }

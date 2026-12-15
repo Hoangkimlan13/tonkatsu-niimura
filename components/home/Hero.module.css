@@ -3,31 +3,30 @@
   background-color: #fcfbf9;
 }
 
+/* Mobile gọn đúng chiều cao giống ảnh mẫu */
 .heroSection {
   position: relative;
-  height: 76vh; 
-  min-height: 550px;
   width: 100%;
+  height: clamp(385px, 49vh, 440px);
   overflow: hidden;
   background-color: #0b0a09;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 64px 18px 42px;
+  color: #fffcf6;
 }
 
 .sliderContainer {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 1;
   cursor: zoom-in;
 }
 
 .slide {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   opacity: 0;
   z-index: 1;
 }
@@ -37,241 +36,533 @@
   z-index: 2;
 }
 
+
+/* =========================================
+   SMOOTH CINEMATIC IMAGE REVEAL
+========================================= */
+
 .slideImage {
   object-fit: cover;
-  object-position: center;
-  transform: scale(1.04);
-  transition: transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  object-position: 66% 54%;
+
+  opacity: 0;
+  transform: scale(1.025);
+
+  animation: heroPhotoReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.slideActive .slideImage {
-  transform: scale(1);
+
+@keyframes heroPhotoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
+
+
+
+/* =========================================
+   STATIC CINEMATIC OVERLAY
+========================================= */
 
 .sliderOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, rgba(11, 10, 9, 0.2) 0%, rgba(0, 0, 0, 0) 50%, rgba(11, 10, 9, 0.4) 100%);
+  inset: 0;
   z-index: 3;
+  pointer-events: none;
+
+  opacity: 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 7, 5, 0.36) 0%,
+      rgba(10, 7, 5, 0.08) 48%,
+      rgba(10, 7, 5, 0.34) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 6, 4, 0.72) 0%,
+      rgba(9, 6, 4, 0.34) 44%,
+      rgba(9, 6, 4, 0) 76%
+    );
+}
+
+
+@keyframes heroOverlayFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================= HIỆU ỨNG CHỮ HIỆN RA TỪ TỪ ================= */
+
+/* =========================================
+   SMOOTH STAGGERED TEXT REVEAL
+========================================= */
+
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal1,
+.reveal2,
+.reveal3,
+.reveal4 {
+  opacity: 0;
+
+  animation-name: heroTextReveal;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.reveal1 {
+  animation-delay: 0.18s;
+}
+
+.reveal2 {
+  animation-delay: 0.32s;
+}
+
+.reveal3 {
+  animation-delay: 0.48s;
+}
+
+.reveal4 {
+  animation-delay: 0.62s;
+}
+
+
+/* ================= FOREGROUND GRID ================= */
+.heroGrid {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
   pointer-events: none;
 }
 
-/* ================= CORNER NAV CONTROLS ================= */
-.premiumNavControls {
-  position: absolute;
-  left: 5%;
-  bottom: 8%;
+.heroContent {
+  max-width: 540px;
+}
+
+.eyebrowGroup {
   display: flex;
   align-items: center;
-  background-color: rgba(11, 10, 9, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 30px;
-  padding: 6px 16px;
-  backdrop-filter: blur(15px);
-  z-index: 10;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
-.controlBtn {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.5);
-  width: 36px;
-  height: 36px;
-  display: flex;
+.eyebrowText {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f3e8d2;
+}
+
+.eyebrowRule {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, #dfb863, rgba(223, 184, 99, 0.15));
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: "Playfair Display", "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 8.8vw, 4.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.01em;
+  color: #fffcf6;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.titleLine {
+  display: block;
+}
+
+.heroSubtitle {
+  margin: 10px 0 0;
+  font-family: "Playfair Display", "Noto Serif JP", Georgia, serif;
+  font-size: clamp(0.88rem, 3.5vw, 1.45rem);
+  line-height: 1.32;
+  color: #f7efe0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.subtitleLine {
+  display: block;
+}
+
+.ctaWrap {
+  margin-top: 14px;
+  pointer-events: auto;
+}
+
+.ctaButton {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: color 0.3s ease;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #dfb863;
+  background: rgba(16, 12, 9, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff8ea;
+  text-decoration: none;
+  font-family: "Playfair Display", "Noto Serif JP", Georgia, serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
-.controlBtn:hover { color: #d4af37; }
-.navSeparator { width: 1px; height: 16px; background-color: rgba(255, 255, 255, 0.15); }
-
-/* ================= EXTERNAL THUMBNAILS SECTION ================= */
-.externalThumbSection {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  background-color: #fcfbf9;
+.ctaButton:hover {
+  background: rgba(223, 184, 99, 0.24);
+  border-color: #f2cf7c;
+  transform: translateY(-1px);
 }
 
-.thumbnailTrack {
-  display: flex;
-  gap: 14px;
-  padding: 8px 40vw;
-  max-width: 100%;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
+.ctaArrow {
+  color: #e6be66;
+  font-family: system-ui, sans-serif;
+  transition: transform 0.25s ease;
 }
 
-.thumbnailTrack::-webkit-scrollbar {
+.ctaButton:hover .ctaArrow {
+  transform: translateX(3px);
+}
+
+/* ================= RIGHT SPOTLIGHT ================= */
+.rightSpotlight {
   display: none;
 }
 
-.thumbWrapper {
-  position: relative;
-  width: 84px;
-  height: 52px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  opacity: 0.4;
-  flex-shrink: 0;
-  transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.thumbImage {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
-
-.thumbWrapper:hover {
-  opacity: 0.8;
-}
-
-.thumbActive {
-  opacity: 1 !important;
-  border-color: #1a3322;
-  transform: scale(1.12);
-  box-shadow: 0 8px 24px rgba(26, 51, 34, 0.15);
-}
-
-/* ================= LUXURY COUNTER & PROGRESS BAR ================= */
-.luxuryCounter {
+/* ================= BOTTOM ACTIVE DOT ================= */
+.mobileDots {
   position: absolute;
-  right: 4%;
-  bottom: 6%;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 15;
   display: flex;
   align-items: center;
-  gap: 14px;
-  z-index: 10;
-  color: #ffffff;
+  gap: 6px;
 }
 
-.currentNum { font-size: 0.95rem; font-weight: 500; color: #d4af37; letter-spacing: 0.08em; }
-.totalNum { font-size: 0.8rem; opacity: 0.3; }
-.progressBarTrack { position: relative; width: 60px; height: 1px; background-color: rgba(255, 255, 255, 0.12); overflow: hidden; }
-.progressBarFill { height: 100%; width: 0; background-color: #d4af37; animation: fillHorizontal linear forwards; }
+.mobileDot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+}
 
-@keyframes fillHorizontal { from { width: 0%; } to { width: 100%; } }
+.mobileDotActive {
+  width: 18px;
+  background: #e5bc61;
+}
 
-/* ================= LIGHTBOX Fullscreen ================= */
+/* ================= VỆT SÓNG GỢN MÀU VÀNG Ở ĐÁY HERO ================= */
+
+/* =========================================
+   GOLDEN WAVE - SMOOTH FADE
+========================================= */
+
+.goldenWave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 12;
+  height: 36px;
+  pointer-events: none;
+
+  opacity: 0;
+  animation: waveReveal 0.9s ease-out 0.65s both;
+}
+
+@keyframes waveReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.goldenWaveSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+
+/* ================= LIGHTBOX FULLSCREEN ================= */
 .lightboxOverlay {
   position: fixed;
-  top: 0; 
-  left: 0; 
-  width: 100vw; 
+  inset: 0;
+  width: 100vw;
   height: 100vh;
-  
-  /* Tạo nền đen sâu, không xuyên thấu */
   background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
-  
   z-index: 99999;
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   overscroll-behavior: contain;
 }
 
-.lightboxImageContainer{
-    position:relative;
-    width:90vw;
-    height:60vh;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));
-
-    touch-action:pan-x;
+.lightboxImageContainer {
+  position: relative;
+  width: 92vw;
+  height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
 }
 
-.lightboxMainImage { 
+.lightboxMainImage {
   object-fit: contain;
-  /* Thêm viền mỏng để ảnh tách biệt với nền đen */
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.closeLightbox{
-  position:absolute;
-
-  top:18px;
-  right:18px;
-
-  width:60px;
-  height:60px;
-
-  border:none;
-  border-radius:999px;
-
-  background:rgba(0,0,0,.55);
-
-  backdrop-filter:blur(12px);
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  color:#fff;
-
-  cursor:pointer;
-
-  z-index:100002;
-
-  transition:.25s;
-
-  touch-action:manipulation;
-
-  -webkit-tap-highlight-color:transparent;
+.closeLightbox {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  z-index: 100002;
 }
 
-.closeLightbox:hover{
-  background:rgba(255,255,255,.18);
+.lightboxCounter {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: serif;
+  color: #fff;
 }
 
-.closeLightbox svg{
-  width:28px;
-  height:28px;
+.lightboxCurrent {
+  font-size: 1.1rem;
 }
 
-.lightboxBtn { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255, 255, 255, 0.4); cursor: pointer; padding: 40px 24px; z-index: 100000; transition: color 0.3s; }
-.lightboxBtn:hover { color: #d4af37; }
-.lightboxLeft { left: 2%; } .lightboxRight { right: 2%; }
-.lightboxCounter { margin-top: 24px; display: flex; align-items: center; gap: 8px; font-family: serif; color: #fff; }
-.lightboxCurrent { font-size: 1.1rem; } .lightboxTotal { opacity: 0.4; }
-
-/* ================= RESPONSIVE SYSTEM ================= */
-@media (max-width: 1024px) {
-  .heroSection { height: 48vh; }
-  .thumbnailTrack { padding: 6px 35vw; }
-  .thumbWrapper { width: 70px; height: 44px; }
+.lightboxTotal {
+  opacity: 0.45;
 }
 
-@media (max-width: 768px) {
-  .heroSection { height: 42vh; min-height: 300px; }
-  
-  /* Ẩn bộ nút góc dưới của slider thường (vì đã có thanh thumb lướt dưới chân) */
-  .premiumNavControls, .luxuryCounter { display: none; }
-  
-  .thumbnailTrack { padding: 6px 40vw; }
-  .thumbWrapper { width: 64px; height: 40px; }
+@media (prefers-reduced-motion: reduce) {
+  .slideImage,
+  .sliderOverlay,
+  .goldenWave,
+  .reveal1,
+  .reveal2,
+  .reveal3,
+  .reveal4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
-  /* ĐỊNH VỊ LẠI LIGHTBOX CHO MOBILE (GIỮ NÚT NHƯNG GỌN HƠN) */
-  .lightboxImageContainer { width: 92vw; height: 60vh; }
-  .lightboxBtn { padding: 20px 10px; color: rgba(255, 255, 255, 0.6); }
-  .lightboxLeft { left: 0px; }
-  .lightboxRight { right: 0px; }
-  .closeLightbox { top: 24px; right: 24px; }
-  .desktopOnly {
-    display: none !important;
+/* ================= TABLET & DESKTOP (>= 900px) ================= */
+@media (min-width: 900px) {
+  .heroSection {
+    height: auto;
+    min-height: 76svh;
+    justify-content: flex-end;
+    padding: 112px 44px 62px;
+  }
+
+  .slideImage {
+    object-position: 28% 58%;
+  }
+
+  .sliderOverlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 7, 5, 0.72) 0%,
+      rgba(10, 7, 5, 0.14) 45%,
+      rgba(10, 7, 5, 0.46) 100%
+    );
+  }
+
+  .heroGrid {
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .ctaWrap {
+    margin-top: 22px;
+  }
+
+  .ctaButton {
+    min-height: 46px;
+    padding: 10px 22px;
+    font-size: 0.98rem;
+  }
+
+  .rightSpotlight {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 310px;
+    max-width: 310px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(14, 10, 7, 0.72);
+    border: 1px solid rgba(223, 184, 99, 0.34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    pointer-events: auto;
+  }
+
+  .rightKicker {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #e6be66;
+  }
+
+  .rightTitle {
+    margin: 0;
+    font-family: "Playfair Display", "Noto Serif JP", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.28;
+    color: #fffcf6;
+  }
+
+  .rightDesc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(248, 240, 224, 0.88);
+  }
+
+  .rightDivider {
+    height: 1px;
+    width: 100%;
+    margin: 4px 0;
+    background: linear-gradient(90deg, rgba(223, 184, 99, 0.4), rgba(223, 184, 99, 0.05));
+  }
+
+  .rightMetaRow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rightNote {
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    color: rgba(235, 222, 198, 0.75);
+  }
+
+  .rightLink {
+    align-self: flex-start;
+    color: #ecc872;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rightLink:hover {
+    color: #ffe093;
+    transform: translateX(3px);
+  }
+
+  .goldenWave {
+    height: 52px;
+  }
+
+  .mobileDots {
+    display: none;
+  }
+}
+
+
+
+/* =========================================
+   PERFORMANCE & MOTION OPTIMIZATION
+========================================= */
+
+/* Không tạo hiệu ứng chuyển động không cần thiết */
+.ctaButton,
+.ctaArrow,
+.rightLink {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Tránh animation khi người dùng không muốn chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .slideImage,
+  .sliderOverlay,
+  .goldenWave,
+  .reveal1,
+  .reveal2,
+  .reveal3,
+  .reveal4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Tắt hiệu ứng zoom trên thiết bị cảm ứng khi không cần hover */
+@media (hover: none) {
+  .ctaButton:hover {
+    transform: none;
+  }
+
+  .rightLink:hover {
+    transform: none;
   }
 }

@@ -1,47 +1,78 @@
+
 "use client";
 
-import { useEffect, useRef, useState, UIEvent, MouseEvent } from "react";
+import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./MenuPreview.module.css";
 import { localizePath, type Locale } from "@/app/i18n";
 import type { MenuPreviewItem } from "@/app/data/menu";
 
-// Định nghĩa từ điển đa ngôn ngữ cho các chuỗi text tĩnh của component
 const menuUiDictionary = {
   ja: {
-    eyebrow: "RECOMMENDED",
+    eyebrow: "にいむらのおすすめ",
     title: "おすすめメニュー",
+    subtitle: "長年愛される、にいむら自慢の味をお楽しみください。",
     teishoku: "定食",
     tanpin: "単品",
-    viewAll: "全メニューを見る",
+    viewAll: "すべてのメニューを見る",
+    number: "おすすめ",
+    rank: "人気メニュー",
+    previous: "前のメニュー",
+    next: "次のメニュー",
+    explore: "メニューを見る",
   },
   en: {
-    eyebrow: "RECOMMENDED",
-    title: "Recommended Menu",
-    teishoku: "Set",
-    tanpin: "À La Carte",
-    viewAll: "View Full Menu",
+    eyebrow: "A TASTE OF NIIMURA",
+    title: "Our Special Menu",
+    subtitle: "Discover the signature flavors loved by generations.",
+    teishoku: "Set meal",
+    tanpin: "À la carte",
+    viewAll: "Explore Our Full Menu",
+    number: "RECOMMENDED",
+    rank: "NIIMURA FAVORITE",
+    previous: "Previous menu",
+    next: "Next menu",
+    explore: "Explore menu",
   },
   vi: {
-    eyebrow: "MÓN ĐỀ XUẤT",
-    title: "Thực Đơn Gợi Ý",
+    eyebrow: "HƯƠNG VỊ NIIMURA",
+    title: "Món ăn đặc sắc",
+    subtitle: "Khám phá những hương vị làm nên dấu ấn của Niimura.",
     teishoku: "Set cơm",
     tanpin: "Món lẻ",
-    viewAll: "Xem toàn bộ thực đơn",
+    viewAll: "Khám phá toàn bộ thực đơn",
+    number: "ĐỀ XUẤT",
+    rank: "MÓN ĐƯỢC YÊU THÍCH",
+    previous: "Món trước",
+    next: "Món tiếp theo",
+    explore: "Khám phá món ăn",
   },
   zh: {
-    eyebrow: "店长推荐",
-    title: "推荐菜品",
-    teishoku: "定食",
+    eyebrow: "新村的美味精选",
+    title: "人气推荐",
+    subtitle: "品尝深受喜爱的经典风味，感受新村的用心。",
+    teishoku: "套餐",
     tanpin: "单点",
     viewAll: "查看完整菜单",
+    number: "推荐",
+    rank: "人气菜单",
+    previous: "上一个菜单",
+    next: "下一个菜单",
+    explore: "查看菜单",
   },
   ko: {
-    eyebrow: "RECOMMENDED",
+    eyebrow: "니이무라의 특별한 맛",
     title: "추천 메뉴",
+    subtitle: "오랫동안 사랑받아 온 니이무라의 대표 메뉴를 만나보세요.",
     teishoku: "정식",
     tanpin: "단품",
     viewAll: "전체 메뉴 보기",
+    number: "추천 메뉴",
+    rank: "인기 메뉴",
+    previous: "이전 메뉴",
+    next: "다음 메뉴",
+    explore: "메뉴 보기",
   },
 };
 
@@ -50,178 +81,377 @@ interface MenuPreviewProps {
   locale: Locale;
 }
 
-export default function MenuPreview({ data, locale }: MenuPreviewProps) {
-  const sliderRef = useRef<HTMLDivElement>(null);
+function ArrowIcon({
+  direction = "right",
+}: {
+  direction?: "left" | "right";
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={direction === "left" ? styles.arrowLeft : undefined}
+    >
+      <path
+        d="M4.5 12h14M12.5 5.5 19 12l-6.5 6.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function MenuPreview({
+  data,
+  locale,
+}: MenuPreviewProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  // =====================================
+  // TOUCH SWIPE REFERENCES
+  // =====================================
+
+  const touchStartRef = useRef<{
+    x: number;
+    y: number;
+    time: number;
+  } | null>(null);
+
   const currentLocale = locale || "ja";
-  const ui = menuUiDictionary[currentLocale];
 
-  // 💡 BƯỚC LỌC QUAN TRỌNG: Chỉ lấy những món có isFeatured khác false
-  const filteredData = data.filter((item) => item.isFeatured !== false);
-  const originLength = filteredData.length;
+  const ui =
+    menuUiDictionary[currentLocale] || menuUiDictionary.ja;
 
-  // Tránh crash nếu sau khi lọc không còn món nào hiển thị
-  if (originLength === 0) return null;
+  const items = useMemo(
+    () => data.filter((item) => item.isFeatured !== false),
+    [data]
+  );
 
-  // Tạo mảng xoay vòng vô hạn từ danh sách đã lọc
-  const extendedData = [...filteredData, ...filteredData, ...filteredData];
-  
-  const [activeVirtualIndex, setActiveVirtualIndex] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(0);
+  if (items.length === 0) return null;
 
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider || originLength === 0) return;
+  const safeIndex = selectedIndex % items.length;
 
-    const initSetup = () => {
-      const cardWidth = 360 + 48; // width + gap
-      slider.scrollLeft = cardWidth * originLength;
+  const goTo = (index: number) => {
+    setSelectedIndex(
+      (index + items.length) % items.length
+    );
+  };
+
+  // =====================================
+  // TOUCH SWIPE HANDLERS
+  // =====================================
+
+  const handleTouchStart = (
+    e: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+
+    const touch = e.touches[0];
+
+    touchStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      time: Date.now(),
     };
-    
-    setTimeout(initSetup, 50);
-  }, [originLength]);
-
-  const handleScroll = (e: UIEvent<HTMLDivElement>) => {
-    const slider = e.currentTarget;
-    if (!slider || originLength === 0) return;
-
-    const cardWidth = 360 + 48; 
-    const currentScroll = slider.scrollLeft;
-
-    if (currentScroll < cardWidth * (originLength - 1)) {
-      slider.style.scrollBehavior = "auto";
-      slider.scrollLeft = currentScroll + cardWidth * originLength;
-    } 
-    else if (currentScroll >= cardWidth * originLength * 2) {
-      slider.style.scrollBehavior = "auto";
-      slider.scrollLeft = currentScroll - cardWidth * originLength;
-    }
-
-    const sliderCenter = slider.getBoundingClientRect().left + slider.offsetWidth / 2;
-    const children = slider.children;
-    let closestVirtualIndex = 0;
-    let minDistance = Infinity;
-
-    for (let i = 0; i < children.length; i++) {
-      const childRect = children[i].getBoundingClientRect();
-      const childCenter = childRect.left + childRect.width / 2;
-      const distance = Math.abs(sliderCenter - childCenter);
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestVirtualIndex = i;
-      }
-    }
-    
-    setActiveVirtualIndex(closestVirtualIndex);
-    setActiveIndex(closestVirtualIndex % originLength);
   };
 
-  const handleCardClick = (e: MouseEvent<HTMLAnchorElement>, virtualIndex: number) => {
-    if (virtualIndex !== activeVirtualIndex) {
-      e.preventDefault();
-      
-      const slider = sliderRef.current;
-      if (!slider) return;
+  const handleTouchEnd = (
+    e: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (!touchStartRef.current || e.changedTouches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
 
-      slider.style.scrollBehavior = "smooth";
-      const cardWidth = 360 + 48;
-      slider.scrollLeft = virtualIndex * cardWidth;
+    const touch = e.changedTouches[0];
+
+    const deltaX =
+      touch.clientX - touchStartRef.current.x;
+
+    const deltaY =
+      touch.clientY - touchStartRef.current.y;
+
+    const duration =
+      Date.now() - touchStartRef.current.time;
+
+    touchStartRef.current = null;
+
+    // Ignore small movements and vertical scrolling
+    if (
+      Math.abs(deltaX) < 45 ||
+      Math.abs(deltaX) < Math.abs(deltaY) * 1.2
+    ) {
+      return;
+    }
+
+    // Ignore gestures that last too long
+    if (duration > 800) return;
+
+    // Swipe left = next menu
+    if (deltaX < 0) {
+      goTo(safeIndex + 1);
+    }
+
+    // Swipe right = previous menu
+    if (deltaX > 0) {
+      goTo(safeIndex - 1);
     }
   };
 
-  const scrollToItem = (targetIndex: number) => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-    
-    slider.style.scrollBehavior = "smooth";
-    const cardWidth = 360 + 48;
-    slider.scrollLeft = cardWidth * originLength + (targetIndex * cardWidth);
+  const handleTouchCancel = () => {
+    touchStartRef.current = null;
   };
+
+  // =====================================
+  // MENU DATA
+  // =====================================
+
+  const getName = (item: MenuPreviewItem) =>
+    item.name?.[currentLocale] || item.name?.ja || "";
 
   return (
-    <section className={styles.splitSection} id="menu">
-      
-      <div className={styles.sectionMeta}>
-        <p className={styles.eyebrow}>{ui.eyebrow}</p>
-        <h2 className={styles.mainTitle}>{ui.title}</h2>
+    <section className={styles.menuSection} id="menu">
+      <div className={styles.decorTop} aria-hidden="true">
+        <span className={styles.decorFlower}>✿</span>
+        <span className={styles.decorPetal}>✿</span>
       </div>
 
-      <div className={styles.menuSliderOuter}>
-        <div 
-          className={styles.menuPreviewSlider} 
-          ref={sliderRef}
-          onScroll={handleScroll}
-        >
-          {extendedData.map((item, index) => {
-            const isActive = index === activeVirtualIndex;
-            const currentName = item?.name?.[currentLocale] || item?.name?.["ja"] || "";
-            
-            return (
-              <Link 
-                href={localizePath(item.href, currentLocale)} 
-                className={`${styles.previewCard} ${isActive ? styles.activeCard : ""}`} 
-                key={`${item.id}-${index}`}
-                onClick={(e) => handleCardClick(e, index)}
-              >
-                <div className={styles.imageWrapper}>
-                  <img 
-                    src={`/images/osusume/${item.image}`} 
-                    alt={currentName} 
-                    className={styles.menuImage}
-                    loading="lazy"
-                  />
-                </div>
-                
-                <div className={styles.cardInfo}>
-                  <div className={styles.titleRow}>
-                    <span className={styles.title}>{currentName}</span>
+      <div className={styles.menuInner}>
+        <header className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} />
+            {ui.eyebrow}
+            <span className={styles.eyebrowLine} />
+          </span>
+
+          <h2 className={styles.sectionTitle}>
+            {ui.title}
+          </h2>
+
+          <p className={styles.sectionSubtitle}>
+            {ui.subtitle}
+          </p>
+
+          <span
+            className={styles.headerOrnament}
+            aria-hidden="true"
+          >
+            ✧
+          </span>
+        </header>
+
+        <div className={styles.carousel}>
+          {/* TOUCH SWIPE AREA */}
+          <div
+            className={styles.carouselStage}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchCancel}
+          >
+            {items.map((item, index) => {
+              const offset =
+                index === safeIndex
+                  ? 0
+                  : index ===
+                      (safeIndex - 1 + items.length) %
+                        items.length
+                    ? -1
+                    : index ===
+                        (safeIndex + 1) % items.length
+                      ? 1
+                      : index < safeIndex
+                        ? -2
+                        : 2;
+
+              const isActive = index === safeIndex;
+
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`${styles.menuCard} ${
+                    isActive
+                      ? styles.menuCardActive
+                      : styles.menuCardSide
+                  }`}
+                  style={
+                    {
+                      "--offset": offset,
+                    } as React.CSSProperties
+                  }
+                  onClick={() => goTo(index)}
+                  aria-label={`${getName(item)}${
+                    isActive ? "" : ` - ${ui.explore}`
+                  }`}
+                  aria-pressed={isActive}
+                  tabIndex={Math.abs(offset) > 1 ? -1 : 0}
+                >
+                  <div className={styles.cardImage}>
+                    <Image
+                      src={`/images/osusume/${item.image}`}
+                      alt={getName(item)}
+                      fill
+                      priority={isActive}
+                      sizes="(max-width: 700px) 76vw, 560px"
+                      className={styles.dishImage}
+                    />
+
+                    <span className={styles.imageOverlay} />
+
+                    {isActive && (
+                      <span className={styles.rankBadge}>
+                        <span className={styles.rankCrown}>
+                          ♛
+                        </span>
+
+                        <span className={styles.rankSmall}>
+                          {ui.rank}
+                        </span>
+
+                        <strong>No.1</strong>
+                      </span>
+                    )}
+
+                    <span className={styles.imageCounter}>
+                      {String(index + 1).padStart(2, "0")}
+                      <span>
+                        {" "}
+                        / {String(items.length).padStart(2, "0")}
+                      </span>
+                    </span>
                   </div>
-                  
-                  {item.prices ? (
-                    <div className={styles.pricesBlock}>
-                      <div className={styles.priceLine}>
-                        <span className={styles.priceLabel}>{ui.teishoku}</span>
-                        <strong className={styles.priceValue}>{item.prices.teishoku}</strong>
-                      </div>
-                      <div className={styles.priceLine}>
-                        <span className={styles.priceLabelSecondary}>{ui.tanpin}</span>
-                        <span className={styles.priceValueSecondary}>{item.prices.tanpin}</span>
+
+                  <div className={styles.cardInfo}>
+                    <div className={styles.cardText}>
+                      <span className={styles.cardEyebrow}>
+                        {ui.number} ·{" "}
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <h3 className={styles.cardTitle}>
+                        {getName(item)}
+                      </h3>
+
+                      <div className={styles.priceRow}>
+                        {item.prices?.teishoku && (
+                          <span>
+                            {ui.teishoku}
+                            <strong>
+                              {item.prices.teishoku}
+                            </strong>
+                          </span>
+                        )}
+
+                        {item.prices?.tanpin && (
+                          <span>
+                            {ui.tanpin}
+                            <strong>
+                              {item.prices.tanpin}
+                            </strong>
+                          </span>
+                        )}
                       </div>
                     </div>
-                  ) : null}
-                </div>
-              </Link>
-            );
-          })}
+
+                    <span className={styles.cardArrow}>
+                      <ArrowIcon />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* DESKTOP / TABLET ARROWS */}
+          {items.length > 1 && (
+            <>
+              <button
+                type="button"
+                className={`${styles.carouselArrow} ${styles.carouselArrowPrev}`}
+                onClick={() => goTo(safeIndex - 1)}
+                aria-label={ui.previous}
+              >
+                <ArrowIcon direction="left" />
+              </button>
+
+              <button
+                type="button"
+                className={`${styles.carouselArrow} ${styles.carouselArrowNext}`}
+                onClick={() => goTo(safeIndex + 1)}
+                aria-label={ui.next}
+              >
+                <ArrowIcon />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* DOTS / COUNTER */}
+        {items.length > 1 && (
+          <div className={styles.carouselControls}>
+            <div
+              className={styles.dots}
+              aria-label="Menu selection"
+            >
+              {items.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.dot} ${
+                    index === safeIndex
+                      ? styles.dotActive
+                      : ""
+                  }`}
+                  onClick={() => goTo(index)}
+                  aria-label={`${index + 1} / ${items.length}`}
+                  aria-current={
+                    index === safeIndex ? "true" : undefined
+                  }
+                />
+              ))}
+            </div>
+
+            <span className={styles.slideCount}>
+              <strong>
+                {String(safeIndex + 1).padStart(2, "0")}
+              </strong>
+
+              <span>
+                {" "}
+                / {String(items.length).padStart(2, "0")}
+              </span>
+            </span>
+          </div>
+        )}
+
+        {/* BOTTOM CTA */}
+        <div className={styles.bottomArea}>
+          <span className={styles.bottomCaption}>
+            MADE WITH CARE. SERVED WITH PRIDE.
+          </span>
+
+          <Link
+            href={localizePath("/menu", currentLocale)}
+            className={styles.viewAllButton}
+          >
+            <span>{ui.viewAll}</span>
+
+            <span className={styles.viewAllArrow}>
+              <ArrowIcon />
+            </span>
+          </Link>
         </div>
       </div>
 
-      <div className={styles.paginationDots}>
-        {filteredData.map((_, index) => (
-          <button
-            key={index}
-            className={`${styles.dot} ${index === activeIndex ? styles.activeDot : ""}`}
-            onClick={() => scrollToItem(index)}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+      <div className={styles.decorBottom} aria-hidden="true">
+        <span>✿</span>
       </div>
-
-      <div className={styles.linkWrapper}>
-        <Link className={styles.luxuryButton} href={localizePath("/menu", currentLocale)}>
-          <span className={styles.buttonBg}></span>
-          <span className={styles.buttonBorder}></span>
-          <span className={styles.buttonContent}>
-            <span className={styles.buttonText}>{ui.viewAll}</span>
-            <span className={styles.arrowIcon}>
-              <svg width="26" height="12" viewBox="0 0 26 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 1L25 6M25 6L20 11M25 6H1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </span>
-          </span>
-        </Link>
-      </div>
-
     </section>
   );
 }

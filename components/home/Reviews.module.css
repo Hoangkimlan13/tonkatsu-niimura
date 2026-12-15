@@ -1,287 +1,521 @@
 .reviewsSection {
-  padding: 60px 20px;
-  background-color: var(--rice, #fffdf7);
-  border-top: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #22140d 0%,
+    #3b2316 210px,
+    #f6ecd9 360px,
+    #f8f0e1 100%
+  );
+  padding-bottom: 42px;
+  color: #24150e;
+  font-family: var(--font-serif, "Noto Serif JP", Georgia, serif);
+}
+
+/* Ảnh nền Hero Banner duy nhất phía trên */
+.heroBannerBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 360px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroBannerImg {
+  object-fit: cover;
+  object-position: 75% 45%;
+  opacity: 0.92;
+}
+
+.heroBannerScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 13, 7, 0.92) 0%,
+    rgba(24, 13, 7, 0.72) 45%,
+    rgba(24, 13, 7, 0.18) 78%,
+    rgba(24, 13, 7, 0.28) 100%
+  );
+}
+
+/* Hoa anh đào góc trên trái */
+.sakuraTopLeft {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 230px;
+  height: 170px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Cánh hoa rơi */
+.petal {
+  position: absolute;
+  width: 16px;
+  height: 11px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #f9b8c7, #ec7f99);
+  opacity: 0.75;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(-25deg);
+}
+
+.petal1 {
+  top: 255px;
+  right: 22px;
+  transform: rotate(32deg) scale(1.1);
+}
+
+.petal2 {
+  bottom: 105px;
+  right: 46px;
+  transform: rotate(-40deg) scale(0.95);
+}
+
+.petal3 {
+  bottom: 36px;
+  left: 105px;
+  transform: rotate(15deg) scale(0.85);
+}
+
+.petal4 {
+  bottom: 18px;
+  left: 88px;
+  transform: rotate(-55deg) scale(0.7);
 }
 
 .container {
-  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
   margin: 0 auto;
+  padding: 0 18px;
 }
 
-.sectionHeader {
-  text-align: center;
+/* Phần đầu: Tiêu đề bên trái */
+.heroTopArea {
+  position: relative;
+  min-height: 175px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 34px;
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  letter-spacing: 0.3em;
-  color: var(--gold);
-  margin-bottom: 16px;
-  font-size: 12px;
-  font-weight: 600;
+.headerTextCol {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  padding-left: 26px;
+}
+
+.titleDivider {
+  width: 210px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(215, 175, 115, 0.85),
+    rgba(215, 175, 115, 0.1)
+  );
+  margin-bottom: 14px;
 }
 
 .mainTitle {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 24px;
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #fffdf8;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
-/* Huy hiệu co giãn linh hoạt */
+.subTitle {
+  margin: 10px 0 0;
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 400;
+  color: #f3e8d2;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* 2 Huy hiệu Rating */
 .trustBadges {
-  display: flex;
-  justify-content: center;
-  gap: 16px; /* Giảm gap một chút để dễ thở hơn trên mobile */
-  flex-wrap: nowrap; /* Ép không cho xuống dòng trên mọi kích thước màn hình */
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: -12px;
+  margin-bottom: 22px;
 }
 
-.badgeCard {
-  flex: 1; /* Chia đều độ rộng cho cả 2 badge */
-  min-width: 0; /* Cho phép co lại dưới flexbox mà không bị tràn */
+.badgePill {
   display: flex;
   align-items: center;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 10px 14px; /* Giảm nhẹ padding mặc định */
+  gap: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.94);
+  border: 1.5px solid rgba(212, 178, 126, 0.75);
+  box-shadow: 0 6px 20px rgba(32, 18, 10, 0.14);
   text-decoration: none;
-  color: #333;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  color: #23150e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.badgeCard:hover {
+.badgePill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 24px rgba(32, 18, 10, 0.2);
 }
 
-.badgeLogo {
-  margin-right: 8px; /* Thu gọn khoảng cách logo */
-  flex-shrink: 0; /* Không cho phép logo bị bóp méo */
-}
-
-.badgeInfo {
+.badgeTextCol {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0; /* Chống tràn văn bản bên trong */
+  gap: 2px;
 }
 
-.badgeRating {
+.badgeScoreRow {
   display: flex;
   align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.badgeScore {
+  font-size: 1.45rem;
   font-weight: 700;
-  font-size: 1rem; /* Giảm nhẹ từ 1.1rem xuống 1rem */
-  line-height: 1.2;
+  color: #1c120c;
+  font-family: Georgia, serif;
 }
 
 .badgeStars {
-  color: #ffb400;
-  margin-left: 4px;
-  font-size: 0.8rem;
+  font-size: 1.12rem;
+  letter-spacing: 1px;
+  color: #f5a623;
 }
 
-.badgeLabel {
-  font-size: 0.7rem; /* Giảm nhẹ từ 0.75rem */
-  color: #718096;
-  white-space: nowrap; /* Giúp nhãn text dài không bị rớt dòng lộn xộn */
-  overflow: hidden;
-  text-overflow: ellipsis; /* Tạo dấu ... nếu text quá dài */
-  width: 100%;
+.emptyBadgeStar {
+  color: #d8c39e;
 }
 
-/* Container cho Slider trượt ngang trên mobile, hiển thị lưới đẹp mắt trên desktop */
-.sliderWrapper {
-  position: relative;
-  margin-top: 30px;
+.badgeSub {
+  font-size: 0.78rem;
+  color: #4f3d30;
+  font-family: var(--font-sans, system-ui, sans-serif);
 }
 
+/* Danh sách thẻ đánh giá */
 .sliderContainer {
   display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* Ẩn scrollbar trên Firefox */
-  padding: 10px 0;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.sliderContainer::-webkit-scrollbar {
-  display: none; /* Ẩn scrollbar trên Chrome/Safari */
-}
-
-/* Thẻ đánh giá mượt mà */
 .reviewCard {
-  flex: 0 0 100%; /* Chiếm trọn bề ngang trên mobile */
-  scroll-snap-align: start;
-  background: white;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  position: relative;
-  box-sizing: border-box;
-}
-
-/* Responsive Desktop: Hiển thị 2 cột nếu màn hình lớn */
-@media (min-width: 768px) {
-  .reviewCard {
-    flex: 0 0 calc(50% - 10px);
-  }
-}
-
-/* Responsive Desktop Lớn: Hiển thị 3 hoặc 4 cột tùy ý */
-@media (min-width: 1024px) {
-  .reviewCard {
-    flex: 0 0 calc(33.333% - 13.3px);
-  }
-}
-
-.sourceWatermark {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-}
-
-.cardHeader {
-  display: flex;
+  display: grid;
+  grid-template-columns: 84px 1fr 178px;
   align-items: center;
-  margin-bottom: 16px;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(228, 211, 182, 0.85);
+  box-shadow: 0 6px 20px rgba(75, 48, 22, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.avatar {
-  width: 44px;
-  height: 44px;
+.reviewCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(75, 48, 22, 0.13);
+}
+
+/* Cột Avatar chữ cái đầu */
+.avatarCol {
+  position: relative;
+  width: 84px;
+  height: 84px;
+}
+
+.avatarCircle {
+  position: relative;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  background: #f0f0f0;
-  color: #c71e2c;
+  background: linear-gradient(135deg, #f5ead4 0%, #dfc494 100%);
+  border: 2px solid #fff6e5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 1.85rem;
   font-weight: 700;
-  font-size: 1.2rem;
-  margin-right: 12px;
+  color: #4c2e16;
+}
+
+.avatarSourceBadge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #eadbc2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cột Nội dung */
+.bodyCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.topMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .authorName {
-  font-weight: 700;
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #1f130c;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-.metaRow {
+.moreDots {
+  font-size: 1.2rem;
+  color: #7d6b5d;
+  letter-spacing: 1px;
+  line-height: 1;
+  user-select: none;
+}
+
+.ratingDateRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: #718096;
+  gap: 12px;
+}
+
+.stars {
+  font-size: 1.08rem;
+  letter-spacing: 2px;
+  color: #f5a623;
+  line-height: 1;
+}
+
+.emptyStars {
+  color: #e2d2b5;
+}
+
+.dateText {
+  font-size: 0.82rem;
+  color: #7c6a5a;
+  font-family: var(--font-sans, system-ui, sans-serif);
 }
 
 .comment {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #4a5568;
+  margin: 4px 0 0;
+  font-size: 0.94rem;
   font-style: italic;
-  margin-bottom: 20px;
-  min-height: 80px; /* Đảm bảo chiều cao tối thiểu cho text */
+  line-height: 1.45;
+  color: #2c1d14;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-.verifiedLabel {
+/* Cột Ảnh bên phải */
+.thumbBox {
+  position: relative;
+  width: 178px;
+  height: 102px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.thumbImg {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.thumbBox:hover .thumbImg {
+  transform: scale(1.05);
+}
+
+/* Điều hướng dưới cùng */
+.bottomControls {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  border-top: 1px dashed #e2e8f0;
-  padding-top: 12px;
-}
-
-.verifiedLink {
-  font-size: 0.8rem;
-  color: #4caf50;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.verifiedLink:hover {
-  text-decoration: underline;
-}
-
-/* Nút bấm và dấu chấm chuyển trang */
-.controls {
-  display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   gap: 16px;
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
-.navButton {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 50%;
+.pagerRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.circleArrowBtn {
   width: 40px;
   height: 40px;
+  border-radius: 50%;
+  border: 1px solid #decbb0;
+  background: rgba(255, 252, 246, 0.95);
+  color: #3a281c;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 3px 8px rgba(60, 38, 18, 0.08);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.navButton:hover {
-  background-color: #f7fafc;
+.circleArrowBtn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
 }
 
-.paginationDots {
+.dotsWrap {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: #cbd5e0;
   border: none;
-  padding: 0;
+  background: #dfd2be;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+  padding: 0;
+  transition: all 0.2s ease;
 }
 
 .activeDot {
-  background-color: #c71e2c;
-  transform: scale(1.2);
+  width: 12px;
+  height: 12px;
+  background: #d1942a;
 }
 
-@media (max-width: 480px) {
+/* Nút View More trên Google Maps */
+.viewMorePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.92);
+  border: 1.5px solid #cfa96b;
+  color: #5b3b18;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(75, 48, 18, 0.1);
+  transition: all 0.2s ease;
+  font-family: Georgia, serif;
+}
+
+.viewMorePill:hover {
+  background: #ffffff;
+  border-color: #b88b3d;
+  transform: translateY(-1px);
+}
+
+.pillArrow {
+  font-size: 1.05rem;
+  margin-left: 2px;
+}
+
+/* Họa tiết sóng Nhật (Seigaiha) mờ ở góc dưới */
+.reviewsSection::after {
+  content: "";
+  position: absolute;
+  left: -30px;
+  bottom: -20px;
+  width: 240px;
+  height: 150px;
+  background-image: radial-gradient(
+      circle at 50% 100%,
+      transparent 38%,
+      rgba(203, 173, 125, 0.35) 40%,
+      rgba(203, 173, 125, 0.35) 43%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      transparent 58%,
+      rgba(203, 173, 125, 0.28) 60%,
+      rgba(203, 173, 125, 0.28) 63%,
+      transparent 65%
+    );
+  background-size: 56px 28px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Responsive Mobile */
+@media (max-width: 720px) {
+  .heroTopArea {
+    min-height: 145px;
+    padding-top: 22px;
+  }
+
+  .headerTextCol {
+    padding-left: 8px;
+  }
+
   .trustBadges {
-    gap: 8px; /* Thu hẹp tối đa khoảng cách giữa 2 badge */
-    padding: 0 4px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 8px;
   }
 
-  .badgeCard {
-    padding: 8px 10px; /* Thu gọn ruột để vừa màn hình đứng */
-    border-radius: 8px;
+  .reviewCard {
+    grid-template-columns: 58px 1fr 102px;
+    gap: 11px;
+    padding: 12px;
   }
 
-  .badgeLogo {
-    width: 20px !important; /* Thu nhỏ nhẹ logo SVG */
-    height: 20px !important;
-    margin-right: 6px;
+  .avatarCol,
+  .avatarCircle {
+    width: 58px;
+    height: 58px;
   }
 
-  .badgeRating {
-    font-size: 0.9rem;
+  .avatarCircle {
+    font-size: 1.35rem;
   }
 
-  .badgeStars {
-    font-size: 0.7rem;
-    margin-left: 2px;
+  .avatarSourceBadge {
+    width: 24px;
+    height: 24px;
   }
 
-  .badgeLabel {
-    font-size: 0.65rem;
+  .thumbBox {
+    width: 102px;
+    height: 76px;
+  }
+
+  .comment {
+    font-size: 0.84rem;
   }
 }

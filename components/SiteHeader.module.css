@@ -1,52 +1,70 @@
 .siteHeader {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 100;
   width: 100%;
-  background-color: rgba(250, 246, 238, 0.85);
-  border-bottom: 1px solid rgba(197, 155, 79, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 7, 5, 0.56) 0%,
+    rgba(10, 7, 5, 0.16) 72%,
+    transparent 100%
+  );
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .headerScrolled {
-  background-color: rgba(250, 246, 238, 0.98);
-  box-shadow: 0 12px 40px rgba(23, 61, 53, 0.03);
-  border-bottom-color: rgba(197, 155, 79, 0.2);
+  background: rgba(13, 9, 7, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(212, 175, 55, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.headerDrawerOpen {
+  background: #14100d;
+  border-bottom-color: rgba(212, 175, 55, 0.16);
 }
 
 .container {
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
   display: flex;
-  height: 90px;
+  height: 62px;
   max-width: 1440px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;
-  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0 14px;
+  transition: height 0.3s ease;
 }
 
 .headerScrolled .container {
-  height: 74px;
+  height: 58px;
 }
 
+/* LOGO - hạ chiều cao gọn và cân trục với nút bên phải */
 .logoLink {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
 }
 
 .logoWrapper {
   position: relative;
-  height: 48px;
-  width: 130px;
-  transition: transform 0.3s ease;
+  height: 36px;
+  width: 124px;
+  display: flex;
+  align-items: center;
 }
 
 .logoImage {
   object-fit: contain;
-  filter: invert(1) brightness(0.12);
+  object-position: left center;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
 }
 
 /* ================= NAV DESKTOP ================= */
@@ -59,13 +77,14 @@
   font-size: 0.88rem;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #1a1a1a;
+  color: #f8f2e6;
   padding: 10px 0;
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .navLink:hover {
-  color: #c59b4f;
+  color: #dfb863;
 }
 
 .navLink::after {
@@ -75,7 +94,7 @@
   left: 50%;
   height: 1.5px;
   width: 0;
-  background-color: #c59b4f;
+  background-color: #dfb863;
   transform: translateX(-50%);
   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -84,597 +103,457 @@
   width: 100%;
 }
 
-/* ================= ACTIONS RIGHT ================= */
 .rightActions {
   display: none;
-  align-items: center;
-  gap: 20px;
 }
 
-/* --- Lang Button Tinh Chỉnh --- */
-.langContainer {
+/* ================= MOBILE CONTROLS ================= */
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mobileLangContainer {
   position: relative;
 }
 
-.customLangBtn {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(197, 155, 79, 0.2);
-  cursor: pointer;
-  display: flex;
+.mobileLangPill {
+  display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
-  border-radius: 30px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.langLabelText {
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(16, 12, 9, 0.45);
+  border: 1px solid rgba(223, 184, 99, 0.58);
+  color: #f6efe2;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1a1a1a;
-  margin: 0 6px 0 8px; /* Giúp giãn cách chữ và icon đều đặn */
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.customLangBtn:hover, .customLangBtnActive {
-  color: #c59b4f;
-  background-color: #ffffff;
-  border-color: #c59b4f;
-  box-shadow: 0 4px 12px rgba(197, 155, 79, 0.1);
+.mobileLangPill:hover,
+.customLangBtnActive {
+  border-color: #ecc872;
+  background: rgba(24, 18, 13, 0.78);
 }
 
-.langIcon {
+.mobileGlobeIcon {
   width: 15px;
   height: 15px;
+  color: #f2e8d5;
+  flex-shrink: 0;
 }
 
-.chevronIcon {
-  width: 10px;
-  height: 10px;
-  opacity: 0.5;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.mobileLangCode {
+  display: inline-block;
+  line-height: 1;
+}
+
+.mobileChevronIcon {
+  width: 12px;
+  height: 12px;
+  color: #e6be66;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
 .chevronIconRotated {
   transform: rotate(180deg);
-  opacity: 0.9;
-  color: #c59b4f;
 }
 
 .langDropdownList {
   position: absolute;
-  top: 135%;
+  top: calc(100% + 6px);
   right: 0;
-  background: #ffffff;
-  border: 1px solid rgba(197, 155, 79, 0.15);
+  min-width: 112px;
+  background: rgba(17, 13, 10, 0.97);
+  border: 1px solid rgba(223, 184, 99, 0.35);
+  border-radius: 12px;
   padding: 6px;
   display: flex;
   flex-direction: column;
-  min-width: 140px;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(23, 61, 53, 0.08);
-  animation: fadeInDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  gap: 2px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  z-index: 150;
 }
 
 .langDropdownItem {
-  background: transparent;
-  border: none;
-  padding: 9px 12px;
-  text-align: left;
-  font-size: 0.8rem;
-  color: #444444;
-  cursor: pointer;
-  border-radius: 6px;
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #efe5d2;
+  font-size: 0.82rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  text-align: left;
+  cursor: pointer;
+}
+
+.langDropdownItem:hover,
+.langActive {
+  background: rgba(223, 184, 99, 0.16);
+  color: #ecc872;
 }
 
 .bulletActive {
-  display: inline-block;
-  color: transparent;
+  color: #dfb863;
+  font-size: 0.9rem;
 }
 
-.langDropdownItem:hover {
-  background-color: rgba(197, 155, 79, 0.05);
-  color: #c59b4f;
-}
-
-.langActive {
-  background-color: rgba(197, 155, 79, 0.08) !important;
-  color: #c59b4f;
-  font-weight: 600;
-}
-
-.langActive .bulletActive {
-  color: #c59b4f;
-}
-
-/* ================= LUXURY BUTTONS ================= */
-.btnPhone, .btnReservation {
+.hamburger {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(16, 12, 9, 0.4);
+  border: 1.5px solid rgba(223, 184, 99, 0.72);
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 4px; 
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btnPhone {
-  padding: 0 22px;            
-  font-size: 0.78rem;        
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  height: 40px;              
-  background-color: var(--gold, #b88a44);
-  color: #faf6ee;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
-}
-
-.btnPhone:hover {
-  background-color: transparent;
-  color: #11342b; 
-  border: 1px solid #11342b;
-  border-color: #11342b;
-  transform: translateY(-2px);
-}
-
-.btnReservation {
-  padding: 0 22px;            
-  font-size: 0.78rem;        
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  height: 40px;              
-  background-color: #11342b;
-  color: #faf6ee;
-  border: 1px solid #11342b;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 3px;
+  padding: 0;
+  flex-shrink: 0;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.btnReservation:hover {
-  background-color: #c59b4f; /* Chuyển sang vàng đồng của thương hiệu */
-  color: #ffffff; /* Chữ trắng sáng cho nổi bật trên nền vàng */
-  border-color: #c59b4f; /* Viền cùng màu nền */
-  transform: translateY(-2px); /* Nút nổi lên nhẹ */
-  box-shadow: 0 8px 20px rgba(197, 155, 79, 0.3); /* Đổ bóng sang trọng */
+.hamburger:hover {
+  border-color: #f0cb75;
+  background: rgba(26, 19, 14, 0.68);
 }
 
-.btnReservation:active {
-  transform: translateY(0); /* Nút "ấn" xuống khi click */
-  box-shadow: 0 2px 10px rgba(197, 155, 79, 0.2);
+.hamburgerLine {
+  width: 14px;
+  height: 1.5px;
+  border-radius: 999px;
+  background-color: #dfb863;
 }
 
-.deliveryTextGroup {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.95rem;
+.closeMark {
+  color: #e6be66;
+  font-size: 0.9rem;
+  line-height: 1;
   font-weight: 600;
 }
 
-.textDivider {
-  opacity: 0.5;
-  font-weight: 300;
+/* ================= MOBILE DRAWER MENU ================= */
+.mobileMenu {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  background: #14100d;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
-.menuInDeliveryBtn {
+
+.headerScrolled .mobileMenu {
+  top: 58px;
+}
+
+.mobileMenuContainer {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 16px 16px 36px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 52px;
-  background-color: #11342b;
-  color: #fff;
-  border-radius: 12px; /* Bo góc mềm mại hơn */
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  
-  /* Tạo chiều sâu */
-  border: 1px solid rgba(197, 155, 79, 0.3);
-  box-shadow: 0 4px 12px rgba(17, 52, 43, 0.15);
+  flex-direction: column;
+  gap: 14px;
 }
-
-.menuInDeliveryBtn::before {
-  content: 'delivery_dining';
-  font-family: 'Material Symbols Outlined';
-  margin-right: 10px;
-  font-size: 24px;
-  opacity: 0.9;
-}
-
-/* Thêm hiệu ứng hover/active rõ ràng hơn */
-.menuInDeliveryBtn:active {
-  background-color: #c59b4f;
-  color: #11342b;
-  transform: translateY(2px); /* Hiệu ứng nhấn xuống */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* ================= CONTROLS MOBILE ================= */
-.mobileControls {
-  display: flex;
-  align-items: center;
-  gap: 0; 
-}
-
 
 .topActionButtons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
+}
+
+.btnMobilePhone,
+.btnMobileReserve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .btnMobilePhone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background-color: var(--gold, #b88a44); 
-  color: #faf6ee;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 12px;
-  border-radius: 8px;
-  text-decoration: none;
+  color: #f5ebd6;
+  border: 1px solid rgba(223, 184, 99, 0.45);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .btnMobileReserve {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #11342b;
-  color: #faf6ee;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 12px;
-  border-radius: 8px;
-  text-decoration: none;
+  color: #16110c;
+  background: linear-gradient(135deg, #ecc872, #cf9f42);
 }
-
-.hamburger {
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 26px;
-  height: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.hamburgerLine {
-  display: block;
-  width: 26px;
-  height: 1.5px;
-  background-color: #111111;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hamburgerActive .hamburgerLine:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-}
-.hamburgerActive .hamburgerLine:nth-child(2) {
-  transform: translateY(-10px) rotate(-45deg);
-}
-
-/* ================= MOBILE MENU ================= */
-.mobileMenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  max-height: calc(100vh - 100%);
-  overflow-y: auto;
-  background-color: #faf6ee;
-  border-bottom: 1px solid rgba(23, 61, 53, 0.08);
-  padding: 32px 24px 48px 24px;
-  box-shadow: 0 20px 50px rgba(23, 61, 53, 0.12);
-  
-  animation: fadeInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.mobileMenuContainer {
-  max-width: 500px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.mobileFeaturedActions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.featuredActionBtn {
-  display: flex;
-  align-items: center;      
-  justify-content: center;   
-  height: 46px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 30px;
-  gap: 8px;                 
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #11342b;
-  border: 1px solid rgba(197, 155, 79, 0.25);
-  box-shadow: 0 4px 12px rgba(23, 61, 53, 0.03);
-  opacity: 0; /* Để ẩn đi trước khi animation chạy */
-  animation: fadeInUpItem 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.featuredActionBtn:active {
-  background-color: #ffffff;
-  border-color: #c59b4f;
-  color: #c59b4f;
-  box-shadow: 0 6px 16px rgba(197, 155, 79, 0.1);
-}
-
 
 .mobileLinksGrid {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  padding: 8px 0;
+  border-top: 1px solid rgba(223, 184, 99, 0.14);
 }
 
 .mobileNavLink {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  padding: 18px 4px;
-  color: #11342b;
+  min-height: 48px;
+  padding: 10px 4px;
+  color: #f8f2e6;
   text-decoration: none;
-  border-bottom: 1px solid rgba(197, 155, 79, 0.15);
-  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(223, 184, 99, 0.14);
 }
 
 .mobileNavLinkInner {
   display: flex;
   align-items: center;
+  gap: 12px;
 }
 
-/* Thêm icon vào nút Delivery cho đồng bộ */
-.menuInDeliveryBtn::before {
-  content: 'delivery_dining';
-  font-family: 'Material Symbols Outlined';
-  margin-right: 8px;
+.mobileNavIcon {
   font-size: 20px;
-}
-
-.mobileNavLink:active {
-  background-color: rgba(197, 155, 79, 0.06); /* Nền hắt nhẹ màu vàng ấm */
-  padding-left: 12px; /* Chữ dịch nhẹ sang phải tạo hiệu ứng phản hồi động */
-  color: #c59b4f; /* Đổi chữ sang màu vàng đồng sang trọng */
-}
-
-.mobileNavLink:active .mobileNavArrow {
-  color: #c59b4f;
-  opacity: 1; 
-  transform: translateX(4px); 
+  line-height: 1;
+  width: 22px;
+  text-align: center;
+  color: #f2e8d5;
 }
 
 .mobileNavLabel {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  line-height: 1.25;
 }
 
 .mobileNavArrow {
-  width: 16px;
-  height: 16px;
-  color: #11342b;
-  opacity: 0.4;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.mobileLinksGrid .mobileNavLink:last-child {
-  border-bottom: none;
+  font-size: 18px;
+  line-height: 1;
+  color: rgba(248, 242, 230, 0.45);
 }
 
 .mobileMenuFooter {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 14px;
+  padding-top: 2px;
 }
 
 .menuInDeliveryBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(223, 184, 99, 0.28);
+  background: rgba(223, 184, 99, 0.06);
+  color: #f5ebd6;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.deliveryTextGroup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 50px;
-  /* Thay vì một ô màu trắng thô, ta dùng một lớp nền mịn hòa vào màu kem của background */
-  background-color: rgba(23, 61, 53, 0.04); 
-  border: 1px solid rgba(197, 155, 79, 0.2);
-  border-radius: 100px; /* Bo tròn tuyệt đối viên thuốc */
-  padding: 0 24px;
-  color: #11342b;
-  transition: all 0.25s ease;
+  gap: 6px;
 }
 
-.menuInDeliveryBtn:active {
-  background-color: rgba(197, 155, 79, 0.1);
-  border-color: #c59b4f;
-}
-
-/* SEGMENTED CONTROL MOBILE */
 .mobileLangSection {
-  width: 100%;
   display: flex;
   justify-content: center;
 }
 
 .mobileLangTrack {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr); 
-  background-color: rgba(23, 61, 53, 0.05);
-  padding: 4px;
-  border-radius: 30px;
-  width: 100%;
-  box-shadow: 0 4px 12px #11342b26;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .mobileLangTab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: transparent;
-  border: none;
-  font-size: 0.70rem; 
-  font-weight: 500;
-  color: #555555;
-  padding: 8px 4px;
-  text-align: center;
-  border-radius: 20px;
-  transition: all 0.3s ease;
-  white-space: nowrap; /* Ngăn không cho chữ xuống dòng */
+  color: #ddd2be;
+  font-size: 0.78rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .mobileLangTabActive {
-  color: #ffffff !important;
-  font-weight: 600;
-  background-color: #11342b;
-  box-shadow: 0 4px 10px rgba(17, 52, 43, 0.2); 
+  border-color: #dfb863;
+  background: rgba(223, 184, 99, 0.2);
+  color: #f3cf7b;
 }
-
 
 .mobileBrandIntro {
-  color: #8c734b;
-  font-size: 1rem;
+  margin: 0;
   text-align: center;
-  margin: 30px 20px 20px;
-  letter-spacing: 0.05em;
-  line-height: 1.6;
-  font-weight: 500;
-  
-  /* Tạo không gian cho gạch chân */
-  padding-bottom: 12px;
-  position: relative;
-}
-
-/* Tạo gạch chân bằng pseudo-element */
-.mobileBrandIntro::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%; /* Căn giữa */
-  transform: translateX(-50%); /* Căn giữa tuyệt đối */
-  width: 60px; /* Độ dài gạch chân - bạn có thể chỉnh số này (ví dụ: 40px, 80px) */
-  height: 2px;
-  background-color: #8c734b;
-  border-radius: 2px; /* Bo tròn đầu gạch chân cho sang trọng */
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: rgba(245, 235, 214, 0.75);
 }
 
 .socialWrapper {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 25px;
-  padding: 10px 0 40px;
+  justify-content: center;
+  gap: 18px;
 }
 
 .iconLink {
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  width: 32px;
+  height: 32px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .svgIcon {
-  object-fit: contain;
-  width: 26px;
-  height: 26px;
-  transition: transform 0.3s;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-
-.iconLink:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(214, 175, 55, 0.5); /* Sáng viền vàng đồng nhẹ */
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.iconLink:hover .svgIcon {
-  transform: scale(1.1);
-}
-
-
-/* Tăng độ sang trọng cho câu giới thiệu */
-.mobileBrandIntro {
-  color: #8c734b;
-  font-size: 0.75rem;
-  text-align: center;
-  margin: 30px 20px 20px;
-  letter-spacing: 0.1em;
-  font-weight: 300;
-  border-top: 1px solid rgba(140, 115, 75, 0.2);
-  padding-top: 20px;
-}
-
-/* Đảm bảo các icon cùng màu vàng đồng sang trọng */
-.monochromeIcon {
-  color: #8c734b !important;
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
-}
-
-.monochromeIcon:hover {
-  opacity: 1;
-}
-
-/* Style cho phần Copyright */
 .copyright {
-  color: #a8a8a8;
-  font-size: 0.65rem;
+  margin: 0;
   text-align: center;
-  letter-spacing: 0.05em;
-  font-family: sans-serif;
+  font-size: 0.7rem;
+  color: rgba(245, 235, 214, 0.45);
 }
 
-.socialWrapper {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  padding: 10px 0 20px;
-}
+/* ================= TABLET & DESKTOP (>= 1024px) ================= */
+@media (min-width: 1024px) {
+  .container {
+    height: 84px;
+    padding: 0 36px;
+  }
 
-/* RESPONSIVE */
-@media (min-width: 1200px) {
-  .desktopNav { display: flex; align-items: center; gap: 36px; }
-  .rightActions { display: flex; }
-  .mobileControls { display: none; }
-}
+  .headerScrolled .container {
+    height: 70px;
+  }
 
-@media (min-width: 768px) and (max-width: 1199px) {
-  .container { padding: 0 32px; }
-  .rightActions { display: flex; }
-  .mobileControls { display: flex; gap: 0;}
-  .mobileControls .btnMobileReserve { display: none; }
-  .tabletDesktopActions {
+  .logoWrapper {
+    height: 44px;
+    width: 168px;
+  }
+
+  .mobileControls,
+  .mobileMenu {
+    display: none;
+  }
+
+  .desktopNav {
     display: flex;
-    gap: 15px;
+    align-items: center;
+    gap: 28px;
   }
-  .topActionButtons {
-    display: none !important;
+
+  .rightActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-  
-}
 
-@media (max-width: 767px) {
-  .container { padding: 0 20px; height: 74px; }
-  .logoWrapper { height: 40px; width: 110px; }
-}
+  .langContainer {
+    position: relative;
+  }
 
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeInUpItem {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  .customLangBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(16, 12, 9, 0.45);
+    border: 1px solid rgba(223, 184, 99, 0.55);
+    color: #f8f2e6;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .customLangBtn:hover {
+    border-color: #ecc872;
+  }
+
+  .langIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .chevronIcon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+  }
+
+  .btnPhone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(223, 184, 99, 0.45);
+    background: rgba(16, 12, 9, 0.45);
+    color: #f8f2e6;
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .btnPhone:hover {
+    border-color: #ecc872;
+    color: #ecc872;
+  }
+
+  .btnReservation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ecc872, #cf9f42);
+    color: #16110c;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .btnReservation:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
 }

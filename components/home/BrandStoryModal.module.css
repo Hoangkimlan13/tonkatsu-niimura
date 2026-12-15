@@ -1,0 +1,845 @@
+
+/* =========================================================
+   TONKATSU NIIMURA — BRAND STORY MODAL
+   Direction: Neo Japanese Luxury / 2027
+========================================================= */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+
+  padding: 24px;
+  box-sizing: border-box;
+
+  background: rgba(10, 8, 6, 0.78);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  isolation: isolate;
+  animation: backdropIn 0.25s ease both;
+}
+
+/* =========================
+   MAIN MODAL
+========================= */
+
+.modal {
+  position: relative;
+
+  width: min(960px, 100%);
+  max-height: calc(100dvh - 48px);
+
+  overflow: hidden;
+
+  border: 1px solid rgba(208, 174, 112, 0.35);
+  border-radius: 8px;
+
+  background: #f5ead6;
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  animation: modalIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modalScroll {
+  width: 100%;
+  max-height: calc(100dvh - 48px);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: #b18b52 transparent;
+}
+
+.modalScroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modalScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modalScroll::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #b28b52;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.closeButton {
+  position: absolute;
+  z-index: 10;
+  top: 20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: rgba(20, 18, 15, .38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.closeButton:hover {
+  background: #c39a5c;
+  border-color: #e5c58c;
+  transform: rotate(90deg);
+}
+
+.closeButton span {
+  position: absolute;
+  width: 17px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.closeButton span:first-child {
+  transform: rotate(45deg);
+}
+
+.closeButton span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.modalHero {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: #21180f;
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.015);
+  animation: heroImageReveal 1.2s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.heroOverlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 12, 9, .88) 0%,
+      rgba(15, 12, 9, .68) 36%,
+      rgba(15, 12, 9, .12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(12, 9, 6, .75) 0%,
+      transparent 65%
+    );
+}
+
+.modalHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(232, 201, 147, .45);
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255, 255, 255, .055) 50%,
+    transparent 60%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 690px;
+  padding: 72px 76px 76px;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #e4c28a;
+  font-family: Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.heroEyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: #d8b477;
+}
+
+.heroContent h2 {
+  margin: 23px 0 18px;
+  color: #fffaf1;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .035em;
+  text-wrap: balance;
+  white-space: pre-line;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .25);
+}
+
+.heroContent p {
+  max-width: 510px;
+  margin: 0;
+  color: rgba(255, 249, 237, .82);
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: .94rem;
+  line-height: 2;
+  letter-spacing: .025em;
+  white-space: pre-line;
+}
+
+.heroEst {
+  position: absolute;
+  z-index: 3;
+  right: 30px;
+  bottom: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 245, 224, .8);
+  font-family: Arial, sans-serif;
+  font-size: .62rem;
+  letter-spacing: .22em;
+}
+
+.heroEst::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: #d9b879;
+}
+
+/* =========================
+   CONTENT AREA
+========================= */
+
+.content {
+  position: relative;
+  padding: 76px 76px 45px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(255, 255, 255, .95),
+      transparent 58%
+    ),
+    linear-gradient(145deg, #faf4e9, #f0e4d0);
+}
+
+.content::before {
+  content: "NIIMURA";
+  position: absolute;
+  top: 24px;
+  right: -15px;
+  color: rgba(151, 111, 57, .045);
+  font-family: Georgia, serif;
+  font-size: clamp(5rem, 13vw, 11rem);
+  font-weight: 700;
+  letter-spacing: .05em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.introBlock {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 20px;
+  color: #a77c40;
+  font-family: Arial, sans-serif;
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.introBlock h3 {
+  margin: 0 0 25px;
+  color: #211a13;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .035em;
+  white-space: pre-line;
+}
+
+.introBlock p {
+  max-width: 670px;
+  margin: 0 auto;
+  color: #675746;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: .94rem;
+  line-height: 2.15;
+  letter-spacing: .015em;
+  white-space: pre-line;
+}
+
+/* =========================
+   ORNAMENTAL DIVIDER
+========================= */
+
+.goldDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 52px 0 44px;
+}
+
+.goldDivider span {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(165, 122, 62, .7)
+  );
+}
+
+.goldDivider span:last-child {
+  transform: rotate(180deg);
+}
+
+.goldDivider i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #b48a4b;
+  transform: rotate(45deg);
+}
+
+/* =========================
+   BRAND VALUES — 3 CARDS
+========================= */
+
+.valuesGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.valuesGrid article {
+  position: relative;
+  min-width: 0;
+  padding: 29px 24px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(164, 127, 73, .2);
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .7),
+      rgba(255, 255, 255, .23)
+    );
+  box-shadow:
+    0 8px 28px rgba(73, 48, 20, .035),
+    0 1px 0 rgba(255, 255, 255, .8) inset;
+  text-align: center;
+  transition:
+    transform .35s cubic-bezier(.2, .8, .2, 1),
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.valuesGrid article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 38px;
+  height: 2px;
+  background: #b58a4c;
+  transform: translateX(-50%);
+  transition: width .35s ease;
+}
+
+.valuesGrid article:hover {
+  transform: translateY(-6px);
+  border-color: rgba(174, 130, 66, .5);
+  box-shadow: 0 18px 38px rgba(73, 48, 20, .09);
+}
+
+.valuesGrid article:hover::before {
+  width: 70px;
+}
+
+.valueNumber {
+  display: block;
+  margin-bottom: 20px;
+  color: #b38b51;
+  font-family: Georgia, serif;
+  font-size: 2.1rem;
+  font-style: italic;
+  line-height: 1;
+  opacity: .9;
+}
+
+.valuesGrid h4 {
+  margin: 0 0 13px;
+  color: #2b2117;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.valuesGrid p {
+  margin: 0;
+  color: #756451;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: .8rem;
+  line-height: 1.9;
+}
+
+/* =========================
+   CLOSING BRAND MESSAGE
+========================= */
+
+.closing {
+  position: relative;
+  z-index: 1;
+  margin-top: 58px;
+  padding: 40px 15px 15px;
+  border-top: 1px solid rgba(164, 127, 73, .22);
+  text-align: center;
+}
+
+.closingLine {
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 0 auto 22px;
+  background: linear-gradient(90deg, #9d7037, #e3c58d);
+}
+
+.closing p {
+  margin: 0 0 13px;
+  color: #342518;
+  font-family:
+    "Noto Serif JP",
+    "Noto Serif SC",
+    "Noto Serif KR",
+    serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .08em;
+}
+
+.closingSub {
+  color: #a17b48;
+  font-family: Arial, sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .35em;
+}
+
+/* =========================
+   BOTTOM CLOSE BUTTON
+========================= */
+
+.bottomClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  min-width: 150px;
+  margin: 30px auto 0;
+  padding: 13px 27px;
+  border: 1px solid rgba(113, 83, 48, .42);
+  border-radius: 999px;
+  color: #453321;
+  background: rgba(255, 255, 255, .3);
+  font-family: inherit;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition:
+    color .3s ease,
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.bottomClose:hover {
+  color: #fffaf0;
+  border-color: #2b2118;
+  background: #2b2118;
+  transform: translateY(-2px);
+}
+
+.bottomClose span:last-child {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroImageReveal {
+  from { transform: scale(1.055); }
+  to { transform: scale(1.015); }
+}
+
+@media (max-width: 700px) {
+  .backdrop {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    border-radius: 6px;
+  }
+
+  .modalScroll {
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+  .backdrop {
+    padding: 18px;
+  }
+
+  .modal,
+  .modalScroll {
+    max-height: 92vh;
+  }
+
+  .modalHero {
+    min-height: 390px;
+  }
+
+  .heroContent {
+    padding: 60px 45px 68px;
+  }
+
+  .content {
+    padding: 60px 42px 38px;
+  }
+
+  .valuesGrid {
+    gap: 10px;
+  }
+
+  .valuesGrid article {
+    padding: 25px 15px;
+  }
+
+  .valuesGrid h4 {
+    font-size: .93rem;
+  }
+
+  .valuesGrid p {
+    font-size: .76rem;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .backdrop {
+    padding: 9px;
+    align-items: center;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 17px;
+  }
+
+  .modalScroll {
+    max-height: 94dvh;
+  }
+
+  .closeButton {
+    top: 13px;
+    right: 13px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .modalHero {
+    min-height: 350px;
+  }
+
+  .heroImage {
+    object-position: 57% center;
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(14, 10, 7, .92) 0%,
+        rgba(14, 10, 7, .53) 58%,
+        rgba(14, 10, 7, .08) 100%
+      );
+  }
+
+  .heroContent {
+    padding: 40px 25px 58px;
+  }
+
+  .heroEyebrow {
+    font-size: .59rem;
+    letter-spacing: .2em;
+  }
+
+  .heroContent h2 {
+    margin: 18px 0 13px;
+    font-size: clamp(1.9rem, 8vw, 2.55rem);
+    line-height: 1.42;
+  }
+
+  .heroContent p {
+    font-size: .82rem;
+    line-height: 1.9;
+  }
+
+  .heroEst {
+    right: 19px;
+    bottom: 17px;
+    font-size: .54rem;
+    letter-spacing: .15em;
+  }
+
+  .content {
+    padding: 49px 22px 30px;
+  }
+
+  .content::before {
+    top: 10px;
+    right: -10px;
+    font-size: 5rem;
+  }
+
+  .kicker {
+    margin-bottom: 16px;
+    font-size: .6rem;
+    letter-spacing: .22em;
+  }
+
+  .introBlock h3 {
+    margin-bottom: 18px;
+    font-size: 1.65rem;
+    line-height: 1.55;
+  }
+
+  .introBlock p {
+    font-size: .85rem;
+    line-height: 2;
+  }
+
+  .goldDivider {
+    margin: 35px 0 29px;
+  }
+
+  .goldDivider span {
+    width: 55px;
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .valuesGrid article {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 15px;
+    align-items: center;
+    padding: 20px 17px;
+    text-align: left;
+    border-radius: 11px;
+  }
+
+  .valuesGrid article::before {
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    transform: none;
+  }
+
+  .valuesGrid article:hover {
+    transform: none;
+  }
+
+  .valueNumber {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    font-size: 1.65rem;
+    text-align: center;
+  }
+
+  .valuesGrid h4 {
+    grid-column: 2;
+    margin: 0 0 5px;
+    font-size: .94rem;
+  }
+
+  .valuesGrid p {
+    grid-column: 2;
+    font-size: .77rem;
+    line-height: 1.75;
+  }
+
+  .closing {
+    margin-top: 37px;
+    padding: 30px 5px 10px;
+  }
+
+  .closing p {
+    font-size: 1rem;
+    letter-spacing: .04em;
+  }
+
+  .closingSub {
+    font-size: .56rem;
+    letter-spacing: .25em;
+  }
+
+  .bottomClose {
+    margin-top: 23px;
+    padding: 12px 25px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .heroContent {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+
+  .content {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .introBlock h3 {
+    font-size: 1.48rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .modal,
+  .heroImage {
+    animation: none;
+  }
+
+  .valuesGrid article,
+  .closeButton,
+  .bottomClose {
+    transition: none;
+  }
+}
