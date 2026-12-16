@@ -1,0 +1,847 @@
+/* =========================================
+   NIIMURA DELIVERY MODAL
+   Japanese Premium / iOS-inspired 2027
+========================================= */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow-y: auto;
+  background: rgba(17, 24, 20, 0.58);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: backdropIn 240ms ease both;
+}
+
+.modalSheet {
+  --niimura-green: #173d30;
+  --niimura-green-deep: #102c23;
+  --niimura-gold: #b99a62;
+  --niimura-cream: #f8f6f0;
+  --niimura-text: #242820;
+  --niimura-muted: #77796f;
+
+  position: relative;
+  width: min(100%, 590px);
+  max-height: min(90vh, 850px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 42px 46px 27px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 27px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(185, 154, 98, 0.10),
+      transparent 32%
+    ),
+    var(--niimura-cream);
+  color: var(--niimura-text);
+  box-shadow:
+    0 32px 100px rgba(0, 0, 0, 0.24),
+    0 5px 20px rgba(0, 0, 0, 0.08);
+  animation: modalIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 61, 48, 0.25) transparent;
+}
+
+.modalSheet::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modalSheet::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(23, 61, 48, 0.22);
+}
+
+.iosGrabber {
+  display: none;
+}
+
+/* Close button */
+
+.closeBtn {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(23, 61, 48, 0.10);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--niimura-green);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.closeBtn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.closeBtn:hover {
+  transform: rotate(90deg);
+  border-color: var(--niimura-green);
+  background: var(--niimura-green);
+  color: white;
+}
+
+.closeBtn:focus-visible,
+.platformRow:focus-visible,
+.guideToggle:focus-visible,
+.guidePageLink:focus-visible {
+  outline: 3px solid rgba(185, 154, 98, 0.55);
+  outline-offset: 4px;
+}
+
+/* Header */
+
+.modalHeader {
+  max-width: 440px;
+  margin: 0 auto 31px;
+  text-align: center;
+}
+
+.headerMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.headerMarkLine {
+  width: 25px;
+  height: 1px;
+  background: var(--niimura-gold);
+}
+
+.eyebrowPill {
+  color: #927849;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+}
+
+.modalTitle {
+  margin: 0;
+  color: var(--niimura-green-deep);
+  font-family: inherit;
+  font-size: clamp(25px, 4vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+}
+
+.modalSub {
+  max-width: 390px;
+  margin: 12px auto 0;
+  color: var(--niimura-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+}
+
+/* Section label */
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 13px;
+}
+
+.sectionLabelText {
+  flex: 0 0 auto;
+  color: #858477;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+}
+
+.sectionLabelLine {
+  width: 100%;
+  height: 1px;
+  background: rgba(23, 61, 48, 0.13);
+}
+
+/* Delivery platform cards */
+
+.platformList {
+  display: grid;
+  gap: 11px;
+}
+
+.platformRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 16px;
+  min-height: 91px;
+  padding: 15px 17px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 61, 48, 0.10);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.78);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(30, 40, 30, 0.025);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.platformRow::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--niimura-gold);
+  content: "";
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.platformRow:hover {
+  transform: translateY(-2px);
+  border-color: rgba(185, 154, 98, 0.48);
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(30, 40, 30, 0.075);
+}
+
+.platformRow:hover::before {
+  opacity: 1;
+}
+
+.appIconUber,
+.appIconDemae {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 14px;
+}
+
+.appIconUber {
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.appIconUber strong {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.appIconDemae {
+  background: #d92735;
+  color: white;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.platformInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.platformName {
+  color: #20271f;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.platformDesc {
+  overflow: hidden;
+  color: #85867d;
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+}
+
+.platformAction {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(23, 61, 48, 0.10);
+  border-radius: 50%;
+  background: #f6f5ef;
+  color: var(--niimura-green);
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.platformAction svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.platformRow:hover .platformAction {
+  transform: translate(2px, -2px);
+  background: var(--niimura-green);
+  color: white;
+}
+
+/* Home dining guide */
+
+.guideSection {
+  margin-top: 31px;
+}
+
+.guideSectionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.guideEyebrow {
+  color: #8c806a;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.guideAccent {
+  width: 35px;
+  height: 1px;
+  background: var(--niimura-gold);
+}
+
+.iosGroupCard {
+  overflow: hidden;
+  border: 1px solid rgba(23, 61, 48, 0.11);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.guideToggle {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 43px minmax(0, 1fr) 27px;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 17px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.guideToggle:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.guideBadgeIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(185, 154, 98, 0.28);
+  border-radius: 13px;
+  background: #f2eee3;
+  color: #987a45;
+}
+
+.guideBadgeIcon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guideHeading {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guideHeading strong {
+  color: #26372d;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.guideHeading > span {
+  color: #85867d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.toggleArrow {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0efe9;
+  color: var(--niimura-green);
+  transition:
+    transform 220ms ease,
+    background 220ms ease;
+}
+
+.toggleArrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggleArrowOpen {
+  transform: rotate(180deg);
+  background: #e9e8df;
+}
+
+/* Expandable steps */
+
+.stepsPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms ease,
+    opacity 220ms ease;
+}
+
+.stepsPanelOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.stepList {
+  min-height: 0;
+  margin: 0;
+  padding: 0 19px;
+  overflow: hidden;
+  list-style: none;
+}
+
+.stepList li {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(23, 61, 48, 0.08);
+}
+
+.stepNum {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eae8dd;
+  color: #8d7547;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.stepText {
+  padding-top: 3px;
+  color: #686b62;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Guide link */
+
+.guidePageLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 17px;
+  padding: 14px 0 15px;
+  border-top: 1px solid rgba(23, 61, 48, 0.09);
+  color: var(--niimura-green);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.guidePageLink:hover {
+  color: #9a7a42;
+}
+
+.guidePageLink svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease;
+}
+
+.guidePageLink:hover svg {
+  transform: translateX(4px);
+}
+
+/* Footer */
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(23, 61, 48, 0.10);
+}
+
+.footerBrand {
+  color: #657064;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.footerDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--niimura-gold);
+}
+
+.footerCaption {
+  color: #a09e91;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+}
+
+/* Animations */
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 700px) {
+  .backdrop {
+    padding: 20px;
+  }
+
+  .modalSheet {
+    width: min(100%, 540px);
+    padding: 38px 30px 24px;
+    border-radius: 23px;
+  }
+
+  .modalHeader {
+    margin-bottom: 26px;
+  }
+}
+
+/* Mobile: native iOS-style bottom sheet */
+
+@media (max-width: 520px) {
+  .backdrop {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(14, 22, 18, 0.48);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .modalSheet {
+    width: 100%;
+    max-width: 100%;
+    max-height: min(92dvh, 850px);
+    padding: 13px 21px max(22px, env(safe-area-inset-bottom));
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-bottom: 0;
+    border-radius: 25px 25px 0 0;
+    box-shadow: 0 -15px 60px rgba(0, 0, 0, 0.16);
+    animation: sheetIn 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .iosGrabber {
+    display: flex;
+    justify-content: center;
+    height: 17px;
+    margin-bottom: 10px;
+  }
+
+  .iosGrabber span {
+    width: 37px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(38, 50, 41, 0.20);
+  }
+
+  .closeBtn {
+    top: 25px;
+    right: 19px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .modalHeader {
+    max-width: 360px;
+    margin: 0 auto 23px;
+    padding: 0 22px;
+  }
+
+  .headerMark {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .headerMarkLine {
+    width: 17px;
+  }
+
+  .eyebrowPill {
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  .modalTitle {
+    font-size: clamp(22px, 6vw, 27px);
+    line-height: 1.35;
+  }
+
+  .modalSub {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .sectionLabel {
+    margin-bottom: 10px;
+  }
+
+  .sectionLabelText {
+    font-size: 8px;
+  }
+
+  .platformList {
+    gap: 9px;
+  }
+
+  .platformRow {
+    grid-template-columns: 49px minmax(0, 1fr) 31px;
+    gap: 12px;
+    min-height: 76px;
+    padding: 11px 12px;
+    border-radius: 14px;
+  }
+
+  .appIconUber,
+  .appIconDemae {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .appIconUber {
+    font-size: 12px;
+  }
+
+  .appIconUber strong {
+    font-size: 13px;
+  }
+
+  .appIconDemae {
+    font-size: 12px;
+  }
+
+  .platformName {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .platformDesc {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .platformAction {
+    width: 30px;
+    height: 30px;
+  }
+
+  .guideSection {
+    margin-top: 23px;
+  }
+
+  .guideEyebrow {
+    font-size: 8px;
+  }
+
+  .guideToggle {
+    grid-template-columns: 38px minmax(0, 1fr) 25px;
+    gap: 10px;
+    padding: 13px 12px;
+  }
+
+  .guideBadgeIcon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+  }
+
+  .guideBadgeIcon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .guideHeading strong {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .guideHeading > span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .toggleArrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  .stepList {
+    padding: 0 13px;
+  }
+
+  .stepList li {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px 0;
+  }
+
+  .stepNum {
+    width: 23px;
+    height: 23px;
+    font-size: 8px;
+  }
+
+  .stepText {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .guidePageLink {
+    margin: 0 13px;
+    padding: 12px 0 13px;
+    font-size: 10px;
+  }
+
+  .modalFooter {
+    margin-top: 18px;
+    padding-top: 13px;
+    gap: 7px;
+  }
+
+  .footerBrand {
+    font-size: 10px;
+  }
+
+  .footerCaption {
+    font-size: 7px;
+    letter-spacing: 0.09em;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0.7;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .modalSheet,
+  .platformRow,
+  .platformAction,
+  .guideToggle,
+  .toggleArrow,
+  .guidePageLink,
+  .guidePageLink svg {
+    animation: none;
+    transition: none;
+  }
+}

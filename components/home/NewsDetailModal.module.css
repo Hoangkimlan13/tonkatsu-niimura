@@ -1,0 +1,569 @@
+
+/* =========================================
+   NIIMURA - NEWS DETAIL MODAL
+   Japanese Luxury Editorial
+========================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 28px;
+
+  background: rgba(20, 15, 10, 0.78);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: overlayIn 0.3s ease both;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Main modal */
+
+.modal {
+  position: relative;
+
+  width: min(850px, 100%);
+  max-height: min(900px, 90vh);
+  max-height: min(900px, 90dvh);
+
+  overflow: hidden;
+
+  background: #fffaf1;
+  border: 1px solid rgba(205, 173, 111, 0.65);
+  border-radius: 8px;
+
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.42),
+    0 0 0 5px rgba(255, 250, 241, 0.06);
+
+  animation: modalIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Independent scrolling */
+
+.scrollArea {
+  width: 100%;
+  max-height: min(900px, 90vh);
+  max-height: min(900px, 90dvh);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c3a16a #f5ecdc;
+}
+
+/* Close button */
+
+.closeButton {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+
+  background: rgba(35, 26, 18, 0.68);
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.closeButton span {
+  position: absolute;
+
+  width: 17px;
+  height: 1.5px;
+
+  background: #fffaf1;
+  border-radius: 2px;
+}
+
+.closeButton span:first-child {
+  transform: rotate(45deg);
+}
+
+.closeButton span:last-child {
+  transform: rotate(-45deg);
+}
+
+.closeButton:hover {
+  background: #a9844d;
+  transform: rotate(90deg);
+}
+
+/* Hero image */
+
+.imageWrapper {
+  position: relative;
+
+  width: 100%;
+  height: 350px;
+
+  overflow: hidden;
+  background: #e8ddca;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.modal:hover .image {
+  transform: scale(1.025);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(27, 18, 11, 0.55),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.imageBrand {
+  position: absolute;
+  bottom: 22px;
+  left: 30px;
+
+  color: rgba(255, 250, 241, 0.88);
+
+  font-family: Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+}
+
+/* Article */
+
+.article {
+  position: relative;
+
+  padding: 42px 76px 45px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(222, 199, 157, 0.13),
+      transparent 45%
+    ),
+    #fffaf1;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-bottom: 17px;
+
+  color: #b08b50;
+}
+
+.ornament span {
+  width: 65px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b08b50
+  );
+}
+
+.ornament span:last-child {
+  transform: rotate(180deg);
+}
+
+.ornament i {
+  font-size: 25px;
+  font-style: normal;
+}
+
+.eyebrow {
+  margin: 0 0 23px;
+
+  color: #a48a65;
+
+  font-family: Georgia, serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+
+  text-align: center;
+}
+
+/* Metadata */
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.meta time {
+  color: #77634c;
+
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 16px;
+
+  border: 1px solid rgba(177, 139, 78, 0.7);
+  border-radius: 30px;
+
+  color: #92703d;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Title */
+
+.title {
+  max-width: 680px;
+
+  margin: 0 auto;
+
+  color: #39291d;
+
+  font-family:
+    "Noto Serif JP",
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    serif;
+
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.055em;
+
+  text-align: center;
+}
+
+.divider {
+  display: flex;
+  justify-content: center;
+
+  margin: 30px 0 34px;
+}
+
+.divider span {
+  width: 58px;
+  height: 2px;
+
+  background: #b08b50;
+}
+
+/* Body text */
+
+.content {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: #594838;
+
+  font-family:
+    "Noto Serif JP",
+    "Yu Mincho",
+    serif;
+
+  font-size: 1rem;
+  line-height: 2.25;
+  letter-spacing: 0.035em;
+}
+
+.content p {
+  margin: 0 0 22px;
+  white-space: pre-line;
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Signature */
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-top: 48px;
+  padding-top: 30px;
+
+  border-top: 1px solid rgba(170, 135, 78, 0.23);
+}
+
+.signatureLine {
+  width: 35px;
+  height: 2px;
+
+  margin-bottom: 17px;
+
+  background: #b08b50;
+}
+
+.signature p {
+  margin: 0;
+
+  color: #765a35;
+
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.signature > span {
+  margin-top: 8px;
+
+  color: #a38b69;
+
+  font-family: Georgia, serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+}
+
+.signature .since {
+  margin-top: 17px;
+
+  color: #b18a4d;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+}
+
+/* Bottom button */
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 180px;
+  min-height: 52px;
+
+  margin: 35px auto 0;
+  padding: 10px 28px;
+
+  border: 1px solid #aa844a;
+  border-radius: 50px;
+
+  background: transparent;
+  color: #805e32;
+
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backIcon {
+  font-family: Arial, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.backButton:hover {
+  color: #fffaf1;
+  background: #92703f;
+  box-shadow: 0 8px 22px rgba(100, 69, 31, 0.15);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 20px;
+  }
+
+  .imageWrapper {
+    height: 290px;
+  }
+
+  .article {
+    padding: 35px 42px 38px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 7px;
+  }
+
+  .scrollArea {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .imageWrapper {
+    height: 220px;
+  }
+
+  .closeButton {
+    top: 11px;
+    right: 11px;
+
+    width: 39px;
+    height: 39px;
+  }
+
+  .imageBrand {
+    left: 17px;
+    bottom: 15px;
+
+    font-size: 0.55rem;
+  }
+
+  .article {
+    padding: 29px 23px 27px;
+  }
+
+  .ornament {
+    margin-bottom: 14px;
+    gap: 13px;
+  }
+
+  .ornament span {
+    width: 42px;
+  }
+
+  .ornament i {
+    font-size: 21px;
+  }
+
+  .eyebrow {
+    margin-bottom: 20px;
+    font-size: 0.56rem;
+    letter-spacing: 0.2em;
+  }
+
+  .meta {
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+
+  .meta time {
+    font-size: 0.78rem;
+  }
+
+  .category {
+    padding: 4px 11px;
+    font-size: 0.68rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    line-height: 1.85;
+  }
+
+  .divider {
+    margin: 23px 0 25px;
+  }
+
+  .content {
+    font-size: 0.9rem;
+    line-height: 2.1;
+  }
+
+  .content p {
+    margin-bottom: 17px;
+  }
+
+  .signature {
+    margin-top: 34px;
+    padding-top: 25px;
+  }
+
+  .signature p {
+    font-size: 1rem;
+  }
+
+  .backButton {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+
+  .image,
+  .closeButton,
+  .backButton {
+    transition: none;
+  }
+}

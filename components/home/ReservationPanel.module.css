@@ -1,304 +1,406 @@
 .reservationSection {
-  background-color: var(--rice, #fffdf7);
-  padding: 60px 20px;
-  border-top: 1px solid rgba(139, 115, 85, 0.1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Lưới Grid tinh giản với khoảng cách thoáng đạt rộng rãi */
-.layoutGrid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 80px;
-  align-items: center;
-}
-
-/* --- CỘT TRÁI: THÔNG TIN TRANG TRỌNG --- */
-.header {
-  text-align: left;
-}
-
-.eyebrow {
-    font-family: var(--font-sans);
-    letter-spacing: .3em;
-    color: var(--gold);
-    margin-bottom: 16px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* Thêm vạch chỉ vàng nhỏ tinh tế bên cạnh Eyebrow */
-.eyebrow::after {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background-color: #8b7355;
-}
-
-.title {
-  font-size: 42px;
-  line-height: 1.5;
-  white-space: pre-line;
-  margin-bottom: 24px;
-  font-family: var(--font-serif);
-  color: var(--foreground);
-  letter-spacing: .02em;
-}
-
-.subtitle {
-    font-family: var(--font-sans);
-    color: var(--muted);
-    letter-spacing: .05em;
-    font-size: 15px;
-}
-
-/* --- CỘT PHẢI: HỘP THIỆP MỜI LUXURY CARD --- */
-.luxuryCard {
-  background: #ffffff;
-  border: 1px solid rgba(139, 115, 85, 0.2);
-  border-radius: 4px; /* Sử dụng góc vuông sắc nét cổ điển phong cách Nhật thay vì bo tròn rẻ tiền */
-  padding: 48px 40px;
-  box-shadow: 0 20px 50px rgba(139, 115, 85, 0.05);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #25160e 0%,
+    #3d2416 260px,
+    #f7edd9 360px,
+    #f9f1e2 100%
+  );
+  padding-bottom: 44px;
+  color: #23150e;
+  font-family: var(--font-serif, "Noto Serif JP", Georgia, serif);
 }
 
-.luxuryCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px rgba(139, 115, 85, 0.08);
-}
-
-/* Đường khung chỉ kép tinh xảo chạy ẩn bên trong */
-.luxuryCard::before {
+/* Họa tiết sóng Nhật mờ ở góc dưới */
+.reservationSection::after {
   content: "";
   position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  border: 1px solid rgba(139, 115, 85, 0.12);
+  left: -20px;
+  right: -20px;
+  bottom: -16px;
+  height: 110px;
+  background-image: radial-gradient(
+      circle at 50% 100%,
+      transparent 38%,
+      rgba(203, 173, 125, 0.34) 40%,
+      rgba(203, 173, 125, 0.34) 43%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      transparent 58%,
+      rgba(203, 173, 125, 0.26) 60%,
+      rgba(203, 173, 125, 0.26) 63%,
+      transparent 65%
+    );
+  background-size: 56px 28px;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ảnh nền không gian quán phía trên */
+.topBgWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 365px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.topBgImg {
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.85;
+}
+
+.topBgScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 13, 7, 0.62) 0%,
+    rgba(24, 13, 7, 0.76) 62%,
+    rgba(247, 237, 217, 0.96) 100%
+  );
+}
+
+/* Hoa anh đào góc trên trái */
+.sakuraCorner {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 210px;
+  height: 160px;
+  z-index: 3;
   pointer-events: none;
 }
 
-
-/* Tăng kích thước bao quanh cho riêng Icon Uber Eats */
-.uberEatsIcon {
-  width: auto !important;
-  height: 28px !important;
-  
-  /* Nền xám nhạt nhẹ nhàng */
-  background-color: #f3f3f3; 
-  padding: 4px 10px;
-  border-radius: 4px;
-  
-  display: inline-flex;
-  align-items: center;
-  margin-right: 14px;
-  
-  /* Màu xanh lá Uber Eats đặc trưng */
-  fill: #06C167 !important;
-  transition: all 0.3s ease;
+.petal {
+  position: absolute;
+  width: 14px;
+  height: 10px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #f9b8c7, #ec7f99);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 3;
 }
 
-.btnSecondary:hover .uberEatsIcon {
-  background-color: #0c2d1c; /* Khi hover nút bấm thì hộp chuyển sang nền tối */
-  fill: #06C167 !important;
+.petal1 {
+  top: 120px;
+  right: 26px;
+  transform: rotate(35deg);
 }
 
-/* Hiệu ứng tương tác khi di chuột vào nút bấm */
-.btnSecondary:hover .uberEatsIcon {
-  background-color: #ffffff; /* Đảo ngược nền hộp sang trắng khi hover */
-  fill: #06C167 !important;   /* Giữ nguyên màu xanh lá xịn của Uber Eats */
+.petal2 {
+  top: 325px;
+  left: 24px;
+  transform: rotate(-28deg);
 }
 
-/* Container chứa các nút bấm */
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.petal3 {
+  bottom: 92px;
+  right: 28px;
+  transform: rotate(22deg);
+}
+
+.container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 16px 0;
 }
 
-/* Nút bấm thiết kế tinh gọn dẹt phẳng kiểu tối giản Nhật Bản */
-.button {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 24px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 2px; /* Góc bo cực nhỏ tạo vẻ nghiêm túc, đắt tiền */
+/* Header */
+.header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 22px;
 }
 
-.btnIcon {
-  width: 16px;
-  height: 16px;
-  margin-right: 12px;
-  flex-shrink: 0;
-}
-
-/* Nút Đặt Bàn (Chủ đạo): Xanh lục Hoàng gia kết hợp viền sắc nét */
-.btnPrimary {
-  background-color: #0c2d1c;
-  color: #ffffff;
-  border: 1px solid #0c2d1c;
-}
-
-.btnPrimary:hover {
-  background-color: #071f13;
-  border-color: #071f13;
-  letter-spacing: 0.12em; /* Hiệu ứng dãn chữ nhẹ tinh tế khi hover */
-}
-
-/* Nút Delivery: Viền mỏng thanh mảnh nền trắng */
-.btnSecondary {
-  background-color: #ffffff;
-  color: #0c2d1c;
-  border: 1px solid rgba(12, 45, 28, 0.25);
-}
-
-.btnSecondary:hover {
-  background-color: rgba(12, 45, 28, 0.02);
-  border-color: #0c2d1c;
-}
-
-/* --- KHỐI ĐIỆN THOẠI (PHONE BLOCK) --- */
-.phoneBlock {
-  border-top: 1px solid rgba(139, 115, 85, 0.15); /* Thay nét đứt đứt bằng nét liền mảnh cao cấp */
-  padding-top: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 1;
-}
-
-.phoneLabel {
-  font-size: 0.75rem;
-  color: #8b7355;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.phoneLink {
-  font-family: var(--font-serif, "Noto Serif JP", serif);
-  font-size: 2rem;
-  font-weight: 500;
-  color: #0c2d1c; /* Đồng bộ màu xanh lục thẫm thay vì màu nâu xỉn */
-  text-decoration: none;
+.eyebrowWrap {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: color 0.3s ease, transform 0.3s ease;
+  margin-bottom: 6px;
 }
 
-.phoneLink:hover {
-  color: #8b7355;
-  transform: scale(1.02);
+.eyebrowLine {
+  width: 34px;
+  height: 1px;
+  background: rgba(226, 190, 128, 0.75);
 }
 
-.phoneIcon {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.5px;
+.eyebrow {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.2vw, 1.95rem);
+  font-weight: 600;
+  color: #fffdf8;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-.phoneNote {
-  font-size: 0.75rem;
-  color: #888888;
-  font-weight: 300;
+.heroTagline {
+  margin: 2px 0 12px;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #f4e8d2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
-/* --- ĐIỀU CHỈNH IPAD & TABLET (992px - 768px) --- */
-@media (max-width: 1024px) {
+.title {
+  margin: 0;
+  font-size: clamp(1.45rem, 4.8vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fffdf8;
+  white-space: pre-line;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.subtitle {
+  margin: 10px auto 0;
+  max-width: 480px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #f6ede0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* 2 Thẻ lớn song song */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf3e4 100%);
+  border: 1.5px solid rgba(209, 168, 96, 0.72);
+  box-shadow: 0 8px 22px rgba(34, 19, 10, 0.14);
+  text-decoration: none;
+  color: #23150e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(34, 19, 10, 0.2);
+}
+
+.cardMedia {
+  position: relative;
+  width: 100%;
+  height: 138px;
+  background: #2b1a10;
+}
+
+.cardImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Đường cong vòm màu kem đè đáy ảnh giống ảnh demo */
+.cardArc {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -18px;
+  height: 30px;
+  border-radius: 50% 50% 0 0;
+  background: #fcf5e9;
+  z-index: 1;
+}
+
+/* Huy hiệu tròn vàng ở giữa đường cong */
+.floatBadge {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dfab48 0%, #b87e22 100%);
+  border: 3px solid #fffdf9;
+  box-shadow: 0 4px 12px rgba(52, 30, 8, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  padding: 20px 10px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1c120b;
+}
+
+.cardSub {
+  margin: 4px 0 12px;
+  font-size: 0.78rem;
+  color: #6b5746;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.roundNextBtn {
+  margin-top: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dfab48 0%, #b87e22 100%);
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(130, 86, 18, 0.25);
+}
+
+/* Khối gọi điện thoại ngang */
+.phoneCard {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1.5px solid rgba(209, 168, 96, 0.65);
+  box-shadow: 0 6px 18px rgba(34, 19, 10, 0.08);
+}
+
+.phoneCircleIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dfab48 0%, #b87e22 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(130, 86, 18, 0.22);
+}
+
+.phoneDivider {
+  width: 1px;
+  height: 54px;
+  background: rgba(196, 164, 108, 0.5);
+  flex-shrink: 0;
+}
+
+.phoneDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.phoneLabel {
+  font-size: 0.78rem;
+  color: #4f3d2e;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.phoneNumber {
+  font-size: clamp(1.35rem, 5.2vw, 1.95rem);
+  font-weight: 700;
+  color: #1c120b;
+  text-decoration: none;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.phoneHours {
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #4f3d2e;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+/* Nút viên thuốc nâu sẫm dưới cùng */
+.bottomCtaWrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.darkPillBtn {
+  width: 100%;
+  max-width: 460px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3c2618 0%, #24150c 100%);
+  border: 1.5px solid #c99d52;
+  color: #fff8eb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(28, 15, 7, 0.22);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.darkPillBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.darkPillArrow {
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #e6be73;
+}
+
+/* Desktop (>= 768px) */
+@media (min-width: 768px) {
   .reservationSection {
-    padding: 60px 32px;
+    padding-bottom: 58px;
   }
 
-  .layoutGrid {
-    gap: 40px;
+  .cardMedia {
+    height: 185px;
   }
 
-  .title {
-    font-size: 2rem;
+  .cardBody {
+    padding: 24px 16px 20px;
   }
 
-  .luxuryCard {
-    padding: 36px 28px;
-  }
-}
-
-/* --- ĐIỀU CHỈNH DI ĐỘNG SMARTPHONE --- */
-@media (max-width: 768px) {
-  .reservationSection {
-    padding: 60px 16px;
-  }
-
-  /* Trở về 1 cột dọc mượt mà */
-  .layoutGrid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .header {
-    text-align: center;
-  }
-
-  .eyebrow {
-    margin-bottom: 16px;
-  }
-  
-  .eyebrow::after {
-    display: none; /* Ẩn vạch gạch ngang trên mobile để căn giữa đẹp mắt */
-  }
-
-  .title {
-    font-size: 1.6rem;
-    line-height: 1.4;
-    white-space: normal;
-  }
-
-  .subtitle {
-    font-size: 0.9rem;
-    margin: 0 auto;
-  }
-
-  .luxuryCard {
-    padding: 40px 24px 32px 24px;
-    border-radius: 2px;
-  }
-
-  .luxuryCard::before {
-    top: 6px;
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
-  }
-
-  .button {
-    padding: 16px 20px;
-    font-size: 0.85rem;
-  }
-
-  .phoneLink {
-    font-size: 1.7rem;
+  .phoneCard {
+    justify-content: center;
+    gap: 24px;
+    padding: 18px 28px;
   }
 }

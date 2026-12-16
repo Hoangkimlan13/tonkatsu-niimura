@@ -303,6 +303,7 @@
   z-index: 12;
   height: 36px;
   pointer-events: none;
+  color: #f3ead5;
 
   opacity: 0;
   animation: waveReveal 0.9s ease-out 0.65s both;

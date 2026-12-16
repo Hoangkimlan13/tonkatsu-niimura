@@ -1,81 +1,275 @@
 "use client";
 
-import Link from "next/link";
+import { useState, type MouseEvent } from "react";
+import Image from "next/image";
 import type { Locale } from "@/app/i18n";
 import { reservationData } from "@/app/data/reservation";
+import DeliveryModal from "./DeliveryModal";
 import styles from "./ReservationPanel.module.css";
 
 interface ReservationPanelProps {
   locale: Locale;
 }
 
+const GNAVI_RESERVE_URL = "https://r.gnavi.co.jp/b178000/";
+
 export default function ReservationPanel({ locale }: ReservationPanelProps) {
-  const currentLocale = locale || "ja";
+  const currentLocale: Locale =
+    locale && locale in reservationData ? locale : "ja";
   const ui = reservationData[currentLocale] || reservationData.ja;
 
+  const [heroSrc, setHeroSrc] = useState(ui.heroImage);
+  const [reserveSrc, setReserveSrc] = useState(ui.reserveImage);
+  const [deliverySrc, setDeliverySrc] = useState(ui.deliveryImage);
+  const [isDeliveryModalOpen, setIsDeliveryModalOpen] = useState(false);
+
+  const handleScrollToStore = (e: MouseEvent<HTMLAnchorElement>) => {
+    const storeSection =
+      document.getElementById("store") || document.getElementById("stores");
+
+    if (storeSection) {
+      e.preventDefault();
+      storeSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", "#store");
+    }
+  };
+
   return (
-    <section className={styles.reservationSection} id="reservation">
-      <div className={styles.container}>
-        
-        {/* Lưới Grid thông minh thích ứng mọi loại màn hình */}
-        <div className={styles.layoutGrid}>
-          
-          {/* CỘT TRÁI: Nội dung giới thiệu tinh tế */}
+    <>
+      <section className={styles.reservationSection} id="reservation">
+        {/* Ảnh nền không gian quán phía trên */}
+        <div className={styles.topBgWrap} aria-hidden="true">
+          <Image
+            src={heroSrc}
+            alt=""
+            fill
+            sizes="100vw"
+            className={styles.topBgImg}
+            onError={() => setHeroSrc("/images/stores/store-honten.jpg")}
+          />
+          <div className={styles.topBgScrim} />
+        </div>
+
+        {/* Nhánh hoa anh đào góc trên trái */}
+        <div className={styles.sakuraCorner} aria-hidden="true">
+          <svg viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M-8 10C28 28 60 44 96 54"
+              stroke="#5b3427"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M42 32C56 14 72 9 84 11"
+              stroke="#5b3427"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <g transform="translate(52 44) scale(1.12)">
+              <path d="M0 0C-12 -18 -4 -34 4 -32C10 -30 10 -14 0 0Z" fill="#f9b6c4" />
+              <path d="M0 0C16 -14 32 -8 30 2C28 10 12 8 0 0Z" fill="#f79fb2" />
+              <path d="M0 0C18 8 22 26 12 28C4 30 -2 16 0 0Z" fill="#f9b6c4" />
+              <path d="M0 0C-10 16 -26 20 -28 10C-30 2 -14 -2 0 0Z" fill="#f79fb2" />
+              <path d="M0 0C-18 2 -28 -12 -20 -20C-14 -26 -2 -14 0 0Z" fill="#fbd2dc" />
+              <circle cx="0" cy="0" r="4" fill="#e56b86" />
+            </g>
+            <g transform="translate(132 24) scale(0.86)">
+              <path d="M0 0C-10 -15 -3 -28 4 -26C9 -24 8 -12 0 0Z" fill="#f9b6c4" />
+              <path d="M0 0C13 -11 26 -6 24 2C22 8 10 6 0 0Z" fill="#f79fb2" />
+              <path d="M0 0C15 6 18 21 10 23C3 24 -2 13 0 0Z" fill="#fbd2dc" />
+              <path d="M0 0C-8 13 -21 16 -23 8C-24 1 -11 -2 0 0Z" fill="#f9b6c4" />
+              <circle cx="0" cy="0" r="3.5" fill="#e56b86" />
+            </g>
+          </svg>
+        </div>
+
+        {/* Cánh hoa rơi nhẹ */}
+        <span className={`${styles.petal} ${styles.petal1}`} aria-hidden="true" />
+        <span className={`${styles.petal} ${styles.petal2}`} aria-hidden="true" />
+        <span className={`${styles.petal} ${styles.petal3}`} aria-hidden="true" />
+
+        <div className={styles.container}>
+          {/* Header */}
           <div className={styles.header}>
-            <p className={styles.eyebrow}>{ui.eyebrow}</p>
+            <div className={styles.eyebrowWrap}>
+              <span className={styles.eyebrowLine} />
+              <p className={styles.eyebrow}>{ui.eyebrow}</p>
+              <span className={styles.eyebrowLine} />
+            </div>
+            <p className={styles.heroTagline}>{ui.heroTagline}</p>
             <h2 className={styles.title}>{ui.title}</h2>
             <p className={styles.subtitle}>{ui.subtitle}</p>
           </div>
 
-          {/* CỘT PHẢI: Thẻ dịch vụ cao cấp */}
-          <div className={styles.luxuryCard}>
-            
-            {/* Bộ đôi nút thao tác chính */}
-            <div className={styles.actions}>
-              {/* Nút đặt bàn */}
-              <Link className={`${styles.button} ${styles.btnPrimary}`} href="/reservation">
-                <svg className={styles.btnIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <rect x="3" y="4" width="18" height="18" rx="1" ry="1" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                {ui.btnReserve}
-              </Link>
+          {/* 2 Thẻ dịch vụ chính: Đặt bàn & Mang về / Giao hàng */}
+          <div className={styles.cardsGrid}>
+            {/* Card 1: Đặt bàn -> mở Gurunavi */}
+            <a
+              href={GNAVI_RESERVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.serviceCard}
+            >
+              <div className={styles.cardMedia}>
+                <Image
+                  src={reserveSrc}
+                  alt={ui.reserveTitle}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 380px"
+                  className={styles.cardImg}
+                  onError={() => setReserveSrc("/images/menu/kurobuta-rosu.jpg")}
+                />
+                <div className={styles.cardArc} aria-hidden="true" />
+                <span className={styles.floatBadge} aria-hidden="true">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                    <rect x="7" y="13" width="3" height="3" fill="#ffffff" stroke="none" />
+                  </svg>
+                </span>
+              </div>
 
-              {/* Nút giao hàng */}
-              <Link className={`${styles.button} ${styles.btnSecondary}`} href="/delivery">
-                <svg 
-                  className={`${styles.btnIcon} ${styles.uberEatsIcon}`} /* Thêm class riêng uberEatsIcon */
-                  fill="#0c2d1c" 
-                  role="img" 
-                  viewBox="0 0 24 24" 
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <title>Uber Eats</title>
-                  <path d="M0 2.8645v4.9972c0 1.8834 1.3315 3.1297 3.0835 3.1297a2.9652 2.9652 0 0 0 2.1502-.876v.7425H6.445V2.8645H5.223v4.9339c0 1.2642-.8696 2.1198-1.9954 2.122-1.1386-.0023-1.997-.834-1.997-2.122V2.8645zm7.3625 0v7.9934h1.163v-.7318a2.9915 2.9915 0 0 0 2.1177.876c1.714.048 3.1295-1.3283 3.1295-3.0429s-1.4155-3.091-3.1295-3.0429a2.9674 2.9674 0 0 0-2.107.876V2.8645zm9.8857 2.0561c-1.6752-.0074-3.0369 1.3492-3.0356 3.0245 0 1.7366 1.3732 3.0373 3.1537 3.0373a3.123 3.123 0 0 0 2.5578-1.2438l-.8495-.6177a2.0498 2.0498 0 0 1-1.7083.8585c-.9763.0126-1.8147-.6915-1.971-1.6553h4.818v-.379c0-1.734-1.254-3.0238-2.9638-3.0245zm6.1632.0667a1.5943 1.5943 0 0 0-1.376.7657v-.7186h-1.163v5.8235h1.1741V7.5465c0-.9023.5581-1.4847 1.3268-1.4847h.4949V4.9886c-.1576.0013-.3186-.0009-.4568-.0013zm-6.2034.944a1.844 1.844 0 0 1 1.8337 1.486H15.424a1.844 1.844 0 0 1 1.784-1.486zm-6.6589.0056c1.1223-.0084 2.0365.8992 2.0364 2.0215-.0026 1.1203-.914 2.0258-2.0343 2.021a2.0151 2.0151 0 0 1-1.4159-.5987A2.0152 2.0152 0 0 1 8.55 7.9592a2.0152 2.0152 0 0 1 .5838-1.422 2.0152 2.0152 0 0 1 1.4153-.6003zM0 12.9864v7.9716h5.7222v-1.3666H1.5458v-1.971h4.0647v-1.314H1.5458v-1.9556h4.1764v-1.3644zm14.5608.4097v1.6861h-1.1519v1.338h1.1545v3.143c0 .7927.5712 1.4209 1.6005 1.4209h1.6425L17.8 19.646h-1.1412c-.3482 0-.5714-.1509-.5714-.464v-2.7683H17.8v-1.3316h-1.7062v-1.686zm-5.2974 1.5275c-1.7348-.0103-3.141 1.4035-3.1214 3.1382.0196 1.7346 1.4575 3.1163 3.1915 3.0668a2.9915 2.9915 0 0 0 1.912-.6655v.532h1.5175v-5.9129h-1.509v.5257a3.0047 3.0047 0 0 0-1.9205-.6835c-.0244-.0007-.0492-.0006-.0701-.0008zm11.771.0077c-1.5855 0-2.7002.6437-2.7002 1.8854 0 .8607.6132 1.4213 1.936 1.695l1.4478.3286c.5694.1095.7224.2585.7224.4906 0 .3701-.438.6022-1.1279.6022-.876 0-1.3774-.1907-1.5723-.8477h-1.533c.219 1.2307 1.1563 2.05 3.0484 2.05h.0022c1.752 0 2.7422-.819 2.7422-1.9534 0-.8059-.5847-1.4084-1.8089-1.6668l-1.2943-.2605c-.7511-.1358-.988-.2738-.988-.5454 0-.357.3616-.5757 1.0295-.5757.7227 0 1.2527.1925 1.406.8473h1.5175c-.0854-1.2286-.9899-2.0497-2.8273-2.0497zM9.467 16.1815c1.0092.0096 1.8188.8369 1.8067 1.8461.0014 1.0046-.8198 1.816-1.8243 1.8025-1.0075-.0048-1.8203-.8256-1.8155-1.833.0048-1.0076.8255-1.8204 1.833-1.8156z" />
-                </svg>
-                {ui.btnDelivery}
-              </Link>
-            </div>
+              <div className={styles.cardBody}>
+                <h3 className={styles.cardTitle}>{ui.reserveTitle}</h3>
+                <p className={styles.cardSub}>{ui.reserveSub}</p>
+                <span className={styles.roundNextBtn} aria-hidden="true">
+                  ›
+                </span>
+              </div>
+            </a>
 
-            {/* Khu vực Gọi hotline liên hệ */}
-            <div className={styles.phoneBlock}>
-              <span className={styles.phoneLabel}>{ui.phoneLabel}</span>
-              <a href={`tel:${ui.phoneNo.replace(/-/g, "")}`} className={styles.phoneLink}>
-                <svg className={styles.phoneIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                {ui.phoneNo}
-              </a>
-              <span className={styles.phoneNote}>{ui.phoneNote}</span>
-            </div>
+            {/* Card 2: Mang về & Giao hàng -> mở Modal chọn Uber Eats / 出前館 */}
+            <button
+              type="button"
+              onClick={() => setIsDeliveryModalOpen(true)}
+              className={styles.serviceCard}
+              style={{ cursor: "pointer", font: "inherit", textAlign: "inherit" }}
+            >
+              <div className={styles.cardMedia}>
+                <Image
+                  src={deliverySrc}
+                  alt={ui.deliveryTitle}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 380px"
+                  className={styles.cardImg}
+                  onError={() => setDeliverySrc("/images/stores/store-honten.jpg")}
+                />
+                <div className={styles.cardArc} aria-hidden="true" />
+                <span className={styles.floatBadge} aria-hidden="true">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </span>
+              </div>
 
+              <div className={styles.cardBody}>
+                <h3 className={styles.cardTitle}>{ui.deliveryTitle}</h3>
+                <p className={styles.cardSub}>{ui.deliverySub}</p>
+                <span className={styles.roundNextBtn} aria-hidden="true">
+                  ›
+                </span>
+              </div>
+            </button>
           </div>
 
-        </div>
+          {/* Khối gọi điện thoại ngang */}
+          <div className={styles.phoneCard}>
+            <a
+              href={`tel:${ui.phoneNo.replace(/[^0-9+]/g, "")}`}
+              className={styles.phoneCircleIcon}
+              aria-label={`${ui.phoneLabel} ${ui.phoneNo}`}
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="#ffffff"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+              </svg>
+            </a>
 
-      </div>
-    </section>
+            <span className={styles.phoneDivider} aria-hidden="true" />
+
+            <div className={styles.phoneDetails}>
+              <span className={styles.phoneLabel}>{ui.phoneLabel}</span>
+              <a
+                href={`tel:${ui.phoneNo.replace(/[^0-9+]/g, "")}`}
+                className={styles.phoneNumber}
+              >
+                {ui.phoneNo}
+              </a>
+              <span className={styles.phoneHours}>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15.5 14" />
+                </svg>
+                <span>{ui.phoneNote}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Nút cuộn mượt tới <section id="store"> */}
+          <div className={styles.bottomCtaWrap}>
+            <a
+              href={`/${currentLocale}#store`}
+              onClick={handleScrollToStore}
+              className={styles.darkPillBtn}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              <span>{ui.storesCta}</span>
+              <span className={styles.darkPillArrow} aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <DeliveryModal
+        isOpen={isDeliveryModalOpen}
+        locale={currentLocale}
+        onClose={() => setIsDeliveryModalOpen(false)}
+      />
+    </>
   );
 }

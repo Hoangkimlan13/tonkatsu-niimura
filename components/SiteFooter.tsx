@@ -51,7 +51,7 @@ export default function SiteFooter({ locale }: SiteFooterProps) {
           {/* Cột 1: Thương hiệu & Biểu tượng */}
           <div className={styles.brandSection}>
             <img 
-              src="/images/logo.png" 
+              src="/images/logo.webp" 
               alt={t.siteName} 
               className={styles.logoImage} 
             />

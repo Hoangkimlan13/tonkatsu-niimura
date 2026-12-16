@@ -1,14 +1,13 @@
 import ScrollAnimate from "@/components/common/ScrollAnimate";
-
 import Hero from "@/components/home/Hero";
 import BrandStory from "@/components/home/BrandStory";
 import MenuPreview from "@/components/home/MenuPreview";
 import StoreStrip from "@/components/home/StoreStrip";
-import Reviews from "@/components/home/Reviews"; 
+import Reviews from "@/components/home/Reviews";
 import NewsList from "@/components/home/NewsList";
 import ReservationPanel from "@/components/home/ReservationPanel";
 import SiteFooter from "@/components/SiteFooter";
-import { menuPreviewItems, news, stores } from "../data"; // Chỉnh lại đường dẫn lùi 1 cấp nếu cần
+import { menuPreviewItems, news, stores } from "../data";
 import type { Locale } from "../i18n";
 
 interface Props {
@@ -16,13 +15,12 @@ interface Props {
 }
 
 export default async function Home({ params }: Props) {
-  // Lấy chính xác locale từ thanh URL (ví dụ: /vi, /en)
   const { locale } = await params;
 
   return (
     <main style={{ overflowX: "hidden" }}>
       {/* 1. Slider cinematic */}
-      <section id="hero">
+      <section id="home">
         <Hero />
       </section>
 
@@ -48,9 +46,11 @@ export default async function Home({ params }: Props) {
       </section>
 
       {/* 5. Đánh giá khách hàng thực tế */}
-      <ScrollAnimate>
-        <Reviews locale={locale} />
-      </ScrollAnimate>
+      <section id="reviews">
+        <ScrollAnimate>
+          <Reviews locale={locale} />
+        </ScrollAnimate>
+      </section>
 
       {/* 6. ReservationPanel */}
       <section id="reservation">

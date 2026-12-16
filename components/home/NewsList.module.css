@@ -1,223 +1,806 @@
 .newsSection {
-  background-color: var(--rice, #fffdf7); /* Đồng bộ với màu nền giấy Washi */
-  padding: 60px 24px;
-  border-top: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 0 100px;
+  background:
+    radial-gradient(ellipse at 10% 55%, rgba(255, 255, 255, 0.7), transparent 38%),
+    linear-gradient(180deg, #fffaf0 0%, #fbf4e5 100%);
+  color: #38271b;
 }
 
+/* Main container */
 .container {
-  width: 100%;
-  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 64px));
   margin: 0 auto;
 }
 
-.heading {
-  margin-bottom: 40px;
-  text-align: left;
+/* Sakura decoration */
+.sakuraDecoration {
+  position: absolute;
+  z-index: 3;
+  top: 430px;
+  right: 3%;
+  color: #e9a6ad;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sakuraDecoration span {
+  position: absolute;
+  font-size: 35px;
+}
+
+.sakuraDecoration span:nth-child(2) {
+  top: 80px;
+  right: 45px;
+  font-size: 22px;
+  transform: rotate(35deg);
+}
+
+.sakuraDecoration span:nth-child(3) {
+  top: 190px;
+  right: -15px;
+  font-size: 28px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: url("/images/news/hero.jpg");
+  background-size: cover;
+  background-position: center 48%;
+  color: #fffaf0;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(25, 13, 7, 0.82),
+      rgba(38, 20, 10, 0.52),
+      rgba(25, 13, 7, 0.76)
+    );
+}
+
+.heroOverlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(105, 61, 24, 0.08),
+      rgba(15, 8, 4, 0.35)
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: min(850px, calc(100% - 40px));
+  padding: 55px 0 65px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 17px;
+  color: #d6b36e;
+}
+
+.ornament span {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d6b36e
+  );
+}
+
+.ornament span:last-child {
+  transform: rotate(180deg);
+}
+
+.ornament i {
+  font-size: 27px;
+  font-style: normal;
 }
 
 .eyebrow {
-    font-family: var(--font-sans);
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    margin-bottom: 16px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.title {
-    white-space: pre-line;
-    font-size: 42px;
-    line-height: 1.5;
-    font-family: var(--font-serif);
-    color: var(--foreground);
-    letter-spacing: 0.02em;
-    margin-bottom: 24px;
-}
-
-.listContainer {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(12, 45, 28, 0.15); /* Đường biên trên cùng tinh tế */
-}
-
-/* --- TỪNG DÒNG TIN TỨC (NEWS ITEM) --- */
-.newsItem {
-  display: grid;
-  /* Grid 3 cột: Cột 1 (Ngày tháng + Category xếp cạnh nhau), Cột 2 (Tiêu đề), Cột 3 (Mũi tên chỉ hướng) */
-  grid-template-columns: 240px 1fr auto;
-  padding: 32px 0;
-  border-bottom: 1px solid rgba(12, 45, 28, 0.1);
-  align-items: center;
-  text-decoration: none; /* Biến cả dòng thành link bấm được */
-  color: inherit;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.metaGroup {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.date {
-  font-size: 0.9rem;
-  color: #888888;
-  font-family: var(--font-serif, "Noto Serif JP", serif);
-  letter-spacing: 0.05em;
-}
-
-/* Tag phân loại (Hẹn giờ nghỉ lễ, Ưu đãi, Thông báo...) */
-.category {
-  background-color: rgba(139, 115, 85, 0.08); /* Màu nâu đồng nhạt cực nhẹ */
-  color: #8b7355;
-  padding: 4px 12px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  border-radius: 0; /* Vuông góc sắc sảo */
-  text-transform: uppercase;
-  border: 1px solid rgba(139, 115, 85, 0.15);
-}
-
-.newsTitle {
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: rgb(74, 85, 104);
-  line-height: 1.6;
-  padding-right: 40px;
-  transition: color 0.3s ease;
-}
-
-/* Mũi tên tương tác tối giản chỉ xuất hiện nhẹ nhàng */
-.arrowIcon {
-  width: 20px;
-  height: 20px;
-  color: #8b7355;
-  opacity: 0.3;
-  transform: translateX(-10px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* --- HIỆU ỨNG HOVER SANG TRỌNG --- */
-.newsItem:hover {
-  background-color: rgba(139, 115, 85, 0.02); /* Phủ nhẹ một lớp màu ấm */
-  padding-left: 16px; /* Dịch chuyển nhẹ sang phải */
-  padding-right: 16px;
-}
-
-.newsItem:hover .newsTitle {
-  color: #8b7355; /* Đổi màu tiêu đề sang tone vàng đất ấm áp */
-}
-
-.newsItem:hover .arrowIcon {
-  opacity: 1;
-  transform: translateX(0); /* Đẩy nhẹ mũi tên sang phải */
-}
-
-/* --- RESPONSIVE IPAD/TABLET --- */
-@media (max-width: 1024px) {
-  .newsSection {
-    padding: 60px 32px;
-  }
-
-  .newsItem {
-    /* Chuyển sang bố cục 2 dòng gọn gàng */
-    grid-template-columns: 1fr auto;
-    gap: 16px;
-    padding: 24px 0;
-  }
-
-  .metaGroup {
-    grid-column: 1 / -1; /* Đẩy ngày & tag lên dòng riêng phía trên */
-    margin-bottom: 4px;
-  }
-  
-  .newsTitle {
-    padding-right: 16px;
-  }
-}
-
-/* --- RESPONSIVE MOBILE --- */
-@media (max-width: 768px) {
-  .newsSection {
-    padding: 80px 20px;
-  }
-
-  .title {
-    font-size: 1.8rem;
-  }
-
-  .newsTitle {
-    font-size: 0.95rem;
-  }
-
-  .metaGroup {
-    gap: 12px;
-  }
-
-  .date {
-    font-size: 0.8rem;
-  }
-
-  .category {
-    font-size: 0.65rem;
-    padding: 3px 8px;
-  }
-}
-
-/* --- NÚT XEM TẤT CẢ THÔNG BÁO --- */
-.btnWrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 48px;
-}
-
-.viewAllBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 36px;
-  border: 1px solid var(--gold, #8b7355);
-  background-color: transparent;
-  color: var(--gold, #8b7355);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
+  margin: 0 0 12px;
+  color: #d9bd7b;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heroContent h2 {
+  margin: 0;
+  color: #fffaf0;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  margin: 17px 0 0;
+  color: rgba(255, 250, 240, 0.92);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+}
+
+.heroBrand {
+  position: absolute;
+  right: 30px;
+  bottom: 26px;
+  color: rgba(255, 250, 240, 0.55);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+}
+
+/* Decorative blossoms */
+.heroDecoration {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: #f4b8bd;
+}
+
+.heroDecoration span {
+  position: absolute;
+  top: -28px;
+  left: 2%;
+  font-size: 70px;
+  opacity: 0.9;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.heroDecoration span:nth-child(2) {
+  top: 75px;
+  left: 8%;
+  font-size: 35px;
+  transform: rotate(22deg);
+}
+
+.heroDecoration span:nth-child(3) {
+  top: 25px;
+  right: 8%;
+  left: auto;
+  font-size: 26px;
+}
+
+/* Sóng ngăn cách giữa ảnh Hero và danh sách News */
+.heroWaveDivider {
   position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  width: 100%;
+  height: 76px;
+  pointer-events: none;
   overflow: hidden;
 }
 
-.btnArrow {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.waveSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-/* Hiệu ứng Hover sang trọng */
-.viewAllBtn:hover {
-  background-color: var(--gold, #8b7355);
-  color: var(--rice, #fffdf7); /* Đổi màu chữ sang màu giấy Washi */
-  box-shadow: 0 4px 12px rgba(139, 115, 85, 0.15);
+/* News rows */
+.newsList {
+  position: relative;
+  padding: 18px 0 0;
 }
 
-.viewAllBtn:hover .btnArrow {
-  transform: translateX(4px); /* Nhấp nháy đẩy nhẹ mũi tên sang phải */
+.newsItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 34px;
+  min-height: 190px;
+  padding: 20px 8px;
+  border-bottom: 1px solid rgba(125, 91, 53, 0.2);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    padding 0.3s ease;
+  animation: newsAppear 0.6s ease both;
+  animation-delay: calc(var(--item-index, 0) * 90ms);
 }
 
-/* Responsive cho nút bấm trên Mobile */
-@media (max-width: 768px) {
-  .btnWrapper {
-    margin-top: 36px;
+@keyframes newsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
-  
-  .viewAllBtn {
-    width: 100%; /* Trên mobile giãn rộng full chiều ngang */
-    justify-content: center;
-    padding: 12px 24px;
-    font-size: 0.85rem;
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.newsItem:hover {
+  padding-left: 16px;
+  padding-right: 0;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.65 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e9ddc6;
+  box-shadow: 0 5px 15px rgba(58, 39, 20, 0.12);
+}
+
+.thumbnailImage {
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.newsItem:hover .thumbnailImage {
+  transform: scale(1.06);
+}
+
+.thumbnailFallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    linear-gradient(135deg, #e9dcc2, #f8f0df);
+  color: #8c6b3b;
+}
+
+.thumbnailFallback span {
+  font-family: Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.thumbnailFallback i {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  font-style: normal;
+}
+
+.newsContent {
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 13px;
+}
+
+.date {
+  color: #655344;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 3px 15px;
+  border: 1px solid #c5a15d;
+  border-radius: 999px;
+  color: #8a672f;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.newsTitle {
+  margin: 0;
+  color: #38271b;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.025em;
+  transition: color 0.25s ease;
+}
+
+.newsItem:hover .newsTitle {
+  color: #986d2e;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9c7137;
+  transition: transform 0.3s ease;
+}
+
+.arrow svg {
+  width: 28px;
+  height: 28px;
+}
+
+.newsItem:hover .arrow {
+  transform: translateX(5px);
+}
+
+.empty {
+  padding: 55px 20px;
+  color: #7a6a58;
+  text-align: center;
+}
+
+/* View all button */
+.viewAllWrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  min-width: 430px;
+  min-height: 76px;
+  padding: 15px 35px;
+  border: 1.5px solid #9b713b;
+  border-radius: 999px;
+  color: #805a2c;
+  background: rgba(255, 250, 240, 0.55);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.viewAll svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.viewAll:hover {
+  color: #fffaf0;
+  background: #9b713b;
+  box-shadow: 0 9px 25px rgba(115, 77, 30, 0.16);
+  transform: translateY(-3px);
+}
+
+.viewAll:hover svg {
+  transform: translateX(5px);
+}
+
+/* Bottom Japanese wave decoration */
+.bottomWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.48;
+  background:
+    repeating-radial-gradient(
+      circle at 0 100%,
+      transparent 0 10px,
+      #d9b96f 11px 12px,
+      transparent 13px 20px
+    );
+  background-size: 120px 70px;
+  mask-image: linear-gradient(to top, #000, transparent);
+}
+
+.bottomWave span {
+  position: absolute;
+  top: -15px;
+  left: 9%;
+  color: #e8aab4;
+  font-size: 34px;
+}
+
+.bottomWave span:last-child {
+  left: auto;
+  right: 9%;
+  top: 5px;
+  font-size: 25px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .container {
+    width: min(100% - 42px, 760px);
+  }
+
+  .hero {
+    min-height: 310px;
+  }
+
+  .heroWaveDivider {
+    margin-top: -22px;
+    height: 62px;
+  }
+
+  .newsItem {
+    grid-template-columns: 205px minmax(0, 1fr) 28px;
+    gap: 23px;
+    min-height: 160px;
+  }
+
+  .newsTitle {
+    font-size: 1.08rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .newsSection {
+    padding-bottom: 76px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    min-height: 270px;
+    background-position: center;
+  }
+
+  .heroContent {
+    padding: 45px 0 52px;
+  }
+
+  .heroWaveDivider {
+    margin-top: -18px;
+    height: 52px;
+  }
+
+  .ornament {
+    gap: 14px;
+    margin-bottom: 13px;
+  }
+
+  .ornament span {
+    width: 48px;
+  }
+
+  .ornament i {
+    font-size: 21px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+  }
+
+  .heroContent h2 {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+    letter-spacing: 0.08em;
+  }
+
+  .subtitle {
+    max-width: 310px;
+    margin: 12px auto 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .heroBrand {
+    right: 14px;
+    bottom: 22px;
+    font-size: 0.5rem;
+  }
+
+  .heroDecoration span {
+    font-size: 43px;
+  }
+
+  .heroDecoration span:nth-child(2) {
+    top: 55px;
+    font-size: 25px;
+  }
+
+  .newsList {
+    padding-top: 12px;
+  }
+
+  .newsItem {
+    grid-template-columns: 112px minmax(0, 1fr) 18px;
+    gap: 13px;
+    min-height: 120px;
+    padding: 15px 0;
+  }
+
+  .newsItem:hover {
+    padding-left: 0;
+  }
+
+  .thumbnail {
+    aspect-ratio: 1.15 / 1;
+  }
+
+  .meta {
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+
+  .date {
+    font-size: 0.76rem;
+  }
+
+  .category {
+    min-height: 23px;
+    padding: 2px 9px;
+    font-size: 0.68rem;
+  }
+
+  .newsTitle {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .viewAllWrapper {
+    padding-top: 32px;
+  }
+
+  .viewAll {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    gap: 20px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+
+  .viewAll svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sakuraDecoration {
+    top: 350px;
+    right: 0;
+  }
+
+  .bottomWave {
+    height: 58px;
+    background-size: 85px 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsItem,
+  .thumbnailImage,
+  .arrow,
+  .viewAll,
+  .viewAll svg {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+
+/* ==========================================
+   NEWS PAGINATION
+========================================== */
+
+.pagination {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  width: min(760px, 100%);
+  margin: 48px auto 0;
+  padding: 24px 20px;
+  border-top: 1px solid rgba(155, 113, 59, 0.25);
+  border-bottom: 1px solid rgba(155, 113, 59, 0.25);
+}
+
+.paginationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 10px 19px;
+  border: 1px solid #b18a50;
+  border-radius: 999px;
+  color: #805a2c;
+  background: rgba(255, 250, 240, 0.75);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.paginationButton:first-child {
+  justify-self: start;
+}
+
+.paginationButton:last-child {
+  justify-self: end;
+}
+
+.paginationButton svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.paginationButton:hover:not(:disabled) {
+  color: #fffaf0;
+  background: #98713c;
+  border-color: #98713c;
+  box-shadow: 0 6px 18px rgba(115, 77, 30, 0.15);
+  transform: translateY(-2px);
+}
+
+.paginationButton:first-child:hover:not(:disabled) svg {
+  transform: translateX(-3px);
+}
+
+.paginationButton:last-child:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.paginationButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.paginationInfo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: #8b765b;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.currentPage {
+  color: #98713c;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.pageDivider {
+  color: #c2ad8d;
+  font-size: 1rem;
+}
+
+.totalPages {
+  color: #9c8b75;
+  font-size: 1rem;
+}
+
+.pageLabel {
+  margin-left: 5px;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 0.78rem;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .pagination {
+    max-width: 680px;
+    padding: 20px 12px;
+  }
+
+  .paginationButton {
+    gap: 8px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pagination {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 4px;
+    margin-top: 30px;
+    padding: 20px 0;
+  }
+
+  .paginationButton {
+    gap: 5px;
+    min-height: 42px;
+    padding: 8px 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+
+  .paginationButton svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .paginationInfo {
+    gap: 4px;
+  }
+
+  .currentPage {
+    font-size: 1.2rem;
+  }
+
+  .totalPages {
+    font-size: 0.82rem;
+  }
+
+  .pageLabel {
+    margin-left: 2px;
+    font-size: 0.63rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .paginationButton,
+  .paginationButton svg {
+    transition: none;
   }
 }

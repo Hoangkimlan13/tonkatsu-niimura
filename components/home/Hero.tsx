@@ -281,10 +281,9 @@ export default function Hero({ locale }: HeroProps) {
                 strokeWidth="2.4"
               />
 
-              {/* Lớp sóng nền chuyển tiếp sang nền kem bên dưới */}
               <path
                 d="M0,56 C270,24 530,82 830,48 C1110,18 1295,64 1440,52 L1440,84 L0,84 Z"
-                fill="#fcfbf9"
+                fill="currentColor"
               />
             </svg>
           </div>
