@@ -362,184 +362,235 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
       </div>
 
       {/* MOBILE DRAWER PANEL */}
+      
+      {/* MOBILE DRAWER PANEL */}
       {isMenuOpen && (
-        <div className={styles.mobileMenu} role="dialog" aria-modal="true" aria-label="Mobile Menu">
-          <div className={styles.drawerSakuraTop} aria-hidden="true" />
-          <div className={styles.drawerSakuraBottom} aria-hidden="true" />
-          <div className={styles.drawerWaveBottom} aria-hidden="true" />
-
-          <div className={styles.drawerInner}>
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen(false)}
-              className={styles.drawerCloseBtn}
-              aria-label="Close menu"
-            >
-              ✕
-            </button>
-
-            <div className={styles.drawerTopLogo}>
-              <div className={styles.drawerLogoBox}>
-                <Image
-                  src="/images/logo.webp"
-                  alt={t.siteName}
-                  fill
-                  sizes="150px"
-                  className={styles.drawerLogoImg}
-                />
-              </div>
-            </div>
-
-            {/* 2 nút Điện thoại / Đặt bàn */}
-            <div className={styles.topActionButtons}>
-              <a href="tel:0332005900" className={styles.btnMobilePhone}>
-                <PhoneIcon className={styles.actionIcon} />
-                <span>{t.phoneReservation}</span>
-              </a>
-
-              {/* Nút 予約する mở gnavi ngoài */}
-              <a
-                href={RESERVATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.btnMobileReserve}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <CalendarIcon className={styles.actionIcon} />
-                <span>{t.reservation}</span>
-              </a>
-            </div>
-
-            {/* Danh sách 6 mục menu - cuộn section */}
-            <nav className={styles.mobileLinksGrid} aria-label="Mobile navigation">
-              {navItems.map((item) => (
+        <div
+          className={styles.mobileMenu}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Menu"
+        >
+          {/* HEADER CỐ ĐỊNH: LOGO + NÚT X + 2 NÚT HÀNH ĐỘNG + SÓNG DƯỚI */}
+          <div className={styles.drawerHeader}>
+            <div className={styles.drawerHeaderInner}>
+              <div className={styles.drawerHeaderTopRow}>
                 <button
                   type="button"
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={styles.mobileNavLink}
+                  onClick={() => scrollToSection("home")}
+                  className={styles.drawerTopLogo}
+                  aria-label={`${t.siteName} ${t.home}`}
                 >
-                  <span className={styles.mobileNavLeft}>
-                    <NavIcon name={getIconForPath(item.href)} className={styles.mobileNavIcon} />
-                    <span className={styles.mobileNavLabel}>{item.label}</span>
-                  </span>
-                  <ChevronRightIcon className={styles.mobileNavArrow} />
+                  <div className={styles.drawerLogoBox}>
+                    <Image
+                      src="/images/logo.webp"
+                      alt={t.siteName}
+                      fill
+                      sizes="170px"
+                      priority
+                      className={styles.drawerLogoImg}
+                    />
+                  </div>
                 </button>
-              ))}
-            </nav>
 
-            {/* Thẻ Takeout & Delivery: cuộn xuống #reservation */}
-            <button
-              type="button"
-              onClick={() => scrollToSection("reservation")}
-              className={styles.menuInDeliveryBtn}
-            >
-              <div className={styles.deliveryLeft}>
-                <ShopBagIcon className={styles.deliveryBagIcon} />
-                <span className={styles.deliveryTextGroup}>
-                  <span>{t.delivery}</span>
-                  <span>{t.deliveryAlt}</span>
-                </span>
-                <ChevronRightIcon className={styles.deliveryChevron} />
+                <button
+                  type="button"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={styles.drawerCloseBtn}
+                  aria-label="Close menu"
+                >
+                  ✕
+                </button>
               </div>
 
-              <div className={styles.deliveryImageWrap}>
-                <Image
-                  src="/images/reviews/hero.jpg"
-                  alt="Takeout & Delivery Tonkatsu"
-                  fill
-                  sizes="160px"
-                  className={styles.deliveryImage}
-                />
-              </div>
-            </button>
+              {/* 2 NÚT ĐIỆN THOẠI / ĐẶT BÀN (GIỮ NGUYÊN KHI CUỘN) */}
+              <div className={styles.topActionButtons}>
+                <a href="tel:0332005900" className={styles.btnMobilePhone}>
+                  <PhoneIcon className={styles.actionIcon} />
+                  <span>{t.phoneReservation}</span>
+                </a>
 
-            {/* Khung Language / 言語 */}
-            <div className={styles.mobileLangSection}>
-              <div className={styles.langBoxHeader}>
-                <GlobeIcon className={styles.langBoxIcon} />
-                <span>Language / 言語</span>
+                <a
+                  href={RESERVATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.btnMobileReserve}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <CalendarIcon className={styles.actionIcon} />
+                  <span>{t.reservation}</span>
+                </a>
               </div>
+            </div>
+          </div>
 
-              <div className={styles.mobileLangTrack}>
-                {languageOptions.map((lang) => (
+          {/* PHẦN NỘI DUNG ĐƯỢC CUỘN */}
+          <div className={styles.drawerScrollArea}>
+            <div className={styles.drawerSakuraBottom} aria-hidden="true" />
+            <div className={styles.drawerWaveBottom} aria-hidden="true" />
+
+            <div className={styles.drawerInner}>
+              {/* DANH SÁCH ĐIỀU HƯỚNG */}
+              <nav
+                className={styles.mobileLinksGrid}
+                aria-label="Mobile navigation"
+              >
+                {navItems.map((item) => (
                   <button
                     type="button"
-                    key={lang.code}
-                    className={`${styles.mobileLangTab} ${
-                      locale === lang.code ? styles.mobileLangTabActive : ""
-                    }`}
-                    onClick={() => handleLangChange(lang.code)}
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={styles.mobileNavLink}
                   >
-                    {lang.label}
+                    <span className={styles.mobileNavLeft}>
+                      <NavIcon
+                        name={getIconForPath(item.href)}
+                        className={styles.mobileNavIcon}
+                      />
+                      <span className={styles.mobileNavLabel}>
+                        {item.label}
+                      </span>
+                    </span>
+
+                    <ChevronRightIcon className={styles.mobileNavArrow} />
                   </button>
                 ))}
+              </nav>
+
+              {/* TAKEOUT & DELIVERY */}
+              <button
+                type="button"
+                onClick={() => scrollToSection("reservation")}
+                className={styles.menuInDeliveryBtn}
+              >
+                <div className={styles.deliveryLeft}>
+                  <ShopBagIcon className={styles.deliveryBagIcon} />
+
+                  <span className={styles.deliveryTextGroup}>
+                    <span>{t.delivery}</span>
+                    <span>{t.deliveryAlt}</span>
+                  </span>
+
+                  <ChevronRightIcon className={styles.deliveryChevron} />
+                </div>
+
+                <div className={styles.deliveryImageWrap}>
+                  <Image
+                    src="/images/reviews/hero.jpg"
+                    alt="Takeout & Delivery Tonkatsu"
+                    fill
+                    sizes="160px"
+                    className={styles.deliveryImage}
+                  />
+                </div>
+              </button>
+
+              {/* LANGUAGE */}
+              <div className={styles.mobileLangSection}>
+                <div className={styles.langBoxHeader}>
+                  <GlobeIcon className={styles.langBoxIcon} />
+                  <span>Language / 言語</span>
+                </div>
+
+                <div className={styles.mobileLangTrack}>
+                  {languageOptions.map((lang) => (
+                    <button
+                      type="button"
+                      key={lang.code}
+                      className={`${styles.mobileLangTab} ${
+                        locale === lang.code
+                          ? styles.mobileLangTabActive
+                          : ""
+                      }`}
+                      onClick={() => handleLangChange(lang.code)}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {/* SOCIAL LINKS */}
+              <div className={styles.socialWrapper}>
+                <a
+                  href="https://www.instagram.com/tonkatsuniimura/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconLink}
+                  title="Instagram"
+                  aria-label="Instagram"
+                >
+                  <svg
+                    className={styles.svgIcon}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle
+                      cx="17.2"
+                      cy="6.8"
+                      r="1.1"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://www.google.co.jp/maps/place/Niimura+Main+Store/@35.6945993,139.6986224,17z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconLink}
+                  title="Google Maps"
+                  aria-label="Google Maps"
+                >
+                  <span className={styles.gIconText}>G</span>
+                </a>
+
+                <a
+                  href="https://www.tripadvisor.jp/Restaurant_Review-g14133667-d1687503-Reviews-Tonkatsu_Niimura_Main_Branch-Kabukicho_Shinjuku_Tokyo_Tokyo_Prefecture_Kanto.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconLink}
+                  title="Tripadvisor"
+                  aria-label="Tripadvisor"
+                >
+                  <svg
+                    className={styles.svgIcon}
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://www.ubereats.com/jp/store/%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E3%81%AB%E3%81%84%E3%82%80%E3%82%89%E6%9C%AC%E5%BA%97-tonkatsu-niimura-honten/ZbTMpqvuTa2ox_kYJZ9XKQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconLink}
+                  title="Uber Eats"
+                  aria-label="Uber Eats"
+                >
+                  <span className={styles.uberIconText}>
+                    Uber
+                    <br />
+                    Eats
+                  </span>
+                </a>
+              </div>
+
+              <p className={styles.copyright}>
+                © 2026 とんかつ にいむら. All rights reserved.
+              </p>
             </div>
-
-            {/* Hàng icon mạng xã hội */}
-            <div className={styles.socialWrapper}>
-              <a
-                href="https://www.instagram.com/tonkatsuniimura/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconLink}
-                title="Instagram"
-                aria-label="Instagram"
-              >
-                <svg className={styles.svgIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-
-              <a
-                href="https://www.google.co.jp/maps/place/Niimura+Main+Store/@35.6945993,139.6986224,17z"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconLink}
-                title="Google Maps"
-                aria-label="Google Maps"
-              >
-                <span className={styles.gIconText}>G</span>
-              </a>
-
-              <a
-                href="https://www.tripadvisor.jp/Restaurant_Review-g14133667-d1687503-Reviews-Tonkatsu_Niimura_Main_Branch-Kabukicho_Shinjuku_Tokyo_Tokyo_Prefecture_Kanto.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconLink}
-                title="Tripadvisor"
-                aria-label="Tripadvisor"
-              >
-                <svg className={styles.svgIcon} viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z" />
-                </svg>
-              </a>
-
-              <a
-                href="https://www.ubereats.com/jp/store/%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E3%81%AB%E3%81%84%E3%82%80%E3%82%89%E6%9C%AC%E5%BA%97-tonkatsu-niimura-honten/ZbTMpqvuTa2ox_kYJZ9XKQ"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconLink}
-                title="Uber Eats"
-                aria-label="Uber Eats"
-              >
-                <span className={styles.uberIconText}>
-                  Uber
-                  <br />
-                  Eats
-                </span>
-              </a>
-            </div>
-
-            <p className={styles.copyright}>
-              © 2026 とんかつ にいむら. All rights reserved.
-            </p>
           </div>
         </div>
       )}
+
     </header>
   );
 }

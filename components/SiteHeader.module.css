@@ -1,3 +1,7 @@
+/* =====================================================
+   SITE HEADER — BASE
+===================================================== */
+
 .siteHeader {
   position: fixed;
   top: 0;
@@ -39,11 +43,17 @@
   height: 58px;
 }
 
+/* ================= LOGO ================= */
+
 .logoLink {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   text-decoration: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
 
 .logoWrapper {
@@ -61,18 +71,22 @@
 }
 
 /* ================= NAV DESKTOP ================= */
+
 .desktopNav {
   display: none;
 }
 
 .navLink {
   position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font: inherit;
   font-size: 0.88rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: #f8f2e6;
-  padding: 10px 0;
-  text-decoration: none;
+  cursor: pointer;
   transition: color 0.3s ease;
 }
 
@@ -101,6 +115,7 @@
 }
 
 /* ================= MOBILE CONTROLS ================= */
+
 .mobileControls {
   display: flex;
   align-items: center;
@@ -244,291 +259,475 @@
   font-weight: 600;
 }
 
-/* ================= MOBILE DRAWER MENU (GIỐNG ẢNH DEMO) ================= */
+/* =====================================================
+   MOBILE DRAWER — CHỈ ĐỊNH NGHĨA 1 LẦN DUY NHẤT
+===================================================== */
+
 .mobileMenu {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 130;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  background: linear-gradient(
-    180deg,
-    #17100b 0%,
-    #241710 175px,
-    #f6ecd8 235px,
-    #f7efe0 100%
-  );
-  color: #261910;
-}
-
-/* Hoa anh đào góc trên phải */
-.drawerSakuraTop {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 210px;
-  height: 150px;
-  background:
-    radial-gradient(circle at 72% 26%, #f9b6c5 0 12px, transparent 13px),
-    radial-gradient(circle at 84% 18%, #fbd0da 0 10px, transparent 11px),
-    radial-gradient(circle at 62% 42%, #f7a1b4 0 11px, transparent 12px),
-    radial-gradient(circle at 90% 40%, #f9b6c5 0 13px, transparent 14px),
-    radial-gradient(circle at 50% 20%, #fbd0da 0 9px, transparent 10px);
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Hoa anh đào góc dưới trái */
-.drawerSakuraBottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 150px;
-  height: 160px;
-  background:
-    radial-gradient(circle at 22% 72%, #f9b6c5 0 11px, transparent 12px),
-    radial-gradient(circle at 12% 86%, #f7a1b4 0 13px, transparent 14px),
-    radial-gradient(circle at 34% 88%, #fbd0da 0 10px, transparent 11px),
-    radial-gradient(circle at 48% 76%, #f9b6c5 0 9px, transparent 10px);
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Sóng Nhật Seigaiha góc dưới phải */
-.drawerWaveBottom {
-  position: absolute;
-  right: -20px;
-  bottom: -10px;
-  width: 220px;
-  height: 150px;
-  background-image:
-    radial-gradient(circle at 50% 100%, transparent 12px, rgba(196, 152, 76, 0.26) 12.5px, rgba(196, 152, 76, 0.26) 14px, transparent 14.5px),
-    radial-gradient(circle at 50% 100%, transparent 22px, rgba(196, 152, 76, 0.22) 22.5px, rgba(196, 152, 76, 0.22) 24px, transparent 24.5px);
-  background-size: 54px 27px;
-  pointer-events: none;
-}
-
-.drawerInner {
-  position: relative;
-  z-index: 2;
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 22px 22px 34px;
+  inset: 0;
+  z-index: 10001;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fbf1df;
+  color: #2c1d11;
+  isolation: isolate;
 }
 
-/* Nút đóng tròn góc phải */
-.drawerCloseBtn {
+/* ----- Drawer Header (cố định trên cùng) ----- */
+
+.drawerHeader {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  width: 100%;
+  overflow: visible;
+  padding-bottom: 42px; 
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(18, 12, 8, 0.78) 0%,
+      rgba(22, 15, 10, 0.62) 55%,
+      rgba(17, 11, 7, 0.88) 100%
+    ),
+    url("/images/menu-header.webp");
+  background-size: cover;
+  background-position: right top;
+  background-repeat: no-repeat;
+}
+
+.drawerHeader::after {
+  content: "";
   position: absolute;
-  top: 18px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(226, 190, 114, 0.65);
-  background: rgba(20, 14, 10, 0.65);
-  color: #fffdf8;
-  font-size: 1.1rem;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  left: -2%;
+  right: -2%;
+  bottom: -1px;
+  height: 30px;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  /* Đường sóng mềm mại nối trực tiếp vào nền #fbf1df bên dưới */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf1df' d='M0,52 C360,124 1080,-12 1440,56 L1440,120 L0,120 Z'/%3E%3C/svg%3E");
 }
 
-/* Logo phía trên nền tối */
+.drawerHeaderInner {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drawerHeaderTopRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .drawerTopLogo {
-  padding: 4px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  min-height: 48px;
 }
 
 .drawerLogoBox {
   position: relative;
-  width: 165px;
-  height: 46px;
+  width: 156px;
+  height: 48px;
 }
 
 .drawerLogoImg {
   object-fit: contain;
   object-position: left center;
-  filter: brightness(0) invert(1);
+  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
-/* 2 nút Điện thoại / Đặt bàn */
+.drawerCloseBtn {
+  position: relative;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(236, 201, 131, 0.75);
+  border-radius: 50%;
+  background: rgba(20, 14, 9, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff7e8;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.drawerCloseBtn:hover {
+  background: rgba(183, 137, 62, 0.45);
+  border-color: #f4d28e;
+  transform: rotate(90deg);
+}
+/* ----- Vùng cuộn nội dung ----- */
+
+.drawerScrollArea {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(255, 255, 255, 0.65), transparent 42%),
+    linear-gradient(180deg, #fbf1df 0%, #f8ecd6 55%, #fbf2e3 100%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155, 115, 57, 0.35) transparent;
+}
+
+.drawerScrollArea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 5px,
+    rgba(164, 126, 76, 0.045) 6px
+  );
+}
+
+.drawerInner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 22px 22px max(30px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* ----- Trang trí ----- */
+
+.drawerSakuraBottom {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 155px;
+  height: 180px;
+  pointer-events: none;
+  opacity: 0.65;
+  background:
+    radial-gradient(ellipse 9px 15px at 28% 72%, #f7b7c4 0 70%, transparent 75%),
+    radial-gradient(ellipse 9px 15px at 40% 80%, #fbd0d7 0 70%, transparent 75%),
+    radial-gradient(ellipse 9px 15px at 18% 88%, #f4a7b9 0 70%, transparent 75%);
+}
+
+.drawerWaveBottom {
+  position: absolute;
+  z-index: 1;
+  right: -12px;
+  bottom: 0;
+  width: 230px;
+  height: 180px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 50% 100%,
+      transparent 17px,
+      rgba(190, 148, 76, 0.22) 17.7px,
+      rgba(190, 148, 76, 0.22) 19px,
+      transparent 19.7px
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      transparent 29px,
+      rgba(190, 148, 76, 0.17) 29.7px,
+      rgba(190, 148, 76, 0.17) 31px,
+      transparent 31.7px
+    );
+  background-size: 58px 29px;
+}
+
+/* ----- Nút Điện thoại / Đặt bàn ----- */
+
 .topActionButtons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 8px;
+  width: 100%;
+  margin: 0;
 }
 
 .btnMobilePhone,
 .btnMobileReserve {
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
-  padding: 0 14px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: clamp(0.8rem, 3.3vw, 0.92rem);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .btnMobilePhone {
-  color: #f8eed9;
-  border: 1px solid rgba(223, 184, 99, 0.52);
-  background: rgba(22, 15, 10, 0.65);
+  color: #f9ebd0;
+  border: 1px solid rgba(223, 184, 99, 0.72);
+  background: rgba(22, 15, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .btnMobileReserve {
-  color: #23160c;
-  background: linear-gradient(135deg, #ecc872, #cfa042);
+  color: #241508;
+  border: 1px solid #f0cf82;
+  background: linear-gradient(135deg, #f6dc93 0%, #e5b95c 55%, #cf9d3c 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.btnMobilePhone:hover,
+.btnMobileReserve:hover {
+  transform: translateY(-1.5px);
 }
 
 .actionIcon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
-/* Danh sách 6 mục menu */
+/* ----- Danh sách điều hướng ----- */
+
 .mobileLinksGrid {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 253, 248, 0.55);
+  padding: 2px 15px;
+  border: 1px solid rgba(183, 143, 78, 0.22);
   border-radius: 14px;
-  padding: 0 14px;
+  background: rgba(255, 252, 245, 0.62);
 }
 
 .mobileNavLink {
+  width: 100%;
+  min-height: 64px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 54px;
-  padding: 10px 2px;
-  color: #2a1c12;
+  gap: 12px;
+  padding: 10px 3px;
+  border: 0;
+  border-bottom: 1px solid rgba(164, 127, 72, 0.27);
+  background: transparent;
+  color: #2b1b10;
+  text-align: left;
   text-decoration: none;
-  border-bottom: 1px solid rgba(176, 142, 86, 0.24);
+  cursor: pointer;
+  transition: padding 0.25s ease, background 0.25s ease;
 }
 
 .mobileNavLink:last-child {
   border-bottom: none;
 }
 
+.mobileNavLink:hover {
+  padding-left: 9px;
+  background: rgba(224, 195, 143, 0.15);
+}
+
 .mobileNavLeft {
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 19px;
 }
 
 .mobileNavIcon {
-  width: 24px;
-  height: 24px;
-  color: #3b281b;
+  width: 29px;
+  height: 29px;
   flex-shrink: 0;
+  color: #352315;
+  stroke-width: 1.65;
 }
 
 .mobileNavLabel {
-  font-size: 1.02rem;
-  font-weight: 500;
-  color: #261910;
+  color: #24180f;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: clamp(1rem, 4.2vw, 1.2rem);
+  font-weight: 550;
+  letter-spacing: 0.035em;
 }
 
 .mobileNavArrow {
-  width: 18px;
-  height: 18px;
-  color: #7a6349;
+  width: 21px;
+  height: 21px;
   flex-shrink: 0;
+  color: #8a6935;
+  transition: transform 0.25s ease;
 }
 
-/* Thẻ Takeout & Delivery */
+.mobileNavLink:hover .mobileNavArrow {
+  transform: translateX(4px);
+}
+
+/* ----- Takeout & Delivery ----- */
+
 .menuInDeliveryBtn {
   position: relative;
+  width: 100%;
+  min-height: 88px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 78px;
-  padding: 10px 10px 10px 16px;
-  border-radius: 14px;
-  border: 1px solid rgba(196, 156, 88, 0.55);
-  background: linear-gradient(90deg, #f1e2c3 0%, #f6ebd4 60%, #e6cfa4 100%);
-  color: #2c1c10;
-  text-decoration: none;
+  gap: 8px;
+  padding: 9px 10px 9px 17px;
   overflow: hidden;
+  border: 1px solid rgba(183, 143, 78, 0.6);
+  border-radius: 15px;
+  background: linear-gradient(105deg, #f1dfbd 0%, #f7ead0 48%, #e8d1a8 100%);
+  color: #2c1c10;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(88, 59, 26, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menuInDeliveryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(88, 59, 26, 0.13);
 }
 
 .deliveryLeft {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  z-index: 2;
+  gap: 13px;
 }
 
 .deliveryBagIcon {
-  width: 28px;
-  height: 28px;
-  color: #5e4429;
+  width: 35px;
+  height: 35px;
   flex-shrink: 0;
+  color: #76552b;
 }
 
 .deliveryTextGroup {
   display: flex;
   flex-direction: column;
-  line-height: 1.25;
-  font-size: 0.94rem;
-  font-weight: 700;
+  gap: 3px;
   color: #2c1c10;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 0.98rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .deliveryChevron {
-  width: 16px;
-  height: 16px;
-  color: #6b5134;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #80602f;
 }
 
 .deliveryImageWrap {
   position: relative;
-  width: 128px;
-  height: 68px;
-  border-radius: 10px;
-  overflow: hidden;
+  width: 43%;
+  height: 70px;
   flex-shrink: 0;
-  margin-left: -18px;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+  margin-left: -24px;
+  overflow: hidden;
+  border-radius: 9px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 15%,
+    #000 38%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 15%,
+    #000 38%
+  );
 }
 
 .deliveryImage {
   object-fit: cover;
+  object-position: center 55%;
 }
 
-/* Khung Language / 言語 */
+/* ----- Language ----- */
+
 .mobileLangSection {
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid rgba(196, 156, 88, 0.5);
-  background: rgba(247, 238, 220, 0.85);
+  padding: 17px 15px 18px;
+  border: 1px solid rgba(181, 140, 76, 0.58);
+  border-radius: 16px;
+  background: rgba(239, 222, 191, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .langBoxHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #2c1c10;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: #352416;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 0.96rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .langBoxIcon {
-  width: 20px;
-  height: 20px;
-  color: #5b4228;
+  width: 25px;
+  height: 25px;
+  color: #76562d;
 }
 
 .mobileLangTrack {
@@ -536,87 +735,192 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px 8px;
 }
 
 .mobileLangTab {
-  height: 34px;
-  padding: 0 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(164, 128, 74, 0.35);
-  background: rgba(235, 221, 196, 0.7);
-  color: #3a2819;
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1;
+  min-width: 0;
+  min-height: 39px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0 17px;
+  border: 1px solid rgba(159, 121, 67, 0.35);
+  border-radius: 999px;
+  background: rgba(236, 222, 199, 0.75);
+  color: #39291b;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .mobileLangTabActive {
   border-color: #b88e46;
-  background: #b88e46;
-  color: #fffdf8;
+  background: linear-gradient(135deg, #c39a4d, #a77a31);
+  color: #fffaf0;
   font-weight: 700;
+  box-shadow: 0 3px 8px rgba(119, 83, 30, 0.16);
 }
 
-/* Hàng 4 icon mạng xã hội tròn màu đồng */
+/* ----- Social links ----- */
+
 .socialWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 8px;
+  gap: 17px;
+  margin-top: 5px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(166, 128, 72, 0.3);
 }
 
 .iconLink {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #8b6936;
-  color: #fffdf8;
+  width: 43px;
+  height: 43px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(255, 238, 199, 0.22);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #a27a3b, #805b28);
+  color: #fffaf0;
   text-decoration: none;
-  box-shadow: 0 3px 8px rgba(60, 40, 15, 0.22);
-  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 3px 9px rgba(65, 43, 17, 0.2);
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .iconLink:hover {
-  transform: translateY(-2px);
-  background: #a37c42;
+  transform: translateY(-3px);
+  background: #b18a48;
 }
 
 .svgIcon {
-  width: 20px;
-  height: 20px;
   display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .gIconText {
-  font-size: 1.05rem;
+  font-family: Arial, sans-serif;
+  font-size: 1.35rem;
   font-weight: 800;
   line-height: 1;
 }
 
 .uberIconText {
-  font-size: 0.54rem;
-  font-weight: 700;
-  line-height: 1.05;
+  font-family: Arial, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.02;
   text-align: center;
 }
 
 .copyright {
-  margin: 4px 0 0;
+  margin: 0;
+  padding: 1px 0 3px;
+  color: #59452e;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.6;
   text-align: center;
-  font-size: 0.72rem;
-  color: #5f4b35;
 }
 
-/* ================= TABLET & DESKTOP (>= 1024px) ================= */
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+/* Mobile nhỏ */
+@media (max-width: 380px) {
+  .drawerHeader {
+    padding-bottom: 18px;
+  }
+
+  .drawerHeader::after {
+    height: 24px;
+  }
+
+  .drawerHeaderInner {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 12px;
+  }
+
+  .drawerLogoBox {
+    width: 138px;
+    height: 42px;
+  }
+
+  .btnMobilePhone,
+  .btnMobileReserve {
+    min-height: 44px;
+    gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 0.76rem;
+  }
+
+  .mobileNavLink {
+    min-height: 58px;
+  }
+
+  .mobileNavLeft {
+    gap: 15px;
+  }
+
+  .mobileNavIcon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mobileNavLabel {
+    font-size: 1rem;
+  }
+
+  .mobileLangTab {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 0.79rem;
+  }
+
+  .socialWrapper {
+    gap: 13px;
+  }
+
+  .iconLink {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+/* Màn hình cao */
+@media (min-height: 850px) and (min-width: 381px) {
+  .drawerInner {
+    gap: 19px;
+  }
+
+  .mobileNavLink {
+    min-height: 66px;
+  }
+
+  .menuInDeliveryBtn {
+    min-height: 92px;
+  }
+
+  .mobileLangSection {
+    padding-top: 19px;
+    padding-bottom: 20px;
+  }
+}
+
+/* Tablet & Desktop >= 1024px */
 @media (min-width: 1024px) {
   .container {
     height: 84px;
@@ -704,23 +1008,30 @@
   }
 }
 
-/* Reset style button để giống link */
-.logoLink,
-.navLink,
-.mobileNavLink,
-.menuInDeliveryBtn {
-  border: none;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.drawerCloseBtn:focus-visible,
+.mobileNavLink:focus-visible,
+.menuInDeliveryBtn:focus-visible,
+.mobileLangTab:focus-visible,
+.btnMobilePhone:focus-visible,
+.btnMobileReserve:focus-visible,
+.iconLink:focus-visible {
+  outline: 2px solid #a77a31;
+  outline-offset: 3px;
 }
 
-.mobileNavLink {
-  width: 100%;
-  text-align: left;
-}
-
-.menuInDeliveryBtn {
-  width: 100%;
-  text-align: left;
+@media (prefers-reduced-motion: reduce) {
+  .drawerCloseBtn,
+  .btnMobilePhone,
+  .btnMobileReserve,
+  .mobileNavLink,
+  .mobileNavArrow,
+  .menuInDeliveryBtn,
+  .mobileLangTab,
+  .iconLink {
+    transition: none;
+  }
 }
