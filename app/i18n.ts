@@ -63,6 +63,9 @@ export const dictionary = {
     corporateOrder: "法人注文",
     sendMessage: "送信する",
     askConcierge: "相談する",
+    payment: "お支払い方法",
+    reheatGuide: "温め直しガイド",
+    
   },
   en: {
     siteName: "Niimura",
@@ -83,6 +86,9 @@ export const dictionary = {
     corporateOrder: "Corporate order",
     sendMessage: "Send message",
     askConcierge: "Ask concierge",
+    payment: "Payment Methods",
+    reheatGuide: "Reheat Guide",
+
   },
   vi: {
     siteName: "Niimura",
@@ -103,6 +109,9 @@ export const dictionary = {
     corporateOrder: "Đơn công ty",
     sendMessage: "Gửi tin nhắn",
     askConcierge: "Hỏi tư vấn",
+    payment: "Phương thức thanh toán",
+    reheatGuide: "Hướng dẫn hâm nóng",
+
   },
   zh: {
     siteName: "Niimura",
@@ -123,6 +132,8 @@ export const dictionary = {
     corporateOrder: "企业订餐",
     sendMessage: "发送消息",
     askConcierge: "咨询",
+    payment: "支付方式",
+    reheatGuide: "重新加热指南",
   },
   ko: {
     siteName: "Niimura",
@@ -143,5 +154,7 @@ export const dictionary = {
     corporateOrder: "단체 주문",
     sendMessage: "메시지 보내기",
     askConcierge: "문의하기",
+    payment: "결제 방법",
+    reheatGuide: "다시 데우기 가이드",
   },
 } satisfies Record<Locale, Record<string, string>>;

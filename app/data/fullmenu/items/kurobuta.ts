@@ -1,0 +1,70 @@
+import type { FullMenuItem } from "../types";
+
+export const KUROBUTA_ITEMS: FullMenuItem[] = [
+  {
+    id: "kurobuta-hire",
+    category: "kurobuta",
+    order: 1,
+    image: "/images/fullmenu/kurobuta-hire.jpg",
+    badges: ["bestSeller", "kobachi", "takeout"],
+    isFeatured: true,
+    name: {
+      ja: "鹿児島県産 黒豚ヒレかつ",
+      en: "Kagoshima Kurobuta Tenderloin Cutlet",
+      vi: "Tonkatsu phi lê heo đen Kagoshima",
+      zh: "鹿儿岛产 黑猪菲力排",
+      ko: "가고시마산 흑돼지 안심카츠",
+    },
+    description: {
+      ja: "小鉢付・テイクアウト可。厳選された鹿児島黒豚のきめ細かい旨みをご堪能ください。",
+      en: "Served with a small side dish. Takeout available.",
+      vi: "Kèm món phụ nhỏ (kobachi). Hỗ trợ mang về.",
+      zh: "附小菜，可外带。品味鹿儿岛黑猪细腻甘甜的肉质。",
+      ko: "소반찬 포함 · 포장 가능. 부드럽고 진한 흑돼지 안심의 풍미.",
+    },
+  },
+  {
+    id: "kurobuta-rosu",
+    category: "kurobuta",
+    order: 2,
+    image: "/images/fullmenu/kurobuta-rosu.jpg",
+    badges: ["bestSeller", "kobachi", "takeout"],
+    isFeatured: true,
+    name: {
+      ja: "鹿児島県産 黒豚ロースかつ",
+      en: "Kagoshima Kurobuta Loin Cutlet",
+      vi: "Tonkatsu thăn heo đen Kagoshima",
+      zh: "鹿儿岛产 黑猪里脊排",
+      ko: "가고시마산 흑돼지 등심카츠",
+    },
+    description: {
+      ja: "小鉢付・テイクアウト可。甘みのある上質な脂とジューシーな肉質。",
+      en: "Served with a small side dish. Takeout available.",
+      vi: "Kèm món phụ nhỏ (kobachi). Hỗ trợ mang về.",
+      zh: "附小菜，可外带。肉汁丰盈，脂肪清甜不腻。",
+      ko: "소반찬 포함 · 포장 가능. 고소한 풍미의 프리미엄 흑돼지 등심.",
+    },
+  },
+  {
+    id: "kurobuta-curry",
+    category: "kurobuta",
+    order: 3,
+    image: "/images/fullmenu/kurobuta-curry.jpg",
+    badges: ["recommended"],
+    isFeatured: true,
+    name: {
+      ja: "黒豚ロースカツカレー",
+      en: "Kurobuta Loin Katsu Curry",
+      vi: "Cà ri Tonkatsu thăn heo đen",
+      zh: "黑猪里脊炸猪排咖喱",
+      ko: "흑돼지 등심 카츠카레",
+    },
+    description: {
+      ja: "黒豚を使用したカツとカレーを組み合わせた、黒豚カツカレー。黒豚ならではの旨みと、カレーの味わいを一緒にお楽しみいただけます。",
+      en: "Crispy Kagoshima Kurobuta loin cutlet paired with our rich house curry.",
+      vi: "Sự kết hợp giữa Tonkatsu heo đen đậm đà và sốt cà ri thơm nồng.",
+      zh: "鹿儿岛黑猪炸猪排搭配醇厚咖喱，尽享双重美味。",
+      ko: "흑돼지 등심카츠와 진한 카레가 어우러진 메뉴입니다.",
+    },
+  },
+];

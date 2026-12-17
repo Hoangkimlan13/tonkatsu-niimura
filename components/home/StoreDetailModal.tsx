@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
-import { localizePath, type Locale } from "@/app/i18n";
+import type { Locale } from "@/app/i18n";
 import type { Store } from "@/app/data/stores";
 import styles from "./StoreDetailModal.module.css";
 
@@ -140,6 +139,11 @@ export default function StoreDetailModal({
   const currentLunch = store.lunch[currentLocale] || store.lunch.ja;
   const currentAccess = store.access[currentLocale] || store.access.ja;
   const cleanTel = store.tel.replace(/[^0-9+]/g, "");
+
+  const reservationHref =
+  typeof store.reservationUrl === "string"
+    ? store.reservationUrl
+    : store.reservationUrl[currentLocale] ?? store.reservationUrl.ja;
 
   const normalizedName = store.image
     .replace(/^\/?images\/stores\//, "")
@@ -345,14 +349,16 @@ export default function StoreDetailModal({
             <span>{t.openGoogleMaps}</span>
           </a>
 
-          <Link
-            href={localizePath("/reservation", currentLocale)}
+          <a
+            href={reservationHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className={styles.dockPrimaryBtn}
             onClick={onClose}
           >
             <span>{t.reserveBtn}</span>
             <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
       </div>
     </div>

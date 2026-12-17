@@ -1,0 +1,708 @@
+
+.section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(76px, 8vw, 112px) 24px 82px;
+  overflow: hidden;
+  color: #38291f;
+  background:
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(255, 255, 255, 0.72) 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 92% 78%,
+      rgba(222, 190, 145, 0.22) 0%,
+      transparent 35%
+    ),
+    linear-gradient(145deg, #f8efdf 0%, #f2e4cd 52%, #f8eedf 100%);
+}
+
+/* =========================================
+   BACKGROUND WAVES
+========================================= */
+
+.waveLayer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.wave1 {
+  top: -220px;
+  height: 430px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.54),
+    rgba(231, 211, 179, 0.12)
+  );
+  transform: rotate(-5deg);
+}
+
+.wave2 {
+  right: -20%;
+  bottom: -300px;
+  left: -20%;
+  height: 490px;
+  border: 1px solid rgba(177, 139, 85, 0.19);
+  box-shadow:
+    0 -12px 0 rgba(255, 255, 255, 0.12),
+    0 -24px 0 rgba(177, 139, 85, 0.045),
+    0 -36px 0 rgba(255, 255, 255, 0.12);
+  transform: rotate(-4deg);
+}
+
+.wave3 {
+  top: 48%;
+  left: -45%;
+  width: 90%;
+  height: 310px;
+  border: 1px solid rgba(177, 139, 85, 0.12);
+  transform: rotate(24deg);
+}
+
+/* =========================================
+   PIG DECORATIONS
+========================================= */
+
+.pigLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pig {
+  position: absolute;
+  width: 108px;
+  height: auto;
+  opacity: 0.72;
+  filter: drop-shadow(0 8px 12px rgba(91, 57, 39, 0.10));
+  animation: pigFloat 5.5s ease-in-out infinite;
+}
+
+.pigLeft {
+  top: 80px;
+  left: max(3%, calc((100% - 1420px) / 2));
+  transform: rotate(-13deg);
+}
+
+.pigRight {
+  right: max(3%, calc((100% - 1420px) / 2));
+  bottom: 80px;
+  width: 92px;
+  transform: rotate(12deg);
+  animation-delay: -2.5s;
+}
+
+@keyframes pigFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  max-width: 680px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 15px;
+  color: #a17b4c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 29px;
+  height: 1px;
+  background: #b18b55;
+  opacity: 0.75;
+}
+
+.title {
+  margin: 0;
+  color: #39291e;
+  font-family: var(--font-serif, "Noto Serif JP", Georgia, serif);
+  font-size: clamp(29px, 3.5vw, 43px);
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  line-height: 1.35;
+}
+
+.titleLine {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 22px auto 18px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b18b55,
+    transparent
+  );
+}
+
+.description {
+  margin: 0;
+  color: #756657;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 0.035em;
+}
+
+/* =========================================
+   PAYMENT CARDS
+========================================= */
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+  align-items: stretch;
+}
+
+.group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 270px;
+  padding: 27px 25px 25px;
+  overflow: hidden;
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(177, 139, 85, 0.28);
+  border-radius: 13px;
+  box-shadow:
+    0 9px 25px rgba(77, 52, 31, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #c49a5b,
+    #e6c998,
+    #c49a5b
+  );
+  opacity: 0.85;
+}
+
+.group:hover {
+  transform: translateY(-6px);
+  border-color: rgba(177, 139, 85, 0.56);
+  box-shadow:
+    0 18px 38px rgba(77, 52, 31, 0.105),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.groupTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 53px;
+  height: 53px;
+  color: #9d7545;
+  background: linear-gradient(145deg, #f8edda, #ecddc3);
+  border: 1px solid rgba(177, 139, 85, 0.2);
+  border-radius: 15px;
+}
+
+.iconWrap svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+}
+
+.groupIndex {
+  color: rgba(161, 123, 76, 0.42);
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.groupHeading {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(177, 139, 85, 0.2);
+}
+
+.groupSubtitle {
+  display: block;
+  margin-bottom: 7px;
+  color: #a17b4c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.groupTitle {
+  margin: 0;
+  color: #3d2b20;
+  font-family: var(--font-serif, "Noto Serif JP", Georgia, serif);
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+}
+
+/* =========================================
+   PAYMENT METHOD LABELS
+========================================= */
+
+.methods {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding-top: 21px;
+}
+
+.method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  color: #594738;
+  background: #fffefa;
+  border: 1px solid #e9ddca;
+  border-radius: 5px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.method:hover {
+  color: #fffaf1;
+  background: #927047;
+  border-color: #927047;
+  transform: translateY(-2px);
+}
+
+/* Subtle decorative circle */
+
+.cardDecoration {
+  position: absolute;
+  right: -39px;
+  bottom: -48px;
+  width: 115px;
+  height: 115px;
+  border: 1px solid rgba(177, 139, 85, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cardDecoration::before,
+.cardDecoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(177, 139, 85, 0.1);
+  border-radius: 50%;
+}
+
+.cardDecoration::before {
+  inset: 11px;
+}
+
+.cardDecoration::after {
+  inset: 23px;
+}
+
+/* =========================================
+   SPLIT BILL NOTICE
+========================================= */
+
+.splitNoticeBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  max-width: 860px;
+  margin: 30px auto 0;
+  padding: 21px 27px;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    rgba(67, 45, 31, 0.97),
+    rgba(91, 62, 40, 0.96)
+  );
+  border: 1px solid rgba(204, 169, 111, 0.65);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(65, 43, 28, 0.13);
+}
+
+.splitNoticeBox::after {
+  content: "";
+  position: absolute;
+  top: -65px;
+  right: -25px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(238, 207, 158, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 15px rgba(238, 207, 158, 0.035),
+    0 0 0 30px rgba(238, 207, 158, 0.025);
+  pointer-events: none;
+}
+
+.noticeIcon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #e6c58e;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(230, 197, 142, 0.32);
+  border-radius: 50%;
+}
+
+.noticeIcon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+
+.noticeContent {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.splitBadge {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #e8c58a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.noticeTitle {
+  margin: 0 0 5px;
+  color: #fff8ec;
+  font-family: var(--font-serif, "Noto Serif JP", Georgia, serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.splitText {
+  margin: 0;
+  color: rgba(255, 248, 236, 0.84);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+}
+
+/* =========================================
+   BOTTOM NOTE
+========================================= */
+
+.note {
+  max-width: 760px;
+  margin: 21px auto 0;
+  color: #897965;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+  letter-spacing: 0.015em;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .section {
+    padding: 78px 23px 72px;
+  }
+
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .group {
+    min-height: 250px;
+  }
+
+  .group:last-child {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .pig {
+    width: 85px;
+  }
+
+  .pigLeft {
+    top: 38px;
+    left: -15px;
+  }
+
+  .pigRight {
+    right: -15px;
+    bottom: 45px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 66px 18px 62px;
+  }
+
+  .wave1 {
+    top: -260px;
+  }
+
+  .wave2 {
+    bottom: -330px;
+  }
+
+  .header {
+    margin-bottom: 31px;
+  }
+
+  .eyebrow {
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .eyebrowLine {
+    width: 20px;
+  }
+
+  .title {
+    font-size: clamp(26px, 7vw, 32px);
+    letter-spacing: 0.045em;
+  }
+
+  .titleLine {
+    margin: 18px auto 15px;
+  }
+
+  .description {
+    max-width: 330px;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .groups {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .group,
+  .group:last-child {
+    grid-column: auto;
+    min-height: auto;
+    padding: 22px 20px 23px;
+    border-radius: 11px;
+  }
+
+  .group:hover {
+    transform: none;
+  }
+
+  .groupTop {
+    margin-bottom: 16px;
+  }
+
+  .iconWrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .iconWrap svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .groupIndex {
+    font-size: 25px;
+  }
+
+  .groupHeading {
+    padding-bottom: 14px;
+  }
+
+  .groupSubtitle {
+    font-size: 8px;
+  }
+
+  .groupTitle {
+    font-size: 16px;
+  }
+
+  .methods {
+    gap: 8px;
+    padding-top: 17px;
+  }
+
+  .method {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .splitNoticeBox {
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 18px 16px;
+    border-radius: 10px;
+  }
+
+  .noticeIcon {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .noticeIcon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .splitBadge {
+    font-size: 8px;
+  }
+
+  .noticeTitle {
+    font-size: 14px;
+  }
+
+  .splitText {
+    font-size: 11px;
+    line-height: 1.85;
+  }
+
+  .note {
+    margin-top: 17px;
+    font-size: 10px;
+    text-align: left;
+  }
+
+  .pig {
+    width: 62px;
+    opacity: 0.48;
+  }
+
+  .pigLeft {
+    top: 20px;
+    left: -24px;
+  }
+
+  .pigRight {
+    right: -23px;
+    bottom: 30px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pig {
+    animation: none;
+  }
+
+  .group,
+  .method {
+    transition: none;
+  }
+
+  .group:hover,
+  .method:hover {
+    transform: none;
+  }
+}

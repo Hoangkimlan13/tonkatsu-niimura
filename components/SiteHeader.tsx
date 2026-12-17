@@ -78,7 +78,7 @@ const NavIcon = ({ name, className }: { name: string; className?: string }) => {
           <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
-    
+
     case "menu":
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
@@ -86,6 +86,7 @@ const NavIcon = ({ name, className }: { name: string; className?: string }) => {
           <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 4c-1.5 1.8-2.2 4-2.2 6.5 0 1.6.7 2.7 2.2 3v6.5" />
         </svg>
       );
+
     case "store":
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
@@ -94,7 +95,7 @@ const NavIcon = ({ name, className }: { name: string; className?: string }) => {
           <path strokeLinecap="round" strokeLinejoin="round" d="M5.5 12v8h13v-8M9.5 20v-5h5v5" />
         </svg>
       );
-    
+
     case "news":
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
@@ -102,6 +103,7 @@ const NavIcon = ({ name, className }: { name: string; className?: string }) => {
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 13.5V18c0 1 .7 1.5 1.6 1.5.9 0 1.6-.6 1.6-1.6v-3.8" />
         </svg>
       );
+
     case "contact":
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
@@ -109,6 +111,50 @@ const NavIcon = ({ name, className }: { name: string; className?: string }) => {
           <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 7.5 7.5 6 7.5-6" />
         </svg>
       );
+
+    case "payment":
+      return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
+          <rect x="3" y="6" width="18" height="12" rx="2.5" />
+          <path strokeLinecap="round" d="M3 10h18" />
+          <path strokeLinecap="round" d="M7 14.5h4" />
+        </svg>
+      );
+
+    
+
+    case "reheat":
+      return (
+        <svg
+          className={className}
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {/* Hơi nóng */}
+          <path d="M8 6c-1.2-1.2 1.2-2 0-3.2" />
+          <path d="M12 5c-1.2-1.2 1.2-2 0-3.2" />
+          <path d="M16 6c-1.2-1.2 1.2-2 0-3.2" />
+
+          {/* Miếng tonkatsu */}
+          <path d="M6.5 10.5c.5-1 1.5-1.4 2.8-1.2l7.5 1.2c1.5.2 2.2 1.4 1.9 2.7l-.4 1.3c-.3 1.2-1.4 1.9-2.7 1.7l-7.5-1.2c-1.4-.2-2.1-1.4-1.8-2.7l.2-1.8Z" />
+
+          {/* Lớp vỏ chiên giòn */}
+          <path d="m8.2 11.2 1 .4m2-.1 1 .4m2-.1 1 .4" />
+
+          {/* Chảo rán */}
+          <path d="M4 17.2h13.5c.8 0 1.5.6 1.5 1.3s-.7 1.3-1.5 1.3H4c-.8 0-1.5-.6-1.5-1.3s.7-1.3 1.5-1.3Z" />
+
+          {/* Tay cầm chảo */}
+          <path d="M19 18.5h2.5" />
+        </svg>
+      );
+
+
+
     default:
       return null;
   }
@@ -130,15 +176,20 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
 
   const t = dictionary[locale] || dictionary.ja;
 
-  // Các mục nav: href dùng làm ID section trên homepage
-  const navItems = [
+  // Nav DESKTOP: giữ nguyên 6 mục cũ, KHÔNG có payment
+  const desktopNavItems = [
     { id: "home", href: "/", label: t.home },
     { id: "about", href: "/about", label: t.about },
     { id: "menu", href: "/menu", label: t.menu },
     { id: "store", href: "/store", label: t.store },
     { id: "reservation", href: "/contact", label: t.contact },
     { id: "news", href: "/news", label: t.news },
-    
+  ];
+
+  // Nav MOBILE: thêm payment, và sẽ thêm reheat-guide bên dưới payment
+  const mobileNavItems = [
+    ...desktopNavItems,
+    { id: "payment", href: "/payment", label: t.payment },
   ];
 
   const getIconForPath = (href: string) => {
@@ -151,10 +202,12 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
         return "menu";
       case "/store":
         return "store";
-      case "/reservation":
-        return "reservation";
       case "/news":
         return "news";
+      case "/contact":
+        return "contact";
+      case "/payment":
+        return "payment";
       default:
         return "home";
     }
@@ -198,7 +251,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
     router.push(nextPath);
   };
 
-  // Cuộn mượt xuống section trên trang chủ
   const scrollToSection = (sectionId: string) => {
     setIsMenuOpen(false);
     const basePath = localizePath("/", locale);
@@ -243,9 +295,9 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
           </div>
         </button>
 
-        {/* NAVIGATION - DESKTOP: bấm để cuộn đến section */}
+        {/* NAVIGATION - DESKTOP (không có payment) */}
         <nav className={styles.desktopNav} aria-label="Main navigation">
-          {navItems.map((item) => (
+          {desktopNavItems.map((item) => (
             <button
               type="button"
               key={item.id}
@@ -291,7 +343,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             )}
           </div>
 
-          {/* Nút ご予約: mở trang gnavi ngoài */}
           <a
             href={RESERVATION_URL}
             target="_blank"
@@ -362,8 +413,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
       </div>
 
       {/* MOBILE DRAWER PANEL */}
-      
-      {/* MOBILE DRAWER PANEL */}
       {isMenuOpen && (
         <div
           className={styles.mobileMenu}
@@ -371,7 +420,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
           aria-modal="true"
           aria-label="Mobile Menu"
         >
-          {/* HEADER CỐ ĐỊNH: LOGO + NÚT X + 2 NÚT HÀNH ĐỘNG + SÓNG DƯỚI */}
+          {/* HEADER CỐ ĐỊNH */}
           <div className={styles.drawerHeader}>
             <div className={styles.drawerHeaderInner}>
               <div className={styles.drawerHeaderTopRow}>
@@ -403,7 +452,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
                 </button>
               </div>
 
-              {/* 2 NÚT ĐIỆN THOẠI / ĐẶT BÀN (GIỮ NGUYÊN KHI CUỘN) */}
               <div className={styles.topActionButtons}>
                 <a href="tel:0332005900" className={styles.btnMobilePhone}>
                   <PhoneIcon className={styles.actionIcon} />
@@ -424,18 +472,15 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             </div>
           </div>
 
-          {/* PHẦN NỘI DUNG ĐƯỢC CUỘN */}
+          {/* PHẦN NỘI DUNG CUỘN */}
           <div className={styles.drawerScrollArea}>
             <div className={styles.drawerSakuraBottom} aria-hidden="true" />
             <div className={styles.drawerWaveBottom} aria-hidden="true" />
 
             <div className={styles.drawerInner}>
-              {/* DANH SÁCH ĐIỀU HƯỚNG */}
-              <nav
-                className={styles.mobileLinksGrid}
-                aria-label="Mobile navigation"
-              >
-                {navItems.map((item) => (
+              {/* DANH SÁCH ĐIỀU HƯỚNG (mobile: có thêm payment) */}
+              <nav className={styles.mobileLinksGrid} aria-label="Mobile navigation">
+                {mobileNavItems.map((item) => (
                   <button
                     type="button"
                     key={item.id}
@@ -447,14 +492,28 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
                         name={getIconForPath(item.href)}
                         className={styles.mobileNavIcon}
                       />
-                      <span className={styles.mobileNavLabel}>
-                        {item.label}
-                      </span>
+                      <span className={styles.mobileNavLabel}>{item.label}</span>
                     </span>
 
                     <ChevronRightIcon className={styles.mobileNavArrow} />
                   </button>
                 ))}
+
+                {/* NÚT HƯỚNG DẪN HÂM NÓNG — ngay dưới お支払い方法, chỉ ở mobile */}
+                <Link
+                  href={localizePath("/delivery", locale)}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`${styles.mobileNavLink} ${styles.mobileNavLinkGuide}`}
+                >
+                  <span className={styles.mobileNavLeft}>
+                    <NavIcon name="reheat" className={styles.mobileNavIcon} />
+                    <span className={styles.mobileNavLabel}>
+                      {t.reheatGuide}
+                    </span>
+                  </span>
+
+                  <ChevronRightIcon className={styles.mobileNavArrow} />
+                </Link>
               </nav>
 
               {/* TAKEOUT & DELIVERY */}
@@ -498,9 +557,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
                       type="button"
                       key={lang.code}
                       className={`${styles.mobileLangTab} ${
-                        locale === lang.code
-                          ? styles.mobileLangTabActive
-                          : ""
+                        locale === lang.code ? styles.mobileLangTabActive : ""
                       }`}
                       onClick={() => handleLangChange(lang.code)}
                     >
@@ -520,22 +577,10 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
                   title="Instagram"
                   aria-label="Instagram"
                 >
-                  <svg
-                    className={styles.svgIcon}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
+                  <svg className={styles.svgIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
-                    <circle
-                      cx="17.2"
-                      cy="6.8"
-                      r="1.1"
-                      fill="currentColor"
-                      stroke="none"
-                    />
+                    <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
                   </svg>
                 </a>
 
@@ -558,11 +603,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
                   title="Tripadvisor"
                   aria-label="Tripadvisor"
                 >
-                  <svg
-                    className={styles.svgIcon}
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
+                  <svg className={styles.svgIcon} viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z" />
                   </svg>
                 </a>
@@ -590,7 +631,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
           </div>
         </div>
       )}
-
     </header>
   );
 }

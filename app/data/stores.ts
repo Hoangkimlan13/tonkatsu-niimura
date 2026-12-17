@@ -13,11 +13,24 @@ export type Store = {
   };
   address: string;
   tel: string;
-  hours: LocalizedText; // Đã chuyển sang LocalizedText để hiển thị đa ngôn ngữ chính xác
+  hours: LocalizedText;
   lunch: LocalizedText;
   access: LocalizedText;
   mapsLink: string;
-  image: string; 
+  /**
+   * Có thể là string dùng chung cho mọi ngôn ngữ (nishi-shinjuku, okubo)
+   * hoặc object theo từng Locale (honten).
+   */
+  reservationUrl: string | LocalizedText;
+  image: string;
+};
+
+const HONTEN_RESERVATION_URLS: LocalizedText = {
+  ja: "https://r.gnavi.co.jp/b178000/",
+  en: "https://gurunavi.com/en/b178000/rst/?sc_cid=r-foreign_en_service&_gl=1*e2sufi*_gcl_au*MzM2MTQwMDA3LjE3OTc0MjYzNzU.*_ga*MTE3NDY1MDY5Mi4xNzk3NDI2Mzc1*_ga_L9BHK8C28C*czE3OTc1MTQ0NjIkbzUkZzEkdDE3OTc1MTQ5MTUkajU5JGwwJGgw",
+  vi: "https://gurunavi.com/en/b178000/rst/?sc_cid=r-foreign_en_service&_gl=1*e2sufi*_gcl_au*MzM2MTQwMDA3LjE3OTc0MjYzNzU.*_ga*MTE3NDY1MDY5Mi4xNzk3NDI2Mzc1*_ga_L9BHK8C28C*czE3OTc1MTQ0NjIkbzUkZzEkdDE3OTc1MTQ5MTUkajU5JGwwJGgw",
+  zh: "https://gurunavi.com/zh-hans/b178000/rst/?sc_cid=r-foreign_zh-hans_service&_gl=1*1oykge8*_gcl_au*MzM2MTQwMDA3LjE3OTc0MjYzNzU.*_ga*MTE3NDY1MDY5Mi4xNzk3NDI2Mzc1*_ga_L9BHK8C28C*czE3OTc1MTQ0NjIkbzUkZzEkdDE3OTc1MTQ5ODQkajUyJGwwJGgw",
+  ko: "https://gurunavi.com/ko/b178000/rst/?sc_cid=r-foreign_ko_service&_gl=1*188s2xa*_gcl_au*MzM2MTQwMDA3LjE3OTc0MjYzNzU.*_ga*MTE3NDY1MDY5Mi4xNzk3NDI2Mzc1*_ga_L9BHK8C28C*czE3OTc1MTQ0NjIkbzUkZzEkdDE3OTc1MTUwMDMkajMzJGwwJGgw",
 };
 
 export const stores: Store[] = [
@@ -54,6 +67,7 @@ export const stores: Store[] = [
       ko: "JR 신주쿠역 동쪽 출구 도보 4분",
     },
     mapsLink: "https://maps.app.goo.gl/vKdz6UaXdUfxSfZE7",
+    reservationUrl: HONTEN_RESERVATION_URLS,
     image: "store-honten.jpg",
   },
   {
@@ -89,6 +103,7 @@ export const stores: Store[] = [
       ko: "JR 신주쿠역 서쪽 출구 도보 6분",
     },
     mapsLink: "https://maps.app.goo.gl/fcxuaXwtWWFonMsa7",
+    reservationUrl: "https://r.gnavi.co.jp/b178001/",
     image: "store-nishi.jpg",
   },
   {
@@ -124,6 +139,7 @@ export const stores: Store[] = [
       ko: "JR 오쿠보역 도보 1분 / JR 신오쿠보역 도보 5분",
     },
     mapsLink: "https://maps.app.goo.gl/zJf75WA7XhMbXVV86",
+    reservationUrl: "https://r.gnavi.co.jp/g903300/",
     image: "store-okubo.jpg",
   },
 ];

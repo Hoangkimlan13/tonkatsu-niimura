@@ -1035,3 +1035,18 @@
     transition: none;
   }
 }
+
+
+/* Nút hướng dẫn hâm nóng — chỉ hiện ở mobile drawer */
+.mobileNavLinkGuide {
+  border-bottom: none;
+}
+
+.mobileNavLinkGuide .mobileNavIcon {
+  color: #a17a3d;
+}
+
+.mobileNavLinkGuide .mobileNavLabel {
+  color: #7a5a24;
+  font-weight: 600;
+}

@@ -6,6 +6,7 @@ import StoreStrip from "@/components/home/StoreStrip";
 import Reviews from "@/components/home/Reviews";
 import NewsList from "@/components/home/NewsList";
 import ReservationPanel from "@/components/home/ReservationPanel";
+import PaymentMethods from "@/components/home/PaymentMethods";
 import SiteFooter from "@/components/SiteFooter";
 import { menuPreviewItems, news, stores } from "../data";
 import type { Locale } from "../i18n";
@@ -66,7 +67,14 @@ export default async function Home({ params }: Props) {
         </ScrollAnimate>
       </section>
 
-      {/* 8. SiteFooter */}
+      {/* 8. Phương thức thanh toán */}
+      <section id="payment">
+        <ScrollAnimate>
+          <PaymentMethods locale={locale} />
+        </ScrollAnimate>
+      </section>
+
+      {/* 9. SiteFooter */}
       <SiteFooter locale={locale} />
     </main>
   );

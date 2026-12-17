@@ -1,168 +1,491 @@
 .footer {
-  background-color: #121212; /* Nền màu Than mờ nguyên bản cao cấp */
-  color: #e5e5e5;
-  padding: 80px 24px 40px;
-  border-top: 1px solid rgba(212, 175, 55, 0.2); /* Chỉ vàng Champagne siêu mảnh */
-  font-family: var(--font-sans), sans-serif;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: #f7f0e2;
+
+  --bg-cream: #f8f0e2;
+
+  --bg-espresso-top: #2b1b14;
+  --bg-espresso-mid: #21140f;
+  --bg-espresso-bot: #291a13;
+
+  --gold-champagne: #dfbd78;
+  --gold-antique: #ad8247;
+
+  --text-ivory: #fff9ef;
+  --text-sand: #e6d8c1;
+  --text-muted: #b9a993;
 }
 
-.container {
-  max-width: 1200px;
+/* =====================================================
+   PHẦN TRÊN NỀN KEM + HUY HIỆU LOGO NỀN TỐI + SÓNG UỐN
+===================================================== */
+
+.topCreamBand {
+  position: relative;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(
+      circle at 92% 10%,
+      rgba(214, 174, 133, 0.22),
+      transparent 36%
+    ),
+    linear-gradient(
+      180deg,
+      #fffaf0 0%,
+      #f3e6d0 100%
+    );
+  padding: 20px 18px 46px;
+}
+
+/* Hoa văn seigaiha nhẹ góc trên trái */
+.topCreamBand::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 165px;
+  height: 112px;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 11px, rgba(184, 139, 61, 0.25) 11.6px, rgba(184, 139, 61, 0.25) 12.6px, transparent 13.2px),
+    radial-gradient(circle at 50% 100%, transparent 19px, rgba(184, 139, 61, 0.18) 19.6px, rgba(184, 139, 61, 0.18) 20.6px, transparent 21.2px);
+  background-size: 38px 19px;
+}
+
+/* Đường sóng uốn lượn chuyển tiếp sang nền espresso #26150a */
+.topCreamBand::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -1px;
+  height: 36px;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%2326150a' d='M0,62 C380,122 1040,-8 1440,54 L1440,120 L0,120 Z'/%3E%3C/svg%3E");
+}
+
+.topCreamInner {
+  position: relative;
+  z-index: 3;
+  max-width: 780px;
   margin: 0 auto;
-}
-
-.mainGrid {
-  display: grid;
-  grid-template-columns: 1.6fr 0.9fr 0.9fr 1.2fr;
-  gap: 48px;
-  margin-bottom: 60px;
-}
-
-.brandSection {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
-.logoImage {
-  height: 44px;
-  width: auto;
-  object-fit: contain;
-  align-self: flex-start;
-}
-
-.brandDescription {
-  font-size: 0.85rem;
-  line-height: 1.7;
-  color: #a3a3a3;
-  max-width: 320px;
-}
-
-/* --- KHỐI ICON SVG CAO CẤP MỚI --- */
-.socialWrapper {
-  display: flex;
-  gap: 14px;
-  margin-top: 6px;
-}
-
-.iconLink {
+/* Khung nền tối giúp logo trắng nổi bật sang trọng trên nền kem */
+.brandLogoBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2b180c 0%, #190e07 100%);
+  border: 1px solid rgba(226, 190, 112, 0.55);
+  box-shadow: 0 6px 16px rgba(38, 21, 10, 0.18);
+  flex-shrink: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.brandLogoBadge:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-champagne);
+}
+
+.logoImage {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brandDivider {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, transparent, rgba(145, 104, 43, 0.45), transparent);
+  flex-shrink: 0;
+}
+
+.socialWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.iconLink {
   width: 40px;
   height: 40px;
-  border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.04); /* Nền mờ tiệp với màu than */
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #d9bb7d 0%,
+    #aa8045 100%
+  );
+
+  border: 1px solid rgba(255, 244, 218, 0.5);
+  color: #fffaf0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(45, 25, 10, 0.16);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.iconLink:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .svgIcon {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  width: 20px;
+  height: 20px;
 }
 
-/* Hiệu ứng hover cho từng Icon - Vừa tăng kích thước vừa đổi độ sáng nhẹ */
-.iconLink:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(214, 175, 55, 0.5); /* Sáng viền vàng đồng nhẹ */
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+.gIconText {
+  font-family: Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.iconLink:hover .svgIcon {
-  transform: scale(1.1);
+.uberIconText {
+  font-family: Arial, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
 }
 
-/* --- CỘT LIÊN KẾT & THÔNG TIN --- */
+/* =====================================================
+   PHẦN CHÍNH NỀN ESPRESSO SÂU
+===================================================== */
+
+.darkBody {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--bg-espresso-top) 0%,
+    var(--bg-espresso-mid) 65%,
+    var(--bg-espresso-bot) 100%
+  );
+  padding: 20px 20px 38px;
+}
+
+.darkBody::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 16px, rgba(226, 190, 112, 0.28) 16.7px, rgba(226, 190, 112, 0.28) 18px, transparent 18.7px),
+    radial-gradient(circle at 50% 100%, transparent 28px, rgba(226, 190, 112, 0.2) 28.7px, rgba(226, 190, 112, 0.2) 30px, transparent 30.7px);
+  background-size: 56px 28px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.brandDescription {
+  margin: 0 auto;
+  max-width: 460px;
+  text-align: center;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-ivory);
+}
+
+.ornamentDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 190, 112, 0.35), transparent);
+}
+
+.dividerFlower {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-champagne);
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   CỘT サイトマップ & サービス
+===================================================== */
+
+.navColumnsGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  position: relative;
+}
+
+.navColumnsGrid::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 55%;
+  width: 1px;
+  background: rgba(226, 190, 112, 0.22);
+}
+
 .linksColumn {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
 .columnTitle {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #d4af37;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  margin: 0 0 14px;
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-champagne);
+}
+
+.sitemapTwoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .linkItem {
-  color: #cccccc;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-sand);
   text-decoration: none;
   font-size: 0.9rem;
-  transition: all 0.2s ease;
-  width: fit-content;
+  line-height: 1.45;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .linkItem:hover {
-  color: #d4af37;
-  transform: translateX(4px);
+  color: var(--gold-champagne);
+  transform: translateX(3px);
 }
 
-.infoText {
-  color: #a3a3a3;
+.linkChevron {
+  color: var(--gold-champagne);
   font-size: 0.85rem;
-  line-height: 1.6;
+  flex-shrink: 0;
 }
 
-/* --- BẢN QUYỀN --- */
-.bottomSection {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 30px;
+/* =====================================================
+   THANH THÔNG TIN BẢN ĐỒ / ĐỊA CHỈ
+===================================================== */
+
+.storeInfoBanner {
+  margin-top: 24px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 112, 0.55);
+  background: linear-gradient(135deg, rgba(53, 30, 14, 0.78), rgba(33, 18, 9, 0.88));
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-ivory);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.storeInfoBanner:hover {
+  border-color: var(--gold-champagne);
+  background: linear-gradient(135deg, rgba(69, 40, 18, 0.9), rgba(42, 23, 11, 0.95));
+  transform: translateY(-1px);
+}
+
+.storeBannerLeft {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.storeMiniIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-champagne);
+  flex-shrink: 0;
+}
+
+.storeBannerLabel {
+  font-weight: 600;
+  color: var(--gold-champagne);
+  flex-shrink: 0;
+}
+
+.storeBannerPipe {
+  color: rgba(226, 190, 112, 0.55);
+  flex-shrink: 0;
+}
+
+.storeBannerAddress {
+  color: var(--text-sand);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storeBannerArrow {
+  color: var(--gold-champagne);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.phoneRule {
+  height: 1px;
+  margin: 22px 0 18px;
+  background: linear-gradient(90deg, transparent, rgba(226, 190, 112, 0.28), transparent);
+}
+
+/* =====================================================
+   SỐ ĐIỆN THOẠI & BOTTOM
+===================================================== */
+
+.phoneRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px;
+  text-align: center;
+}
+
+.phoneLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-ivory);
+  text-decoration: none;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+
+.phoneLink:hover {
+  color: var(--gold-champagne);
+}
+
+.phoneIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-champagne);
+}
+
+.phoneHours {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.bottomSection {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
 }
 
 .copyright {
-  font-size: 0.75rem;
-  color: #737373;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .subLinks {
   display: flex;
-  gap: 24px;
+  gap: 18px;
 }
 
 .subLinkItem {
-  font-size: 0.75rem;
-  color: #737373;
+  font-size: 0.76rem;
+  color: var(--text-sand);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .subLinkItem:hover {
-  color: #d4af37;
+  color: var(--gold-champagne);
 }
 
-/* --- RESPONSIVES --- */
-@media (max-width: 1024px) {
-  .mainGrid {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 40px;
+@media (max-width: 639px) {
+  .topCreamInner {
+    gap: 10px;
   }
-}
 
-@media (max-width: 768px) {
-  .footer {
-    padding: 60px 20px 30px;
+  .brandLogoBadge {
+    min-width: 120px;
+    min-height: 48px;
+    padding: 6px 12px;
   }
-  .mainGrid {
+
+  .logoImage {
+    height: 32px;
+    max-width: 145px;
+  }
+
+  .iconLink {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navColumnsGrid {
     grid-template-columns: 1fr;
-    gap: 36px;
-    margin-bottom: 40px;
+    gap: 20px;
   }
-  .bottomSection {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+
+  .navColumnsGrid::before {
+    display: none;
+  }
+
+  .sitemapTwoCol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .storeBannerLeft {
+    font-size: 0.78rem;
+  }
+
+  .phoneLink {
+    font-size: 1.25rem;
   }
 }

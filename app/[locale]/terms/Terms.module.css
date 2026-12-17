@@ -1,0 +1,268 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: #f5ead5;
+  color: #30251d;
+  /* Chừa đủ khoảng trống cho fixed siteHeader (62px mobile / 84px desktop + safe-area) */
+  padding: calc(86px + env(safe-area-inset-top)) 20px 80px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(112px + env(safe-area-inset-top));
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+
+.header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  color: #a17b45;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  margin: 0 0 15px;
+}
+
+.title {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
+  margin-top: 30px;
+}
+
+.lead {
+  color: #82776b;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.divider {
+  width: 48px;
+  height: 2px;
+  background: #b18b55;
+  margin: 25px auto 0;
+}
+
+/* ===== Card ===== */
+
+.card {
+  background: #fffdf9;
+  border: 1px solid #e9dfd0;
+  border-radius: 14px;
+  padding: clamp(24px, 5vw, 54px);
+  box-shadow: 0 14px 45px rgba(55, 37, 22, 0.045);
+}
+
+.updated {
+  color: #82776b;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 34px;
+}
+
+/* ===== Sections ===== */
+
+.section {
+  margin-bottom: 34px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #eee7dc;
+}
+
+.sectionLast {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sectionTitle {
+  color: #60452e;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 0 0 15px;
+}
+
+.paragraph {
+  color: #5e554c;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0 0 10px;
+}
+
+.list {
+  color: #5e554c;
+  font-size: 14px;
+  line-height: 2;
+  padding-left: 1.4em;
+  margin: 8px 0 0;
+}
+
+.listItem {
+  padding-left: 4px;
+  margin-bottom: 5px;
+}
+
+/* ===== Back button ===== */
+
+.backWrap {
+  text-align: center;
+  margin-top: 38px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1px solid #b18b55;
+  border-radius: 3px;
+  color: #745633;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+
+.backLink:hover {
+  background: #b18b55;
+  color: #fffdf9;
+}
+
+/* =========================================================
+   PIG DECORATIONS — mặt lợn ngộ nghĩnh đáng yêu
+========================================================= */
+
+.pigDecorLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.pig {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  opacity: 0.9;
+  filter: drop-shadow(0 6px 12px rgba(130, 92, 45, 0.15));
+  animation: pigFloat 6s ease-in-out infinite;
+}
+
+/* Các vị trí rải đều quanh trang (đẩy .pig1 xuống để không chạm header) */
+.pig1 {
+  top: 108px;
+  left: 4%;
+  transform: rotate(-10deg);
+  animation-delay: 0s;
+}
+
+.pig2 {
+  top: 220px;
+  right: 3%;
+  width: 96px;
+  height: 96px;
+  transform: rotate(12deg);
+  animation-delay: 1.2s;
+}
+
+.pig3 {
+  top: 55%;
+  left: 2%;
+  width: 72px;
+  height: 72px;
+  transform: rotate(8deg);
+  opacity: 0.75;
+  animation-delay: 2.4s;
+}
+
+.pig4 {
+  bottom: 160px;
+  right: 4%;
+  width: 88px;
+  height: 88px;
+  transform: rotate(-8deg);
+  animation-delay: 3.2s;
+}
+
+.pig5 {
+  bottom: 40px;
+  left: 6%;
+  width: 92px;
+  height: 92px;
+  transform: rotate(6deg);
+  animation-delay: 4s;
+}
+
+.pig6 {
+  top: 42%;
+  right: 1%;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-14deg);
+  opacity: 0.7;
+  animation-delay: 1.8s;
+}
+
+@keyframes pigFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Ẩn bớt lợn trên mobile để không rối */
+@media (max-width: 720px) {
+  .pig {
+    width: 58px;
+    height: 58px;
+    opacity: 0.65;
+  }
+
+  .pig1 {
+    top: 96px;
+  }
+
+  .pig2 {
+    width: 66px;
+    height: 66px;
+  }
+
+  .pig3,
+  .pig6 {
+    display: none;
+  }
+
+  .pig4,
+  .pig5 {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Tôn trọng người dùng không muốn chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .pig {
+    animation: none;
+  }
+}
