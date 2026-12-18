@@ -44,7 +44,13 @@ export const FULL_MENU_CATEGORIES: FullMenuCategory[] = [
   {
     id: "side",
     order: 5,
-    label: { ja: "サイドメニュー", en: "Sides & Rice", vi: "Món ăn kèm", zh: "配菜・米饭", ko: "사이드 메뉴" },
+    label: {
+      ja: "おつまみ",
+      en: "Sides",
+      vi: "Đồ ăn kèm",
+      zh: "下酒菜・小食",
+      ko: "안주·사이드",
+    },
   },
   {
     id: "alcohol",
