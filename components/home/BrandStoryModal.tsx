@@ -61,6 +61,8 @@ export default function BrandStoryModal({
         aria-modal="true"
         aria-labelledby="brand-modal-title"
       >
+        <div className={styles.sheetHandle} aria-hidden="true" />
+
         <button
           type="button"
           className={styles.closeButton}

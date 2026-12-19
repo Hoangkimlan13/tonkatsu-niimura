@@ -522,7 +522,7 @@
   }
 
   .carouselStage {
-    height: clamp(370px, 55vw, 500px);
+    height: clamp(370px, 64vw, 500px);
   }
 
   .menuCard {

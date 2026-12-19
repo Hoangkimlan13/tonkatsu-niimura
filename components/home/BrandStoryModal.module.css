@@ -843,3 +843,632 @@
     transition: none;
   }
 }
+
+
+/* =========================================================
+   NIIMURA — iOS PREMIUM MODAL 2027
+   Japanese Luxury × Apple Glass UI
+========================================================= */
+
+/* ---------- BACKDROP ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(12, 10, 8, 0.66);
+
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+
+  animation: iosBackdropIn .3s ease both;
+}
+
+/* ---------- MODAL SHELL ---------- */
+
+.modal {
+  position: relative;
+
+  width: min(920px, 100%);
+  max-height: 92dvh;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 28px;
+
+  background: #f7f0e4;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, .35),
+    0 8px 25px rgba(0, 0, 0, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .8);
+
+  animation: iosModalIn .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.modalScroll {
+  width: 100%;
+  max-height: 92dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+}
+
+.modalScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- IOS SHEET HANDLE ---------- */
+
+.sheetHandle {
+  display: none;
+}
+
+/* ---------- CLOSE BUTTON ---------- */
+
+.closeButton {
+  position: absolute;
+  z-index: 20;
+
+  top: 20px;
+  right: 20px;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+
+  background: rgba(25, 22, 19, .38);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, .15),
+    inset 0 1px 0 rgba(255, 255, 255, .15);
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.closeButton:hover {
+  background: rgba(195, 154, 92, .9);
+  transform: scale(1.06);
+}
+
+.closeButton:active {
+  transform: scale(.92);
+}
+
+.closeButton span {
+  position: absolute;
+
+  width: 17px;
+  height: 1.5px;
+
+  border-radius: 10px;
+  background: white;
+}
+
+/* ---------- PORTRAIT HERO IMAGE ---------- */
+
+/*
+  QUAN TRỌNG:
+  object-fit: contain giúp giữ toàn bộ ảnh đầu bếp.
+  Không crop phần mũ, khuôn mặt, tay hoặc món ăn.
+*/
+
+.modalHero {
+  position: relative;
+
+  width: 100%;
+
+  height: min(66dvh, 620px);
+  min-height: 420px;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  color: #fff;
+
+  background: #21180f;
+}
+
+.heroImage {
+  position: absolute !important;
+
+  z-index: -2;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  transform: none;
+
+  animation: portraitReveal .8s ease both;
+}
+
+/* Dark gradient chỉ tập trung ở phần chữ */
+
+.heroOverlay {
+  position: absolute;
+
+  z-index: -1;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(12, 9, 6, .88) 0%,
+      rgba(12, 9, 6, .48) 24%,
+      rgba(12, 9, 6, .06) 65%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+.modalHero::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  border-bottom: 1px solid rgba(225, 190, 130, .4);
+}
+
+/* ---------- HERO CONTENT ---------- */
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 700px;
+
+  padding: 45px 65px 55px;
+}
+
+.heroEyebrow {
+  font-size: .68rem;
+  letter-spacing: .28em;
+}
+
+.heroContent h2 {
+  margin: 17px 0 12px;
+
+  font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+  line-height: 1.35;
+}
+
+.heroContent p {
+  max-width: 520px;
+
+  font-size: .9rem;
+  line-height: 1.9;
+}
+
+.heroEst {
+  z-index: 4;
+
+  right: 28px;
+  bottom: 22px;
+
+  font-size: .58rem;
+}
+
+/* ---------- CONTENT AREA ---------- */
+
+.content {
+  position: relative;
+
+  padding: 70px 75px 45px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, .95),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #faf5eb,
+      #f1e6d5
+    );
+}
+
+/* ---------- VALUE CARDS ---------- */
+
+.valuesGrid article {
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, .56);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 5px 20px rgba(65, 45, 20, .035),
+    inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+.valuesGrid article:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- BOTTOM BUTTON ---------- */
+
+.bottomClose {
+  min-height: 48px;
+
+  border-radius: 999px;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.bottomClose:active {
+  transform: scale(.96);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .backdrop {
+    padding: 16px;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 24px;
+  }
+
+  .modalScroll {
+    max-height: 94dvh;
+  }
+
+  .modalHero {
+    height: 58dvh;
+    min-height: 380px;
+  }
+
+  .heroContent {
+    padding: 40px 38px 55px;
+  }
+
+  .content {
+    padding: 55px 40px 35px;
+  }
+}
+
+/* =========================================================
+   MOBILE — APPLE SHEET EXPERIENCE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .backdrop {
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 0;
+
+    background: rgba(10, 9, 8, .48);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .modal {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 100%;
+    max-height: 94dvh;
+
+    border-radius: 28px 28px 0 0;
+
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-bottom: 0;
+
+    box-shadow:
+      0 -10px 50px rgba(0, 0, 0, .15),
+      0 0 0 1px rgba(255, 255, 255, .1);
+
+    animation: iosSheetIn .42s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .modalScroll {
+    max-height: 94dvh;
+
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* iOS drag indicator */
+
+  .sheetHandle {
+    position: absolute;
+
+    z-index: 30;
+
+    top: 9px;
+    left: 50%;
+
+    display: block;
+
+    width: 38px;
+    height: 5px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .8);
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+  }
+
+  /* Close button */
+
+  .closeButton {
+    top: 23px;
+    right: 16px;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(25, 22, 19, .42);
+
+    border: 1px solid rgba(255, 255, 255, .4);
+  }
+
+  /* Full portrait photo */
+
+  .modalHero {
+    width: 100%;
+
+    height: 57dvh;
+    min-height: 350px;
+    max-height: 520px;
+
+    background: #21180f;
+  }
+
+  .heroImage {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(12, 9, 6, .92) 0%,
+        rgba(12, 9, 6, .56) 22%,
+        rgba(12, 9, 6, .08) 60%,
+        transparent 100%
+      );
+  }
+
+  .heroContent {
+    padding: 35px 24px 53px;
+  }
+
+  .heroEyebrow {
+    font-size: .58rem;
+    letter-spacing: .2em;
+  }
+
+  .heroContent h2 {
+    margin: 15px 0 10px;
+
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.35;
+  }
+
+  .heroContent p {
+    font-size: .8rem;
+    line-height: 1.8;
+  }
+
+  .heroEst {
+    right: 17px;
+    bottom: 15px;
+
+    font-size: .5rem;
+  }
+
+  /* Main content */
+
+  .content {
+    padding: 43px 22px 30px;
+  }
+
+  .content::before {
+    top: 12px;
+    right: -8px;
+
+    font-size: 4.8rem;
+  }
+
+  .kicker {
+    font-size: .58rem;
+  }
+
+  .introBlock h3 {
+    font-size: 1.55rem;
+    line-height: 1.5;
+  }
+
+  .introBlock p {
+    font-size: .83rem;
+    line-height: 2;
+  }
+
+  /* Values */
+
+  .goldDivider {
+    margin: 32px 0 26px;
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .valuesGrid article {
+    padding: 19px 16px;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 4px 16px rgba(65, 45, 20, .045),
+      inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
+
+  .valuesGrid article:hover {
+    transform: none;
+  }
+
+  .closing {
+    margin-top: 35px;
+    padding-top: 30px;
+  }
+
+  .bottomClose {
+    min-height: 48px;
+    margin-top: 23px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .modalHero {
+    height: 54dvh;
+    min-height: 320px;
+  }
+
+  .heroContent {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .content {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .heroContent h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes iosBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iosModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iosSheetIn {
+  from {
+    opacity: .8;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portraitReveal {
+  from {
+    opacity: .7;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .backdrop,
+  .modal,
+  .heroImage {
+    animation: none !important;
+  }
+
+  .closeButton,
+  .bottomClose,
+  .valuesGrid article {
+    transition: none !important;
+  }
+}

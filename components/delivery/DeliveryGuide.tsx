@@ -135,6 +135,659 @@ function AnimePigMascot({
   );
 }
 
+
+
+
+const FRYING_TEXT: Record<
+  Locale,
+  {
+    active: string[];
+    idle: string[];
+    aria: string;
+  }
+> = {
+  ja: {
+    active: [
+      "じゅうじゅう…",
+      "こんがり揚げています",
+      "サクサクに仕上げています",
+      "おいしさを閉じ込めています",
+      "黄金色に変わってきました",
+      "香ばしさが広がっています",
+      "中までじっくり温めています",
+      "もうすぐできあがり！",
+      "おいしい瞬間まであと少し…",
+    ],
+    idle: [
+      "とんかつ",
+      "サクサクの幸せ",
+      "おいしいひとときを",
+      "にいむらの味",
+    ],
+    aria: "香ばしい衣にソースをかけた、とんかつ",
+  },
+
+  vi: {
+    active: [
+      "XÈO XÈO…",
+      "ĐANG LÀM NÓNG…",
+      "LỚP VỎ ĐANG GIÒN DẦN",
+      "HƯƠNG THƠM ĐANG LAN TỎA",
+      "GIỮ TRỌN VỊ NGON BÊN TRONG",
+      "ĐANG LÀM NÓNG ĐỀU TỪNG LỚP",
+      "VÀNG GIÒN THẬT HẤP DẪN",
+      "CHỈ CÒN MỘT CHÚT NỮA!",
+      "SẮP SẴN SÀNG THƯỞNG THỨC!",
+    ],
+    idle: [
+      "TONKATSU NIIMURA",
+      "GIÒN TAN TỪNG MIẾNG",
+      "HƯƠNG VỊ NHẬT BẢN",
+      "SẴN SÀNG THƯỞNG THỨC",
+    ],
+    aria: "Thịt heo chiên xù kiểu Nhật với lớp vỏ vàng giòn và sốt tonkatsu",
+  },
+
+  en: {
+    active: [
+      "SIZZLING…",
+      "HEATING UP…",
+      "GETTING EXTRA CRISPY",
+      "GOLDEN AND DELICIOUS",
+      "LOCKING IN THE FLAVOUR",
+      "WARMING THROUGH GENTLY",
+      "THAT PERFECT CRUNCH…",
+      "ALMOST READY!",
+      "JUST A LITTLE LONGER…",
+    ],
+    idle: [
+      "TONKATSU NIIMURA",
+      "CRISPY HAPPINESS",
+      "A TASTE OF JAPAN",
+      "READY TO ENJOY",
+    ],
+    aria: "Japanese breaded pork cutlet with crispy golden coating and tonkatsu sauce",
+  },
+
+  zh: {
+    active: [
+      "滋滋作响…",
+      "正在加热…",
+      "外皮越来越酥脆",
+      "香气正在慢慢散发",
+      "锁住满满的美味",
+      "正在均匀加热",
+      "金黄酥脆的美味",
+      "马上就好啦！",
+      "再等一小会儿…",
+    ],
+    idle: [
+      "日式炸猪排",
+      "酥脆每一口",
+      "来自日本的美味",
+      "准备享用美食",
+    ],
+    aria: "淋上日式炸猪排酱汁的金黄酥脆炸猪排",
+  },
+
+  ko: {
+    active: [
+      "지글지글…",
+      "따뜻하게 데우는 중…",
+      "바삭바삭하게 익어가요",
+      "고소한 향이 퍼지고 있어요",
+      "맛과 풍미를 가득 담는 중",
+      "속까지 따뜻하게 데우고 있어요",
+      "황금빛으로 맛있게!",
+      "거의 다 완성됐어요!",
+      "조금만 더 기다려 주세요…",
+    ],
+    idle: [
+      "니이무라 돈카츠",
+      "바삭바삭한 행복",
+      "일본의 맛을 담아",
+      "맛있게 즐길 준비 완료",
+    ],
+    aria: "바삭하게 튀긴 황금빛 돈카츠에 돈카츠 소스를 얹은 모습",
+  },
+};
+
+
+
+
+function FryingTonkatsu({
+  running,
+  locale,
+}: {
+  running: boolean;
+  locale: Locale;
+}) {
+  const text = FRYING_TEXT[locale] ?? FRYING_TEXT.ja;
+
+  // Vị trí thông điệp đang hiển thị
+  const [messageIndex, setMessageIndex] = useState(0);
+
+  // Chọn danh sách theo trạng thái timer
+  const messages = running ? text.active : text.idle;
+
+  // Tự động thay đổi thông điệp
+  useEffect(() => {
+    setMessageIndex(0);
+
+    const interval = window.setInterval(() => {
+      setMessageIndex((previous) => (previous + 1) % messages.length);
+    }, running ? 2400 : 3200);
+
+    return () => window.clearInterval(interval);
+  }, [running, locale]);
+
+  const currentMessage = messages[messageIndex] ?? messages[0];
+
+  return (
+    <div
+      className={`${styles.fryingScene} ${
+        running ? styles.fryingActive : styles.fryingIdle
+      }`}
+      role="img"
+      aria-label={text.aria}
+    >
+
+      {/* ÁNH SÁNG VÀ HƠI NÓNG */}
+      <div className={styles.fryingGlow} />
+
+      <div className={styles.heatWaves} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+
+      {/* KHÓI / HƠI NÓNG BAY LÊN */}
+      <div className={styles.steamLayer} aria-hidden="true">
+        {Array.from({ length: 9 }, (_, i) => (
+          <span
+            key={i}
+            style={
+              {
+                "--steam-index": i,
+                "--steam-delay": `${i * 0.28}s`,
+                "--steam-duration": `${2.5 + (i % 3) * 0.4}s`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      {/* CHẢO VÀ TONKATSU */}
+      <svg
+        className={styles.fryingPan}
+        viewBox="0 0 340 190"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="panMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#87919a" />
+            <stop offset="25%" stopColor="#505b65" />
+            <stop offset="70%" stopColor="#222a31" />
+            <stop offset="100%" stopColor="#11171d" />
+          </linearGradient>
+
+          <linearGradient id="panInside" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stopColor="#50545a" />
+            <stop offset="45%" stopColor="#252a30" />
+            <stop offset="100%" stopColor="#11171c" />
+          </linearGradient>
+
+          <linearGradient id="panHandle" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#76604a" />
+            <stop offset="100%" stopColor="#241b16" />
+          </linearGradient>
+
+          
+          {/* GOLDEN CRISPY PANKO */}
+          <linearGradient id="tonkatsuCrust" x1="0" y1="0" x2="0.85" y2="1">
+            <stop offset="0%" stopColor="#ffbd62" />
+            <stop offset="28%" stopColor="#f49a35" />
+            <stop offset="60%" stopColor="#e78324" />
+            <stop offset="85%" stopColor="#d56d1d" />
+            <stop offset="100%" stopColor="#b95417" />
+          </linearGradient>
+
+          <linearGradient id="tonkatsuSide" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f8a541" />
+            <stop offset="55%" stopColor="#e77d23" />
+            <stop offset="100%" stopColor="#b94f16" />
+          </linearGradient>
+
+          <radialGradient id="tonkatsuHighlight" cx="40%" cy="20%" r="85%">
+            <stop offset="0%" stopColor="#ffd18a" stopOpacity=".65" />
+            <stop offset="55%" stopColor="#ffb34e" stopOpacity=".2" />
+            <stop offset="100%" stopColor="#e87923" stopOpacity="0" />
+          </radialGradient>
+
+          {/* DARK TONKATSU SAUCE */}
+          <linearGradient id="tonkatsuSauce" x1="0" y1="0" x2="0.15" y2="1">
+            <stop offset="0%" stopColor="#91391f" />
+            <stop offset="35%" stopColor="#722813" />
+            <stop offset="70%" stopColor="#65200f" />
+            <stop offset="100%" stopColor="#48170e" />
+          </linearGradient>
+
+          <linearGradient id="tonkatsuSauceHighlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#c46a4b" stopOpacity=".65" />
+            <stop offset="100%" stopColor="#8b3821" stopOpacity="0" />
+          </linearGradient>
+
+          <filter id="cutletShadow" x="-30%" y="-40%" width="160%" height="190%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+
+          <clipPath id="cutletClip">
+            <path d="
+              M43 91
+              C37 82 40 68 49 59
+              C52 48 64 41 77 44
+              C84 30 99 28 111 35
+              C123 23 140 26 151 34
+              C164 23 181 29 190 37
+              C202 28 220 35 226 44
+              C241 43 253 54 252 66
+              C266 74 268 90 259 101
+              C258 116 246 125 232 121
+              C221 134 204 132 192 126
+              C177 138 160 133 148 127
+              C132 138 116 133 105 126
+              C90 136 73 128 67 119
+              C53 121 43 108 43 91 Z
+            " />
+          </clipPath>
+
+
+          <clipPath id="cutletClip">
+            <path
+              d="
+                M69 91
+                C64 79 72 64 84 57
+                C91 46 105 43 119 45
+                C132 34 149 40 159 42
+                C174 35 192 43 199 54
+                C216 59 224 73 218 87
+                C224 101 210 115 194 117
+                C182 127 163 123 150 126
+                C132 133 115 125 103 122
+                C85 122 69 109 69 91 Z
+              "
+            />
+          </clipPath>
+        </defs>
+
+        {/* TAY CẦM */}
+        <path
+          d="M225 103 L313 126 Q325 130 320 140 L315 148 Q311 153 302 149 L218 123"
+          fill="url(#panHandle)"
+          stroke="#171513"
+          strokeWidth="3"
+        />
+        <path
+          d="M244 116 L305 133"
+          stroke="#a18b72"
+          strokeWidth="2"
+          opacity=".35"
+          strokeLinecap="round"
+        />
+
+        {/* BÓNG DƯỚI CHẢO */}
+        <ellipse
+          cx="148"
+          cy="137"
+          rx="116"
+          ry="23"
+          fill="#21170f"
+          opacity=".2"
+          filter="url(#cutletShadow)"
+        />
+
+        {/* THÂN CHẢO */}
+        <path
+          d="M27 91 Q31 145 148 151 Q263 151 269 91 L259 83 L38 83 Z"
+          fill="url(#panMetal)"
+          stroke="#171e25"
+          strokeWidth="4"
+        />
+
+        <ellipse
+          cx="148"
+          cy="91"
+          rx="122"
+          ry="43"
+          fill="url(#panInside)"
+          stroke="#a0a8ad"
+          strokeWidth="2.5"
+        />
+
+        <ellipse
+          cx="148"
+          cy="87"
+          rx="111"
+          ry="34"
+          fill="#1d252b"
+        />
+
+        {/* DẦU NÓNG */}
+        <ellipse
+          cx="148"
+          cy="91"
+          rx="103"
+          ry="29"
+          fill="#d18a34"
+          opacity=".18"
+        />
+
+        <path
+          d="M58 89 Q85 70 112 78"
+          stroke="#f9d99a"
+          strokeWidth="2"
+          opacity=".3"
+          strokeLinecap="round"
+        />
+
+        {/* BÓNG ĐỔ CỦA MIẾNG THỊT */}
+        <ellipse
+          cx="148"
+          cy="98"
+          rx="83"
+          ry="34"
+          fill="#080b0d"
+          opacity=".55"
+          filter="url(#cutletShadow)"
+        />
+
+        
+        {/* =================================================
+            NIIMURA — GOLDEN TONKATSU WITH DARK SAUCE
+        ================================================= */}
+
+        <g className={styles.tonkatsuPiece}>
+
+          {/* CRISPY GOLDEN BOTTOM EDGE */}
+          <path
+            d="
+              M43 91
+              C37 82 40 68 49 59
+              C52 48 64 41 77 44
+              C84 30 99 28 111 35
+              C123 23 140 26 151 34
+              C164 23 181 29 190 37
+              C202 28 220 35 226 44
+              C241 43 253 54 252 66
+              C266 74 268 90 259 101
+              C258 116 246 125 232 121
+              C221 134 204 132 192 126
+              C177 138 160 133 148 127
+              C132 138 116 133 105 126
+              C90 136 73 128 67 119
+              C53 121 43 108 43 91 Z
+            "
+            fill="url(#tonkatsuSide)"
+            stroke="#b65319"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+
+          {/* MAIN GOLDEN PANKO SURFACE */}
+          <path
+            d="
+              M43 87
+              C37 77 41 64 50 56
+              C54 44 66 38 78 42
+              C87 29 101 27 113 34
+              C126 23 140 27 151 34
+              C164 22 180 28 191 36
+              C204 27 219 34 227 43
+              C242 42 254 53 252 65
+              C267 74 269 88 260 100
+              C260 113 247 122 233 119
+              C220 132 205 129 193 124
+              C177 135 161 131 149 125
+              C133 136 116 130 105 124
+              C90 133 74 126 67 117
+              C52 119 43 105 43 87 Z
+            "
+            fill="url(#tonkatsuCrust)"
+            stroke="#d16a20"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+
+          {/* GOLDEN LIGHT */}
+          <path
+            d="
+              M43 87
+              C37 77 41 64 50 56
+              C54 44 66 38 78 42
+              C87 29 101 27 113 34
+              C126 23 140 27 151 34
+              C164 22 180 28 191 36
+              C204 27 219 34 227 43
+              C242 42 254 53 252 65
+              C267 74 269 88 260 100
+              C260 113 247 122 233 119
+              C220 132 205 129 193 124
+              C177 135 161 131 149 125
+              C133 136 116 130 105 124
+              C90 133 74 126 67 117
+              C52 119 43 105 43 87 Z
+            "
+            fill="url(#tonkatsuHighlight)"
+          />
+
+          {/* PANKO CRUNCHY TEXTURE */}
+          <g clipPath="url(#cutletClip)">
+
+            {/* GOLDEN CRUMB TEXTURE */}
+            {Array.from({ length: 100 }, (_, i) => {
+              const x = 43 + ((i * 47) % 220);
+              const y = 27 + ((i * 31) % 105);
+              const size = 1.5 + (i % 5) * 0.6;
+
+              return (
+                <ellipse
+                  key={i}
+                  cx={x}
+                  cy={y}
+                  rx={size * 1.5}
+                  ry={size * 0.8}
+                  fill={
+                    i % 5 === 0
+                      ? "#ffe0a0"
+                      : i % 3 === 0
+                        ? "#a94b18"
+                        : "#ffbd61"
+                  }
+                  opacity={0.35 + (i % 4) * 0.12}
+                  transform={`rotate(${i * 37} ${x} ${y})`}
+                />
+              );
+            })}
+
+            {/* LARGE CRISPY PANKO FLAKES */}
+            <g
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path
+                d="
+                  M76 37 Q82 46 88 57
+                  M126 27 Q134 42 141 54
+                  M184 29 Q192 43 200 56
+                  M224 43 Q233 55 239 66
+                  M107 105 Q116 115 119 127
+                  M160 105 Q169 119 168 130
+                  M211 100 Q220 111 220 123
+                "
+                stroke="#ffe5bb"
+                strokeWidth="5"
+                opacity=".8"
+              />
+
+              <path
+                d="
+                  M78 37 Q85 47 91 57
+                  M128 28 Q137 42 144 53
+                  M186 30 Q195 43 202 56
+                  M108 105 Q116 115 120 126
+                  M162 106 Q170 119 169 130
+                "
+                stroke="#fff2d6"
+                strokeWidth="2"
+                opacity=".85"
+              />
+            </g>
+
+            {/* SMALL CRISPY BROWN DETAILS */}
+            <g
+              fill="none"
+              stroke="#a94f1c"
+              strokeWidth="3"
+              strokeLinecap="round"
+              opacity=".5"
+            >
+              <path d="M61 75 Q70 81 78 77" />
+              <path d="M104 45 Q112 50 119 47" />
+              <path d="M146 64 Q157 70 165 65" />
+              <path d="M196 49 Q204 55 212 51" />
+              <path d="M231 87 Q239 93 246 87" />
+              <path d="M82 105 Q91 111 98 107" />
+              <path d="M180 113 Q189 119 198 114" />
+              <path d="M119 85 Q127 90 134 86" />
+            </g>
+
+            {/* GOLDEN CRUNCHY HIGHLIGHTS */}
+            <g
+              fill="none"
+              stroke="#ffdb98"
+              strokeWidth="3"
+              strokeLinecap="round"
+              opacity=".7"
+            >
+              <path d="M60 61 Q67 54 76 56" />
+              <path d="M103 36 Q112 32 119 39" />
+              <path d="M153 43 Q161 35 171 40" />
+              <path d="M209 42 Q218 43 222 51" />
+              <path d="M239 72 Q245 77 244 82" />
+            </g>
+
+          </g>
+
+          {/* =========================================
+              SIGNATURE TONKATSU SAUCE
+              Wavy dark brown sauce across the cutlet
+          ========================================= */}
+
+          <path
+            d="
+              M48 83
+              C60 79 67 93 79 86
+              C91 79 95 66 110 67
+              C125 67 133 79 146 76
+              C159 74 163 54 180 53
+              C196 51 205 65 218 65
+              C231 65 239 57 250 68
+              C260 77 260 89 251 94
+              C241 100 233 91 223 94
+              C209 98 202 112 188 109
+              C173 106 168 94 155 98
+              C139 102 136 115 120 113
+              C106 111 99 102 86 108
+              C71 115 57 122 46 111
+              C36 101 38 89 48 83 Z
+            "
+            fill="url(#tonkatsuSauce)"
+            stroke="#652512"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+
+          {/* SAUCE GLOSS */}
+          <path
+            d="
+              M61 88
+              C76 96 89 84 101 76
+              C113 68 123 72 134 77
+              C148 83 158 69 172 62
+              C185 55 196 63 204 69
+            "
+            fill="none"
+            stroke="#c46b4b"
+            strokeWidth="4"
+            strokeLinecap="round"
+            opacity=".55"
+          />
+
+          {/* SMALL SAUCE HIGHLIGHTS */}
+          <g
+            fill="none"
+            stroke="#d58a6a"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity=".55"
+          >
+            <path d="M75 91 Q83 94 89 89" />
+            <path d="M146 89 Q158 94 166 87" />
+            <path d="M213 82 Q222 85 229 79" />
+          </g>
+
+        </g>
+
+
+        {/* BỌT DẦU */}
+        <g className={styles.oilBubbles}>
+          <circle cx="45" cy="83" r="3.5" />
+          <circle cx="57" cy="106" r="2.8" />
+          <circle cx="75" cy="119" r="2.2" />
+          <circle cx="221" cy="83" r="3.5" />
+          <circle cx="236" cy="102" r="2.8" />
+          <circle cx="202" cy="126" r="2.4" />
+          <circle cx="109" cy="130" r="2" />
+          <circle cx="175" cy="132" r="2.5" />
+        </g>
+
+        {/* VIỀN KIM LOẠI PHÍA TRƯỚC */}
+        <path
+          d="M30 99 Q48 143 148 145 Q242 145 265 100"
+          stroke="#d1d5d8"
+          strokeWidth="2.5"
+          opacity=".4"
+          strokeLinecap="round"
+        />
+      </svg>
+
+     
+      {/* ANIMATED COOKING STATUS */}
+      <div
+        className={`${styles.fryingStatus} ${
+          running ? styles.fryingStatusRunning : styles.fryingStatusWaiting
+        }`}
+        aria-hidden="true"
+      >
+        <span className={styles.fryingStatusDot} />
+
+        <span
+          key={`${locale}-${running ? "active" : "idle"}-${messageIndex}`}
+          className={styles.fryingStatusText}
+        >
+          {currentMessage}
+        </span>
+      </div>
+
+    </div>
+  );
+}
+
+
+
+
 const DEFAULT_SECONDS = 360;
 
 const FIREWORK_BURSTS = [
@@ -493,6 +1146,13 @@ export default function DeliveryGuide({ locale }: DeliveryGuideProps) {
               running && seconds <= 3 ? styles.timerUrgent : ""
             }`}
           >
+            {/* TONKATSU COOKING ANIMATION */}
+            <FryingTonkatsu
+              running={running}
+              locale={currentLocale}
+            />
+
+            {/* COUNTDOWN */}
             <div className={styles.flipClock} aria-live="off">
               <div className={styles.flipUnit}>
                 <div className={styles.flipCard}>
